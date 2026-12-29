@@ -517,77 +517,195 @@ Nam: Dạ báo cáo nóc nhà, 9h30 anh có mặt trước cửa kèm ly trà s�
 Nữ: 9h31 là ra ghế sofa ngủ với muỗi nha anh
 Nam: 9h15 anh đứng đợi sẵn ở cổng luôn cho chắc kèo ❤️`;
 
+const EMOTION_TAXONOMY = {
+  love: {
+    label: "Yêu thương",
+    description: "Thể hiện tình cảm, ngọt ngào, nhớ nhung, thổ lộ yêu thương",
+    emojis: ["❤️", "❤", "💕", "💖", "💗", "💓", "💘", "💝", "🥰", "😍", "♥️", "♡", "🫶"],
+    phrases: [
+      "yêu anh", "yêu em", "thương anh", "thương em", "nhớ anh", "nhớ em",
+      "yêu nhứt", "yêu nhất", "cục vàng", "cưng quá", "cưng xỉu", "mê anh",
+      "mê em", "bé yêu", "anh yêu", "em yêu", "trái tim", "ngọt ngào"
+    ],
+    words: ["yêu", "thương", "nhớ", "nhứt", "cưng", "mê", "tim", "vợ", "chồng", "ngoan"]
+  },
+  kiss_flirt: {
+    label: "Hôn / Thả thính",
+    description: "Hôn gió, thả thính, trêu ngọt, nháy mắt quyến rũ",
+    emojis: ["😘", "😗", "😙", "😚", "💋", "😏", "😉"],
+    phrases: ["hôn gió", "thơm má", "chụt", "thả thính", "lại đây hôn", "hun cái", "dính lấy"],
+    words: ["hôn", "hun", "thơm", "môi", "thính", "nháy"]
+  },
+  hug_comfort: {
+    label: "Ôm ấp / An ủi",
+    description: "Ôm nhau, chui chăn, vỗ về, làm hòa ấm áp",
+    emojis: ["🤗", "🫂", "🫶", "☺️", "😊"],
+    phrases: [
+      "ôm cái", "ôm nhau", "ôm anh", "ôm em", "chui chăn", "đừng buồn",
+      "thương nha", "làm hòa", "coi như chưa thấy", "qua đây", "ngủ chung"
+    ],
+    words: ["ôm", "chăn", "gối", "ấm", "vỗ", "an ủi", "hòa", "dỗ"]
+  },
+  plead_apology: {
+    label: "Nũng nịu / Xin lỗi",
+    description: "Nũng nịu, xin lỗi, mắt long lanh, cầu hòa, nghe lời nóc nhà",
+    emojis: ["🥺", "🥹", "🙏", "👉", "👈", "😳"],
+    phrases: [
+      "xin lỗi", "đừng giận", "tha cho", "thôi nha", "năn nỉ", "báo cáo",
+      "nóc nhà", "chắc kèo", "đứng đợi sẵn", "coi như em chưa thấy",
+      "thôi coi như", "dạ em", "dạ anh", "làm nũng", "cho em nha", "đi mà"
+    ],
+    words: ["dạ", "ạ", "xin", "tha", "năn nỉ", "nũng", "van", "thôi", "nha", "nhé"]
+  },
+  angry_jealous: {
+    label: "Dỗi / Hỏi tội",
+    description: "Dỗi, ghen nhẹ, hỏi tội, phồng má, quạu, dọa phạt sofa",
+    emojis: ["😤", "😡", "😠", "🤬", "💢"],
+    phrases: [
+      "tới công chuyện", "giải thích ngay", "đừng đánh trống lảng", "là con nào",
+      "con nào", "khóa cổng", "ghế sofa", "ngủ với muỗi", "ngủ ngoài",
+      "đừng có mơ", "nói chuyện rõ", "hỏi tội", "giận rồi", "dỗi rồi", "ghét anh"
+    ],
+    words: ["giận", "dỗi", "quạu", "bực", "ghét", "phạt", "sofa", "cút", "im", "cấm"]
+  },
+  sus_glare: {
+    label: "Nghi ngờ / Lườm",
+    description: "Nghi ngờ, lườm nhẹ, tra hỏi, đọc lén, hóng chuyện",
+    emojis: ["👀", "🤨", "🙄", "🧐", "😒"],
+    phrases: [
+      "đọc lén", "đánh trống lảng", "giải thích", "thật không", "tin được không",
+      "khai thật", "lén lút", "có gì giấu", "hóng hớt", "nhìn gì", "khoan đã"
+    ],
+    words: ["lén", "nghi", "lườm", "khai", "giấu", "khoan", "hóng", "tò mò"]
+  },
+  shock_confused: {
+    label: "Sốc / Ủa gì vậy",
+    description: "Bất ngờ, hoảng nhẹ, đổ mồ hôi, lộ bí mật, ủa vậy hả",
+    emojis: ["😨", "😱", "😰", "🤯", "😵", "😮", "😲", "😓"],
+    phrases: [
+      "ủa khoan", "ủa vậy hả", "ủa gì vậy", "trời ơi", "lộ hết", "hết hồn",
+      "bất ngờ", "chết rồi", "toang rồi", "sao vậy", "cái gì đây", "đổ mồ hôi"
+    ],
+    words: ["ủa", "lộ", "sốc", "hoảng", "toang", "trời", "hả", "khoan", "run"]
+  },
+  cry_drama: {
+    label: "Khóc / Tủi thân",
+    description: "Khóc hu hu, tủi thân, buồn xỉu, làm quá hài hước",
+    emojis: ["😭", "😢", "😿", "💔", "😞", "😔"],
+    phrases: [
+      "khóc luôn", "tủi thân", "lộ hết bất ngờ", "buồn xỉu", "tan nát",
+      "đau lòng", "thương thân", "hu hu", "trời ơi", "mất công"
+    ],
+    words: ["khóc", "buồn", "tủi", "đau", "tan", "khổ", "huhu"]
+  },
+  laugh_tease: {
+    label: "Cười / Trêu vui",
+    description: "Cười xỉu, trêu ghẹo, cà khịa đáng yêu, vui vẻ",
+    emojis: ["😂", "🤣", "😆", "😄", "😁", "🤭", "😜", "😝"],
+    phrases: ["cười xỉu", "mắc cười", "lêu lêu", "trêu anh", "trêu em", "đùa thôi", "ghẹo"],
+    words: ["haha", "hihi", "hehe", "kkk", "cười", "hài", "xỉu", "trêu", "đùa"]
+  },
+  gift_celebrate: {
+    label: "Quà / Kỷ niệm",
+    description: "Tặng hoa, bánh kem, nhẫn, quà bất ngờ, dịp kỷ niệm",
+    emojis: ["🌹", "💐", "🎂", "💍", "🎁", "✨", "🎉", "🌸"],
+    phrases: [
+      "bánh kem", "đặt bánh", "nhẫn kỷ niệm", "kỷ niệm", "tặng hoa",
+      "bất ngờ", "sinh nhật", "tặng quà", "tiệm bánh"
+    ],
+    words: ["bánh", "nhẫn", "hoa", "quà", "kỷ niệm", "tặng", "lấp lánh"]
+  },
+  food_drink: {
+    label: "Trà sữa / Đồ ăn",
+    description: "Trà sữa, matcha, ăn bánh, đi nhậu, rủ đi ăn uống",
+    emojis: ["🧋", "🍵", "☕", "🍪", "🍰", "🍩", "🍺"],
+    phrases: ["trà sữa", "full topping", "đi nhậu", "đi ăn", "uống trà", "tiệm bánh", "cà phê"],
+    words: ["trà", "sữa", "topping", "matcha", "bánh", "nhậu", "ăn", "uống", "đói"]
+  },
+  sleepy_greeting: {
+    label: "Ngủ / Chào hỏi",
+    description: "Hỏi ngủ chưa, đi ngủ, thức khuya, mệt, chào hoặc tạm biệt",
+    emojis: ["😴", "🥱", "🌙", "💤", "👋"],
+    phrases: ["ngủ chưa", "ngủ ngon", "đi ngủ", "hết pin", "mấy giờ về", "về tới", "bai bai", "chào nha"],
+    words: ["ngủ", "khuya", "mệt", "chào", "bai", "tối", "đêm", "về"]
+  }
+};
+
 const IMAGE_STICKER_PACKS = {
   blob: [
-    { id: "blob_heart_hug", label: "Ôm tim" },
-    { id: "blob_love", label: "Yêu lắm" },
-    { id: "blob_heart_eyes", label: "Mắt tim" },
-    { id: "blob_kissy", label: "Hôn gió" },
-    { id: "blob_blush_plead", label: "Nũng nịu" },
-    { id: "blob_plead_stare", label: "Long lanh" },
-    { id: "blob_uwu", label: "UwU" },
-    { id: "blob_snuggle", label: "Chui chăn" },
-    { id: "blob_flower", label: "Tặng hoa" },
-    { id: "blob_huggies", label: "Ôm nhau" },
-    { id: "blob_pout", label: "Phồng má" },
-    { id: "blob_glare", label: "Lườm gắt" },
-    { id: "blob_sip_glare", label: "Uống lườm" },
-    { id: "blob_kinda_sus", label: "Nghi ngờ" },
-    { id: "blob_cry", label: "Khóc hu hu" },
-    { id: "blob_sad_sob", label: "Tủi thân" },
-    { id: "blob_heart_broken", label: "Tan nát" },
-    { id: "blob_melt_heart", label: "Tan chảy" },
-    { id: "blob_nervous", label: "Đổ mồ hôi" },
-    { id: "blob_wait_what", label: "Ủa gì vậy" },
-    { id: "blob_laugh", label: "Cười xỉu" },
-    { id: "blob_blep_wink", label: "Nháy mắt" },
-    { id: "blob_peek", label: "Lén nhìn" },
-    { id: "blob_popcorn", label: "Hóng hớt" }
+    { id: "blob_heart_hug", label: "Ôm tim", emotions: ["love", "hug_comfort"], keywords: ["ôm tim", "yêu", "thương", "cưng"], useWhen: "Khi bày tỏ yêu thương ấm áp hoặc muốn ôm người yêu" },
+    { id: "blob_love", label: "Yêu lắm", emotions: ["love", "plead_apology"], keywords: ["yêu lắm", "yêu nhứt", "yêu nhất", "ngọt"], useWhen: "Khi khen yêu nhất, làm hòa ngọt ngào sau hiểu lầm" },
+    { id: "blob_heart_eyes", label: "Mắt tim", emotions: ["love", "gift_celebrate"], keywords: ["mê", "đẹp", "nhẫn", "quà", "bất ngờ"], useWhen: "Khi mê mẩn, thích thú trước quà tặng hoặc lời khen" },
+    { id: "blob_kissy", label: "Hôn gió", emotions: ["kiss_flirt", "love"], keywords: ["hôn", "hun", "thơm", "chụt"], useWhen: "Khi thả thính, gửi nụ hôn hoặc chúc ngọt ngào" },
+    { id: "blob_blush_plead", label: "Nũng nịu", emotions: ["plead_apology", "love"], keywords: ["nũng", "xin lỗi", "coi như", "thôi nha", "ủa vậy hả"], useWhen: "Khi vừa hết giận, ngại ngùng nũng nịu hoặc xin tha lỗi" },
+    { id: "blob_plead_stare", label: "Long lanh", emotions: ["plead_apology", "hug_comfort"], keywords: ["năn nỉ", "đi mà", "dạ", "báo cáo", "chắc kèo"], useWhen: "Khi nhìn long lanh xin phép, năn nỉ hoặc nhận lỗi ngoan" },
+    { id: "blob_uwu", label: "UwU", emotions: ["love", "plead_apology"], keywords: ["ngoan", "dễ thương", "uwu", "hiền"], useWhen: "Khi làm mặt ngoan hiền, đáng yêu hết mức" },
+    { id: "blob_snuggle", label: "Chui chăn", emotions: ["hug_comfort", "sleepy_greeting"], keywords: ["chăn", "ngủ", "lạnh", "mệt", "ôm"], useWhen: "Khi rủ đi ngủ, chúc ngủ ngon hoặc làm nũng chui chăn" },
+    { id: "blob_flower", label: "Tặng hoa", emotions: ["gift_celebrate", "plead_apology", "love"], keywords: ["hoa", "quà", "kỷ niệm", "xin lỗi", "tặng"], useWhen: "Khi tặng hoa làm lành, chúc mừng hoặc tạo bất ngờ" },
+    { id: "blob_huggies", label: "Ôm nhau", emotions: ["hug_comfort", "love"], keywords: ["ôm nhau", "ôm", "nhớ", "thương"], useWhen: "Khi muốn ôm thật chặt, làm hòa sau cãi vã" },
+    { id: "blob_pout", label: "Phồng má", emotions: ["angry_jealous", "plead_apology"], keywords: ["dỗi", "phồng má", "giận", "hứ", "ghét"], useWhen: "Khi dỗi nhẹ dễ thương, giận yêu muốn được dỗ" },
+    { id: "blob_glare", label: "Lườm gắt", emotions: ["angry_jealous", "sus_glare"], keywords: ["tới công chuyện", "giải thích", "con nào", "khóa cổng", "sofa"], useWhen: "Khi đang hỏi tội gắt, ghen nhẹ hoặc dọa phạt" },
+    { id: "blob_sip_glare", label: "Uống lườm", emotions: ["sus_glare", "food_drink", "angry_jealous"], keywords: ["trà sữa", "uống", "đánh trống lảng", "lườm"], useWhen: "Khi vừa uống nước vừa lườm kiểu chờ nghe giải thích" },
+    { id: "blob_kinda_sus", label: "Nghi ngờ", emotions: ["sus_glare", "shock_confused"], keywords: ["nghi", "đọc lén", "thật không", "khai", "khoan"], useWhen: "Khi nghi ngờ đối phương đang giấu điều gì đó" },
+    { id: "blob_cry", label: "Khóc hu hu", emotions: ["cry_drama", "plead_apology"], keywords: ["khóc", "lộ hết", "trời ơi", "hu hu"], useWhen: "Khi khóc hài hước, mất bất ngờ hoặc than thở" },
+    { id: "blob_sad_sob", label: "Tủi thân", emotions: ["cry_drama", "angry_jealous"], keywords: ["tủi thân", "buồn", "ngủ sofa", "không thương"], useWhen: "Khi tủi thân, giả vờ buồn để được dỗ dành" },
+    { id: "blob_heart_broken", label: "Tan nát", emotions: ["cry_drama", "angry_jealous"], keywords: ["tan nát", "đau lòng", "con nào", "quên"], useWhen: "Khi tỏ vẻ đau lòng kịch tính theo kiểu hài hước" },
+    { id: "blob_melt_heart", label: "Tan chảy", emotions: ["love", "kiss_flirt"], keywords: ["tan chảy", "ngọt", "nhớ", "yêu"], useWhen: "Khi nghe câu nói quá ngọt làm tan chảy trái tim" },
+    { id: "blob_nervous", label: "Đổ mồ hôi", emotions: ["shock_confused", "plead_apology"], keywords: ["đọc lén", "khoan", "toang", "đổ mồ hôi", "hết hồn", "nhậu"], useWhen: "Khi bị bắt quả tang, hoảng nhẹ đổ mồ hôi giải thích" },
+    { id: "blob_wait_what", label: "Ủa gì vậy", emotions: ["shock_confused", "sus_glare"], keywords: ["ủa", "gì vậy", "sao vậy", "hả", "khoan"], useWhen: "Khi ngơ ngác không hiểu chuyện gì vừa xảy ra" },
+    { id: "blob_laugh", label: "Cười xỉu", emotions: ["laugh_tease"], keywords: ["haha", "cười", "hài", "xỉu", "đùa"], useWhen: "Khi phá lên cười hoặc thấy câu trả lời quá hài" },
+    { id: "blob_blep_wink", label: "Nháy mắt", emotions: ["laugh_tease", "kiss_flirt"], keywords: ["trêu", "ghẹo", "lêu lêu", "chắc kèo", "nháy mắt"], useWhen: "Khi trêu đùa lém lỉnh, thả thính tinh nghịch" },
+    { id: "blob_peek", label: "Lén nhìn", emotions: ["sus_glare", "plead_apology"], keywords: ["đọc lén", "lén", "rình", "ngó", "ngủ chưa"], useWhen: "Khi lén ngó xem đối phương đang làm gì hoặc đã ngủ chưa" },
+    { id: "blob_popcorn", label: "Hóng hớt", emotions: ["sus_glare", "laugh_tease"], keywords: ["hóng", "giải thích", "kể đi", "xem"], useWhen: "Khi ngồi ăn bắp rang chờ đối phương trình bày" }
   ],
   cuppy: [
-    { id: "cuppy_love", label: "Yêu quá" },
-    { id: "cuppy_smile", label: "Cười tươi" },
-    { id: "cuppy_lol", label: "Haha" },
-    { id: "cuppy_rofl", label: "Cười lăn" },
-    { id: "cuppy_sad", label: "Buồn xỉu" },
-    { id: "cuppy_cry", label: "Khóc lụt" },
-    { id: "cuppy_upset", label: "Hờn dỗi" },
-    { id: "cuppy_angry", label: "Quạu rồi" },
-    { id: "cuppy_hmm", label: "Khó hiểu" },
-    { id: "cuppy_curious", label: "Tò mò" },
-    { id: "cuppy_love_mug", label: "Đôi ly" },
-    { id: "cuppy_cookie", label: "Ăn bánh" },
-    { id: "cuppy_greentea", label: "Matcha" },
-    { id: "cuppy_phone", label: "Nhắn tin" },
-    { id: "cuppy_hi", label: "Chào nè" },
-    { id: "cuppy_bye", label: "Bai bai" },
-    { id: "cuppy_tired", label: "Hết pin" },
-    { id: "cuppy_shine", label: "Lấp lánh" }
+    { id: "cuppy_love", label: "Yêu quá", emotions: ["love"], keywords: ["yêu", "thương", "tim"], useWhen: "Ly cà phê thả tim khi nói lời yêu ngọt ngào" },
+    { id: "cuppy_smile", label: "Cười tươi", emotions: ["laugh_tease", "love", "sleepy_greeting"], keywords: ["vui", "cười", "ngoan", "ok"], useWhen: "Khi đồng ý vui vẻ, mỉm cười thân thiện" },
+    { id: "cuppy_lol", label: "Haha", emotions: ["laugh_tease"], keywords: ["haha", "hihi", "cười"], useWhen: "Khi cười nhẹ trước câu nói dễ thương" },
+    { id: "cuppy_rofl", label: "Cười lăn", emotions: ["laugh_tease"], keywords: ["cười xỉu", "kkk", "hài", "bó tay"], useWhen: "Khi cười lăn lộn vì tình huống quá tấu hài" },
+    { id: "cuppy_sad", label: "Buồn xỉu", emotions: ["cry_drama"], keywords: ["buồn", "tủi", "chán"], useWhen: "Khi xịu mặt buồn bã, thiếu hơi người yêu" },
+    { id: "cuppy_cry", label: "Khóc lụt", emotions: ["cry_drama", "shock_confused"], keywords: ["khóc", "lộ hết", "trời ơi", "bất ngờ"], useWhen: "Khi khóc trào nước mắt hài hước kiểu vỡ kế hoạch" },
+    { id: "cuppy_upset", label: "Hờn dỗi", emotions: ["angry_jealous", "cry_drama"], keywords: ["dỗi", "hờn", "giận"], useWhen: "Khi hờn dỗi nhẹ nhàng muốn được quan tâm" },
+    { id: "cuppy_angry", label: "Quạu rồi", emotions: ["angry_jealous"], keywords: ["quạu", "tới công chuyện", "khóa cổng", "sofa", "giận"], useWhen: "Khi bốc hỏa gắt, nghiêm túc dằn mặt" },
+    { id: "cuppy_hmm", label: "Khó hiểu", emotions: ["sus_glare", "shock_confused"], keywords: ["ủa", "khoan", "nghi", "lạ"], useWhen: "Khi suy tư nghi hoặc chưa tin lời giải thích" },
+    { id: "cuppy_curious", label: "Tò mò", emotions: ["sus_glare", "shock_confused"], keywords: ["cái này", "con nào", "tò mò", "gì vậy"], useWhen: "Khi tò mò dò hỏi chi tiết câu chuyện" },
+    { id: "cuppy_love_mug", label: "Đôi ly", emotions: ["love", "hug_comfort", "gift_celebrate"], keywords: ["đôi", "cặp", "kỷ niệm", "yêu anh", "yêu em"], useWhen: "Hai ly đôi tình cảm cho cặp đôi làm hòa hoặc kỷ niệm" },
+    { id: "cuppy_cookie", label: "Ăn bánh", emotions: ["food_drink", "gift_celebrate"], keywords: ["bánh", "tiệm bánh", "bánh kem", "ăn"], useWhen: "Khi nhắc tới bánh kem, tiệm bánh hoặc đồ ăn vặt" },
+    { id: "cuppy_greentea", label: "Matcha", emotions: ["food_drink"], keywords: ["trà", "matcha", "uống", "cà phê"], useWhen: "Khi nhắc tới đồ uống, trà xanh, đi hẹn hò quán nước" },
+    { id: "cuppy_phone", label: "Nhắn tin", emotions: ["sus_glare", "sleepy_greeting", "shock_confused"], keywords: ["điện thoại", "đọc lén", "nhắn tin", "gọi", "ngủ chưa"], useWhen: "Khi nhắc tới điện thoại, đọc lén tin nhắn hoặc thức khuya nhắn tin" },
+    { id: "cuppy_hi", label: "Chào nè", emotions: ["sleepy_greeting", "laugh_tease"], keywords: ["chào", "alo", "có mặt", "về tới"], useWhen: "Khi mở đầu câu chuyện, báo đã về tới nơi" },
+    { id: "cuppy_bye", label: "Bai bai", emotions: ["sleepy_greeting"], keywords: ["bai", "đi ngủ", "tạm biệt", "về"], useWhen: "Khi chào tạm biệt hoặc chúc ngủ ngon" },
+    { id: "cuppy_tired", label: "Hết pin", emotions: ["sleepy_greeting", "cry_drama"], keywords: ["mệt", "ngủ", "khuya", "hết pin", "sofa"], useWhen: "Khi than mệt, buồn ngủ hoặc hết năng lượng" },
+    { id: "cuppy_shine", label: "Lấp lánh", emotions: ["gift_celebrate", "love"], keywords: ["nhẫn", "kỷ niệm", "bất ngờ", "đẹp", "lấp lánh"], useWhen: "Khi khoe quà, nhẫn kỷ niệm hoặc điều bất ngờ lung linh" }
   ],
   f3d: [
-    { id: "f3d_cat_heart", label: "Mèo tim" },
-    { id: "f3d_cat_joy", label: "Mèo cười" },
-    { id: "f3d_cat_cry", label: "Mèo khóc" },
-    { id: "f3d_cat_kiss", label: "Mèo hôn" },
-    { id: "f3d_cat_pout", label: "Mèo quạu" },
-    { id: "f3d_cat_weary", label: "Mèo sốc" },
-    { id: "f3d_pleading", label: "Cún con" },
-    { id: "f3d_hearts", label: "Ôm tim" },
-    { id: "f3d_kiss", label: "Hôn gió" },
-    { id: "f3d_cry", label: "Khóc to" },
-    { id: "f3d_steam", label: "Xì khói" },
-    { id: "f3d_melt", label: "Tan chảy" },
-    { id: "f3d_heart_hands", label: "Bắn tim" },
-    { id: "f3d_sparkle_heart", label: "Tim sáng" },
-    { id: "f3d_boba", label: "Trà sữa" },
-    { id: "f3d_rose", label: "Hoa hồng" }
+    { id: "f3d_cat_heart", label: "Mèo tim", emotions: ["love"], keywords: ["mèo", "yêu", "mê", "cưng"], useWhen: "Mèo 3D mắt tim cực ngọt khi khen yêu nhất" },
+    { id: "f3d_cat_joy", label: "Mèo cười", emotions: ["laugh_tease"], keywords: ["mèo", "cười", "haha", "vui"], useWhen: "Mèo 3D cười ra nước mắt khi câu chuyện hài hước" },
+    { id: "f3d_cat_cry", label: "Mèo khóc", emotions: ["cry_drama", "plead_apology"], keywords: ["mèo", "khóc", "tủi", "lộ hết"], useWhen: "Mèo 3D rơi lệ tủi thân đáng thương" },
+    { id: "f3d_cat_kiss", label: "Mèo hôn", emotions: ["kiss_flirt", "love"], keywords: ["mèo", "hôn", "thơm", "yêu"], useWhen: "Mèo 3D chu môi hôn gió thả thính" },
+    { id: "f3d_cat_pout", label: "Mèo quạu", emotions: ["angry_jealous"], keywords: ["mèo", "dỗi", "giận", "quạu", "tới công chuyện"], useWhen: "Mèo 3D dỗi gắt khi đang ghen hoặc hỏi tội" },
+    { id: "f3d_cat_weary", label: "Mèo sốc", emotions: ["shock_confused", "cry_drama"], keywords: ["mèo", "sốc", "hết hồn", "trời ơi", "đọc lén"], useWhen: "Mèo 3D ôm mặt sốc nặng kiểu toang rồi" },
+    { id: "f3d_pleading", label: "Cún con", emotions: ["plead_apology", "hug_comfort"], keywords: ["xin lỗi", "nũng", "báo cáo", "nóc nhà", "tha"], useWhen: "Ánh mắt long lanh cầu xin tha lỗi hoặc nũng nịu" },
+    { id: "f3d_hearts", label: "Ôm tim", emotions: ["love", "hug_comfort"], keywords: ["yêu", "thương", "ấm áp"], useWhen: "Mặt cười 3D đầy tim khi ngập tràn hạnh phúc" },
+    { id: "f3d_kiss", label: "Hôn gió", emotions: ["kiss_flirt", "love"], keywords: ["hôn", "hun", "ngọt", "chúc ngủ ngon"], useWhen: "Thả hôn gió 3D cực tình cảm" },
+    { id: "f3d_cry", label: "Khóc to", emotions: ["cry_drama"], keywords: ["khóc", "trời ơi", "lộ hết", "oà"], useWhen: "Khóc òa 3D hài hước khi bị bóc mẽ hoặc mất bất ngờ" },
+    { id: "f3d_steam", label: "Xì khói", emotions: ["angry_jealous"], keywords: ["tới công chuyện", "quạu", "giận", "khóa cổng"], useWhen: "Xì khói mũi 3D khi cực kỳ tức giận hoặc dọa phạt" },
+    { id: "f3d_melt", label: "Tan chảy", emotions: ["shock_confused", "love", "plead_apology"], keywords: ["tan chảy", "ngại", "xấu hổ", "ủa vậy hả"], useWhen: "Khi ngượng chín mặt, quê nhẹ hoặc tan chảy vì câu nói ngọt" },
+    { id: "f3d_heart_hands", label: "Bắn tim", emotions: ["love", "hug_comfort"], keywords: ["bắn tim", "cảm ơn", "yêu anh", "yêu em"], useWhen: "Hai tay ghép trái tim cảm ơn hoặc thể hiện tình yêu" },
+    { id: "f3d_sparkle_heart", label: "Tim sáng", emotions: ["love", "gift_celebrate"], keywords: ["kỷ niệm", "lấp lánh", "yêu", "đặc biệt"], useWhen: "Trái tim lấp lánh cho khoảnh khắc lãng mạn" },
+    { id: "f3d_boba", label: "Trà sữa", emotions: ["food_drink", "plead_apology"], keywords: ["trà sữa", "topping", "chuộc lỗi", "mua cho"], useWhen: "Khi nhắc tới trà sữa full topping để hối lộ làm hòa" },
+    { id: "f3d_rose", label: "Hoa hồng", emotions: ["gift_celebrate", "love", "kiss_flirt"], keywords: ["hoa", "kỷ niệm", "tặng", "lãng mạn"], useWhen: "Tặng hoa hồng 3D cho dịp kỷ niệm hoặc dỗ người yêu" }
   ]
 };
 
 const ALL_IMAGE_STICKERS = new Map(
-  Object.values(IMAGE_STICKER_PACKS)
-    .flat()
-    .map((item) => [item.id, { ...item, url: `./assets/stickers/${item.id}.webp?v=2` }])
+  Object.entries(IMAGE_STICKER_PACKS)
+    .flatMap(([pack, items]) =>
+      items.map((item) => [
+        item.id,
+        { ...item, pack, url: `./assets/stickers/${item.id}.webp?v=2` }
+      ])
+    )
 );
 
 const INLINE_EMOJIS = [
@@ -609,6 +727,12 @@ const els = {
   stickerTabs: $("sticker-tabs"),
   stickerGrid: $("sticker-grid"),
   stickerSpeakerSelect: $("sticker-speaker-select"),
+  stickerSuggestions: $("sticker-suggestions"),
+  stickerSuggestTitle: $("sticker-suggest-title"),
+  stickerSuggestMoods: $("sticker-suggest-moods"),
+  stickerSuggestQuote: $("sticker-suggest-quote"),
+  stickerSuggestList: $("sticker-suggest-list"),
+  aiStickerSuggestionsJson: $("ai-sticker-suggestions"),
   openTemplateModal: $("open-template-modal"),
   openThemeModal: $("open-theme-modal"),
   currentTemplateThumb: $("current-template-thumb"),
@@ -2232,6 +2356,7 @@ function applyTemplate(templateId) {
 function updateScriptCount() {
   const msgs = parseScript(els.script.value, { strict: false });
   els.scriptCount.textContent = msgs.length ? `${msgs.length} tin` : "0 tin";
+  updateStickerSuggestions(msgs);
 }
 
 function saveDraft() {
@@ -3168,6 +3293,259 @@ function bindEvents() {
   exposeAIProtocol();
 }
 
+/* ======================== AI EMOTION TAGGING & AUTO STICKER SUGGESTION ======================== */
+
+function normalizeVietnameseForMatch(text) {
+  return String(text ?? "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function containsTerm(normalizedText, term) {
+  if (!term) return false;
+  const t = term.toLowerCase();
+  if (t.includes(" ")) {
+    return normalizedText.includes(t);
+  }
+  const re = new RegExp(`(^|[^\\p{L}\\p{N}])${escapeRegExp(t)}($|[^\\p{L}\\p{N}])`, "u");
+  return re.test(normalizedText);
+}
+
+function findLatestTextMessageForSpeaker(messages, speaker) {
+  for (let i = messages.length - 1; i >= 0; i--) {
+    const msg = messages[i];
+    if (msg.speaker !== speaker) continue;
+    if (parseImageStickerId(msg.text)) continue;
+    if (isEmojiOnlyMessage(msg.text)) continue;
+    return { text: msg.text, turnIndex: i, exactSpeaker: true };
+  }
+  for (let i = messages.length - 1; i >= 0; i--) {
+    const msg = messages[i];
+    if (parseImageStickerId(msg.text)) continue;
+    return { text: msg.text, turnIndex: i, exactSpeaker: false };
+  }
+  return { text: "", turnIndex: -1, exactSpeaker: false };
+}
+
+function analyzeMessageEmotions(text) {
+  const raw = String(text ?? "");
+  const norm = normalizeVietnameseForMatch(raw);
+  const moodScores = {};
+  const moodEvidence = {};
+
+  for (const [moodId, def] of Object.entries(EMOTION_TAXONOMY)) {
+    let score = 0;
+    const hits = [];
+
+    for (const emoji of def.emojis) {
+      if (raw.includes(emoji)) {
+        score += 6;
+        hits.push(emoji);
+      }
+    }
+    for (const phrase of def.phrases) {
+      if (containsTerm(norm, phrase)) {
+        score += 5;
+        hits.push(phrase);
+      }
+    }
+    for (const word of def.words) {
+      if (containsTerm(norm, word)) {
+        score += 2.5;
+        hits.push(word);
+      }
+    }
+
+    if (score > 0) {
+      moodScores[moodId] = score;
+      moodEvidence[moodId] = [...new Set(hits)];
+    }
+  }
+
+  const detectedMoods = Object.entries(moodScores)
+    .sort((a, b) => b[1] - a[1])
+    .map(([id, score]) => ({
+      id,
+      label: EMOTION_TAXONOMY[id].label,
+      score: Math.round(score * 10) / 10,
+      hits: moodEvidence[id]
+    }));
+
+  return { moodScores, moodEvidence, detectedMoods, norm, raw };
+}
+
+function computeStickerSuggestionsForSpeaker(speaker = "Nữ", limit = 5, parsedMessages = null) {
+  const normalizedSpeaker = speaker === "Nam" ? "Nam" : "Nữ";
+  const messages = parsedMessages ?? parseScript(els.script.value, { strict: false });
+  const latest = findLatestTextMessageForSpeaker(messages, normalizedSpeaker);
+  const analysis = analyzeMessageEmotions(latest.text);
+
+  const scored = [];
+  for (const item of ALL_IMAGE_STICKERS.values()) {
+    let score = 0;
+    const matchedMoods = [];
+    const matchedTerms = [];
+
+    item.emotions.forEach((moodId, idx) => {
+      const mScore = analysis.moodScores[moodId] ?? 0;
+      if (mScore > 0) {
+        const weight = idx === 0 ? 1.0 : idx === 1 ? 0.65 : 0.45;
+        score += mScore * weight;
+        matchedMoods.push(moodId);
+        matchedTerms.push(...(analysis.moodEvidence[moodId] ?? []).slice(0, 2));
+      }
+    });
+
+    for (const kw of item.keywords ?? []) {
+      if (containsTerm(analysis.norm, kw)) {
+        score += kw.includes(" ") ? 6.5 : 4;
+        matchedTerms.push(kw);
+      }
+    }
+
+    if (score === 0 && analysis.detectedMoods.length === 0) {
+      // Friendly default when line has neutral wording
+      if (["blob_love", "blob_blush_plead", "cuppy_love_mug", "f3d_cat_heart", "blob_blep_wink"].includes(item.id)) {
+        score = 1;
+      }
+    }
+
+    if (score > 0) {
+      const uniqueTerms = [...new Set(matchedTerms)].slice(0, 4);
+      const moodLabels = matchedMoods.map((m) => EMOTION_TAXONOMY[m]?.label).filter(Boolean);
+      const reason = uniqueTerms.length
+        ? `Khớp "${uniqueTerms.join(", ")}" (${moodLabels.join(" · ") || item.label})`
+        : item.useWhen;
+      scored.push({
+        id: item.id,
+        pack: item.pack,
+        label: item.label,
+        emotions: item.emotions,
+        useWhen: item.useWhen,
+        score: Math.round(score * 10) / 10,
+        matchedMoods,
+        matchedTerms: uniqueTerms,
+        reason
+      });
+    }
+  }
+
+  scored.sort((a, b) => b.score - a.score);
+
+  // Pick top `limit` with light pack diversity so top 5 feels rich (max 3 from one pack when strong alternatives exist)
+  const picked = [];
+  const packCounts = {};
+  for (const cand of scored) {
+    if (picked.length >= limit) break;
+    const count = packCounts[cand.pack] ?? 0;
+    if (count >= 3 && scored.some((alt) => !picked.includes(alt) && (packCounts[alt.pack] ?? 0) < 2 && alt.score >= cand.score * 0.65)) {
+      continue;
+    }
+    picked.push(cand);
+    packCounts[cand.pack] = count + 1;
+  }
+  for (const cand of scored) {
+    if (picked.length >= limit) break;
+    if (!picked.includes(cand)) picked.push(cand);
+  }
+
+  return {
+    speaker: normalizedSpeaker,
+    lastMessage: latest.text,
+    lastMessageTurnIndex: latest.turnIndex,
+    exactSpeakerMatch: latest.exactSpeaker,
+    detectedMoods: analysis.detectedMoods.slice(0, 3),
+    recommendations: picked
+  };
+}
+
+function updateStickerSuggestions(parsedMessages = null) {
+  if (!els.stickerSuggestions || !els.stickerSuggestList) return;
+  const msgs = parsedMessages ?? parseScript(els.script.value, { strict: false });
+  const activeSpeaker = els.stickerSpeakerSelect?.value === "Nam" ? "Nam" : "Nữ";
+
+  const forNu = computeStickerSuggestionsForSpeaker("Nữ", 5, msgs);
+  const forNam = computeStickerSuggestionsForSpeaker("Nam", 5, msgs);
+  const activeResult = activeSpeaker === "Nam" ? forNam : forNu;
+
+  // 1. Live JSON-LD payload for BOTH speakers (readable by sandboxed AI browser agents)
+  if (els.aiStickerSuggestionsJson) {
+    els.aiStickerSuggestionsJson.textContent = JSON.stringify({
+      protocol: "meo-con-studio-sticker-suggest/1.0",
+      activeSpeaker,
+      rule: "Each speaker's recommendations are computed strictly from that speaker's most recent non-sticker text message.",
+      bySpeaker: {
+        "Nữ": forNu,
+        "Nam": forNam
+      }
+    });
+  }
+
+  // 2. Live DOM telemetry on #sticker-suggestions
+  const ds = els.stickerSuggestions.dataset;
+  ds.aiSpeaker = activeResult.speaker;
+  ds.aiSourceMessage = activeResult.lastMessage;
+  ds.aiDetectedMoods = activeResult.detectedMoods.map((m) => m.id).join(",");
+  ds.aiRecommendedIds = activeResult.recommendations.map((r) => r.id).join(",");
+
+  // 3. Render visual strip for human + AI clicking
+  els.stickerSuggestTitle.textContent = `✨ Gợi ý theo tin gần nhất của ${activeResult.speaker}`;
+  els.stickerSuggestMoods.replaceChildren();
+  const moodList = activeResult.detectedMoods.length
+    ? activeResult.detectedMoods.slice(0, 2)
+    : [{ id: "love", label: "Ngọt ngào" }];
+  for (const m of moodList) {
+    const chip = document.createElement("span");
+    chip.className = "mood-chip";
+    chip.dataset.aiMood = m.id;
+    chip.textContent = m.label;
+    els.stickerSuggestMoods.append(chip);
+  }
+
+  els.stickerSuggestQuote.textContent = activeResult.lastMessage
+    ? `“${activeResult.lastMessage}”`
+    : `Chưa có tin chữ của ${activeResult.speaker} — gợi ý sticker dễ thương mặc định`;
+
+  els.stickerSuggestList.replaceChildren();
+  const frag = document.createDocumentFragment();
+  activeResult.recommendations.forEach((rec, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sticker-btn suggested-sticker";
+    btn.dataset.insertImageSticker = rec.id;
+    btn.dataset.aiAction = "insert-recommended-sticker";
+    btn.dataset.aiRecommendedRank = String(idx + 1);
+    btn.dataset.aiMatchScore = String(rec.score);
+    btn.dataset.aiEmotions = rec.emotions.join(",");
+    btn.dataset.aiMatchReason = rec.reason;
+    btn.dataset.aiUseWhen = rec.useWhen;
+    btn.setAttribute("aria-label", `Gợi ý #${idx + 1} cho ${activeResult.speaker}: ${rec.label} (${rec.id})`);
+    btn.setAttribute("aria-description", `${rec.reason}. ${rec.useWhen}`);
+    btn.title = `#${idx + 1} · ${rec.label} — ${rec.reason}`;
+
+    const badge = document.createElement("span");
+    badge.className = "suggest-rank-badge";
+    badge.textContent = `#${idx + 1}`;
+
+    const img = document.createElement("img");
+    img.src = `./assets/stickers/${rec.id}.webp?v=2`;
+    img.alt = rec.label;
+
+    const lbl = document.createElement("small");
+    lbl.textContent = rec.label;
+
+    btn.append(badge, img, lbl);
+    btn.addEventListener("click", () => appendImageStickerTurn(rec.id, activeResult.speaker));
+    frag.append(btn);
+  });
+  els.stickerSuggestList.append(frag);
+}
+
 /* ======================== WINDOWS EMOJI & STICKER BAR ======================== */
 
 function insertEmojiAtCursor(emoji) {
@@ -3203,6 +3581,7 @@ function renderStickerBar() {
   const isEmoji = activeStickerTab === "emoji";
   els.stickerGrid.classList.toggle("image-mode", !isEmoji);
   els.stickerSpeakerSelect.hidden = isEmoji;
+  if (els.stickerSuggestions) els.stickerSuggestions.hidden = isEmoji;
   els.stickerGrid.replaceChildren();
 
   const frag = document.createDocumentFragment();
@@ -3228,8 +3607,12 @@ function renderStickerBar() {
       btn.className = "sticker-btn image-sticker";
       btn.dataset.insertImageSticker = item.id;
       btn.dataset.aiAction = "insert-image-sticker-turn";
+      btn.dataset.aiEmotions = (item.emotions ?? []).join(",");
+      btn.dataset.aiKeywords = (item.keywords ?? []).join(",");
+      btn.dataset.aiUseWhen = item.useWhen ?? "";
       btn.setAttribute("aria-label", `Gửi sticker ${item.label} (${item.id}) như 1 tin nhắn riêng`);
-      btn.title = `Gửi riêng 1 tin nhắn sticker: ${item.label}`;
+      btn.setAttribute("aria-description", `${item.useWhen || item.label} · Cảm xúc: ${(item.emotions ?? []).join(", ")}`);
+      btn.title = `${item.label} — ${item.useWhen || "Gửi riêng 1 tin nhắn sticker"}`;
       const img = document.createElement("img");
       img.src = `./assets/stickers/${item.id}.webp?v=2`;
       img.alt = item.label;
@@ -3253,6 +3636,10 @@ function bindStickerBar() {
     });
   }
 
+  els.stickerSpeakerSelect.addEventListener("change", () => {
+    updateStickerSuggestions();
+  });
+
   for (const tab of els.stickerTabs.querySelectorAll("[data-stk-tab]")) {
     tab.addEventListener("click", () => {
       activeStickerTab = tab.dataset.stkTab;
@@ -3266,13 +3653,14 @@ function bindStickerBar() {
   }
 
   renderStickerBar();
+  updateStickerSuggestions();
 }
 
 /* ======================== AI AGENT PROTOCOL BRIDGE ======================== */
 
 function exposeAIProtocol() {
   window.MeoConStudioAI = {
-    protocol: "meo-con-studio-ai/1.0",
+    protocol: "meo-con-studio-ai/1.1",
     getManifest() {
       const node = $("ai-agent-manifest");
       return node ? JSON.parse(node.textContent) : null;
@@ -3284,7 +3672,8 @@ function exposeAIProtocol() {
         hasPhoto: Boolean(assets.photo),
         isPhotoCropped: Boolean(currentCroppedBlobUrl),
         cardRect: { ...lastCardRect },
-        telemetry: { ...els.resultStage.dataset }
+        telemetry: { ...els.resultStage.dataset },
+        stickerSuggestions: this.suggestStickersForAllSpeakers(5)
       };
     },
     async setTheme(themeId) {
@@ -3324,8 +3713,32 @@ function exposeAIProtocol() {
       await appendImageStickerTurn(stickerId, speaker);
       return this.getState();
     },
-    listStickers() {
-      return IMAGE_STICKER_PACKS;
+    suggestStickersForSpeaker(speaker = "Nữ", limit = 5) {
+      return computeStickerSuggestionsForSpeaker(speaker, limit);
+    },
+    suggestStickersForAllSpeakers(limit = 5) {
+      return {
+        "Nữ": computeStickerSuggestionsForSpeaker("Nữ", limit),
+        "Nam": computeStickerSuggestionsForSpeaker("Nam", limit)
+      };
+    },
+    async insertBestStickerForSpeaker(speaker = "Nữ", rank = 0) {
+      const result = computeStickerSuggestionsForSpeaker(speaker, Math.max(5, rank + 1));
+      const chosen = result.recommendations[rank] ?? result.recommendations[0];
+      if (!chosen) return null;
+      await appendImageStickerTurn(chosen.id, result.speaker);
+      return { chosen, suggestionContext: result, state: this.getState() };
+    },
+    listEmotionTaxonomy() {
+      return EMOTION_TAXONOMY;
+    },
+    listStickers(filter = {}) {
+      const all = [...ALL_IMAGE_STICKERS.values()];
+      return all.filter((item) => {
+        if (filter.pack && item.pack !== filter.pack) return false;
+        if (filter.emotion && !(item.emotions ?? []).includes(filter.emotion)) return false;
+        return true;
+      });
     }
   };
 }

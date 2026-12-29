@@ -6,23 +6,64 @@
   <meta name="description" content="Mèo Con Studio — Công cụ dựng ảnh chat 9:16 organic chuẩn Messenger với 18 chủ đề & 5 template (Nữ gửi · Nam nhận · Avatar mèo), chạy 100% trên trình duyệt.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ed165e'/%3E%3Cpath d='M16 24 20 12 29 20h6l9-8 4 12c2 5 2 12-1 17-3 6-9 10-15 10s-12-4-15-10c-3-5-3-12-1-17Z' fill='white'/%3E%3Ccircle cx='25' cy='34' r='2.8' fill='%23ed165e'/%3E%3Ccircle cx='39' cy='34' r='2.8' fill='%23ed165e'/%3E%3Cpath d='M29 40q3 3 6 0' stroke='%23ed165e' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
   <title>Mèo Con Studio — Dựng ảnh chat 9:16 organic</title>
-  <link rel="stylesheet" href="./styles.css?v=2">
+  <link rel="stylesheet" href="./styles.css?v=3">
   <script type="application/ld+json" id="ai-agent-manifest">
   {
-    "protocol": "meo-con-studio-ai/1.0",
+    "protocol": "meo-con-studio-ai/1.1",
     "app": "Mèo Con Studio",
     "globalUrl": "https://le-hai-dang.github.io/messenger-love-photo-card/",
     "purpose": "Generate a single deterministic organic 9:16 (1080x1920 or 2160x3840) Messenger chat photo card from 1 couple/portrait photo and 1 Nam/Nữ script. Reversed Girlfriend POV: Nữ = right sender bubble, Nam = left receiver bubble with bunny-eared cat avatar.",
-    "liveSync": "Editing textarea#script or any slider/setting updates the preview canvas immediately in real time and refreshes a#download-png without needing to click button#generate.",
+    "liveSync": "Editing textarea#script or any slider/setting updates the preview canvas immediately in real time, refreshes #sticker-suggestions & #ai-sticker-suggestions for each speaker's latest text turn, and updates a#download-png without needing to click button#generate.",
     "workflow": [
       "1. Wait for #result-stage[data-state='ready'].",
       "2. Upload user photo to input#photo-upload via setInputFiles and wait for #photo-status[data-has-photo='true'].",
       "3. Optional crop: if user wants to crop original photo or remove unwanted edges/text, click #open-crop-modal, select ratio [data-ratio='free|4:3|1:1|4:5|9:16'], drag #crop-canvas, click #apply-crop.",
-      "4. Fill exact Nam:/Nữ: dialogue into textarea#script (or click sticker/emoji buttons in #sticker-bar). Standalone 1-3 emoji turns render as large bubble-free Messenger stickers.",
+      "4. Fill exact Nam:/Nữ: dialogue into textarea#script. For cute standalone Messenger stickers, inspect #sticker-suggestions (or JSON-LD #ai-sticker-suggestions) which automatically analyzes EACH speaker's most recent text message and ranks matching emotion-tagged stickers, then click a recommended button or append 'Nữ: [sticker:<id>]' / 'Nam: [sticker:<id>]'.",
       "5. Optional style: click #open-template-modal -> [data-template='<id>'] (5 layouts) and/or #open-theme-modal -> [data-theme='<id>'] (18 themes).",
       "6. Optional fine-tuning: adjust photo brightness/contrast/zoom/position, clear-to-blur divider height & softness, chat vertical position/scale/font/colors based on user goal.",
       "7. Inspect #result-stage data-* telemetry and visually verify rendered PNG, then click a#download-png."
     ],
+    "autoStickerSuggestionProtocol": {
+      "rule": "When choosing a sticker for speaker S ('Nữ' or 'Nam'), ALWAYS base the choice on speaker S's MOST RECENT non-sticker text message in textarea#script (not the other speaker's line). Switching #sticker-speaker-select automatically updates #sticker-suggestions for that speaker; JSON-LD #ai-sticker-suggestions always exposes live ranked suggestions for BOTH 'Nữ' and 'Nam' simultaneously.",
+      "liveJsonLdElement": "#ai-sticker-suggestions",
+      "liveDomStrip": "#sticker-suggestions",
+      "domAttributes": [
+        "data-ai-speaker",
+        "data-ai-source-message",
+        "data-ai-detected-moods",
+        "data-ai-recommended-ids"
+      ],
+      "stickerButtonAttributes": [
+        "data-insert-image-sticker",
+        "data-ai-emotions",
+        "data-ai-keywords",
+        "data-ai-use-when",
+        "data-ai-recommended-rank",
+        "data-ai-match-score",
+        "data-ai-match-reason"
+      ],
+      "jsBridgeMethods": [
+        "window.MeoConStudioAI.suggestStickersForSpeaker(speaker, limit)",
+        "window.MeoConStudioAI.suggestStickersForAllSpeakers(limit)",
+        "window.MeoConStudioAI.insertBestStickerForSpeaker(speaker, rank)",
+        "window.MeoConStudioAI.listEmotionTaxonomy()",
+        "window.MeoConStudioAI.listStickers(filter)"
+      ],
+      "emotionTaxonomy": {
+        "love": "Yêu thương, ngọt ngào, nhớ nhung, thổ lộ",
+        "kiss_flirt": "Hôn gió, thả thính, trêu ngọt",
+        "hug_comfort": "Ôm ấp, an ủi, chui chăn, làm lành",
+        "plead_apology": "Nũng nịu, xin lỗi, mắt long lanh, cầu hòa",
+        "angry_jealous": "Dỗi, ghen nhẹ, hỏi tội, phồng má, quạu",
+        "sus_glare": "Nghi ngờ, lườm, tra hỏi, hóng hớt",
+        "shock_confused": "Ủa gì vậy, sốc nhẹ, đổ mồ hôi, lộ bí mật",
+        "cry_drama": "Khóc hu hu, tủi thân, buồn xỉu, làm quá hài hước",
+        "laugh_tease": "Cười xỉu, cà khịa vui, nháy mắt trêu",
+        "gift_celebrate": "Tặng hoa, quà, bánh kem, nhẫn, kỷ niệm, bất ngờ",
+        "food_drink": "Trà sữa, matcha, bánh, đồ ăn uống rủ đi chơi",
+        "sleepy_greeting": "Hỏi ngủ chưa, khuya, mệt, chào, tạm biệt"
+      }
+    },
     "intentPlaybook": {
       "crop_original_photo": {
         "when": "User photo has unwanted edges, old chat overlay, or needs tighter framing before composing",
@@ -64,9 +105,11 @@
         }
       },
       "insert_emoji_or_sticker": {
-        "when": "User wants emojis inside text or cute standalone Messenger image stickers as separate chat messages",
-        "syntax": "Standalone image sticker turn: 'Nữ: [sticker:<id>]' or 'Nam: [sticker:<id>]' (renders bubble-free at ~205px like real Messenger). Inline emoji: click Emoji tab or type directly.",
+        "when": "User wants emojis inside text or cute standalone Messenger image stickers matching a speaker's latest message",
+        "syntax": "Standalone image sticker turn: 'Nữ: [sticker:<id>]' or 'Nam: [sticker:<id>]' (renders bubble-free at ~200px like real Messenger). Inline emoji: click Emoji tab or type directly.",
         "controls": {
+          "autoSuggestionsStrip": "#sticker-suggestions",
+          "autoSuggestionsJsonLd": "#ai-sticker-suggestions",
           "tabs": "#sticker-tabs [data-stk-tab='blob|cuppy|f3d|emoji']",
           "speakerSwitch": "#sticker-speaker-select",
           "imageStickerButton": "#sticker-bar [data-insert-image-sticker='<id>']",
@@ -124,7 +167,8 @@
     ]
   }
   </script>
-  <script type="module" src="./app.js?v=2"></script>
+  <script type="application/ld+json" id="ai-sticker-suggestions">{"protocol":"meo-con-studio-sticker-suggest/1.0","activeSpeaker":"Nữ","bySpeaker":{}}</script>
+  <script type="module" src="./app.js?v=3"></script>
 </head>
 <body>
   <header class="topbar">
@@ -142,7 +186,7 @@
     </div>
   </header>
 
-  <main data-ai-app="meo-con-studio" data-ai-protocol="1.0" data-ai-manifest="#ai-agent-manifest">
+  <main data-ai-app="meo-con-studio" data-ai-protocol="1.1" data-ai-manifest="#ai-agent-manifest" data-ai-sticker-suggestions="#ai-sticker-suggestions">
     <div class="intro">
       <div>
         <p class="eyebrow">ẢNH 9:16 ORGANIC · 18 CHỦ ĐỀ · 5 TEMPLATE · NỮ GỬI → NAM NHẬN</p>
@@ -357,10 +401,18 @@
                 <button type="button" class="stk-tab" data-stk-tab="f3d" aria-selected="false">3D Mịn (16)</button>
                 <button type="button" class="stk-tab" data-stk-tab="emoji" aria-selected="false">Emoji chữ</button>
               </div>
-              <select id="sticker-speaker-select" class="sticker-speaker-select" aria-label="Người gửi sticker" title="Chọn người gửi khi thả sticker riêng">
+              <select id="sticker-speaker-select" class="sticker-speaker-select" aria-label="Người gửi sticker" title="Chọn người gửi khi thả sticker riêng" data-ai-action="select-sticker-speaker" data-ai-intent="Select speaker ('Nữ' or 'Nam') to send standalone sticker and auto-refresh emotion suggestions based on that speaker's most recent text message">
                 <option value="Nữ">Nữ gửi →</option>
                 <option value="Nam">← Nam gửi</option>
               </select>
+            </div>
+            <div id="sticker-suggestions" class="sticker-suggestions" data-ai-section="auto-sticker-suggestions" data-ai-purpose="Automatically ranks top 5 cute stickers matching the selected speaker's MOST RECENT non-sticker text message in textarea#script." aria-live="polite">
+              <div class="sticker-suggest-head">
+                <span id="sticker-suggest-title" class="sticker-suggest-title">✨ Gợi ý theo tin gần nhất</span>
+                <span id="sticker-suggest-moods" class="sticker-suggest-moods"></span>
+              </div>
+              <div id="sticker-suggest-quote" class="sticker-suggest-quote"></div>
+              <div id="sticker-suggest-list" class="sticker-suggest-list" role="group" aria-label="Sticker gợi ý tự động theo cảm xúc tin gần nhất"></div>
             </div>
             <div id="sticker-grid" class="sticker-grid image-mode" role="group" aria-label="Danh sách sticker dễ thương và emoji"></div>
           </div>
