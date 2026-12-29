@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ghép ảnh cặp đôi với khung chat Messenger Love thật (Nữ gửi · Nam nhận · Avatar mèo), xuất ảnh 9:16 chuẩn organic trên máy của bạn.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ed165e'/%3E%3Cpath d='M32 47 15 31C3 16 24 8 32 23 40 8 61 16 49 31Z' fill='white'/%3E%3C/svg%3E">
+  <title>Messenger Love Photo Card — Nữ gửi · Nam nhận</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-icon" aria-hidden="true">♡</span>
+      <span>LOVE<span class="brand-light"> / PHOTO CARD</span></span>
+    </a>
+    <div class="topbar-right">
+      <span class="local-badge"><i></i> Chạy hoàn toàn trên máy</span>
+      <span id="save-state" role="status">Sẵn sàng</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div>
+        <p class="eyebrow">ẢNH 9:16 · MESSENGER LOVE THẬT · NỮ GỬI → NAM NHẬN</p>
+        <h1>Messenger Love<br><span> Photo Card</span><span class="title-dot">.</span></h1>
+        <p class="intro-copy">1 ảnh cặp đôi + 1 kịch bản Nam/Nữ → xuất 1 ảnh 9:16 organic chuẩn khung chat tình yêu Messenger.</p>
+      </div>
+      <div class="intro-stamp">
+        <span>♡</span>
+        WALLPAPER GỐC META
+        <b>1080 × 1920 · PNG · ORGANIC</b>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <section class="editor-column" aria-label="Nhập ảnh và kịch bản">
+        <!-- Step 01: Photo -->
+        <div class="panel photo-panel">
+          <div class="section-title">
+            <span class="step">01</span>
+            <h2>Ảnh cặp đôi (nền trên)</h2>
+            <span id="photo-status" class="count-pill" data-has-photo="false">Chưa chọn ảnh</span>
+          </div>
+          <p class="muted">Tải 1 ảnh thật của cặp đôi. Phần dưới ảnh sẽ tự tan mờ sang tông hồng tình yêu, không cắt cứng.</p>
+
+          <label id="photo-dropzone" class="photo-dropzone" for="photo-upload">
+            <img id="photo-thumb" alt="Xem trước ảnh nền" hidden>
+            <div id="photo-placeholder" class="photo-placeholder">
+              <span class="photo-icon" aria-hidden="true">＋</span>
+              <strong>Chọn hoặc kéo thả ảnh cặp đôi</strong>
+              <span>PNG, JPG, WebP, AVIF · ưu tiên ảnh chân dung / selfie</span>
+            </div>
+            <input id="photo-upload" type="file" accept="image/png,image/jpeg,image/webp,image/avif">
+          </label>
+
+          <div class="photo-actions">
+            <button id="photo-clear" class="text-button" type="button" hidden>Xóa ảnh đã chọn</button>
+            <span id="photo-meta" class="meta-text">Đang dùng nền mẫu dịu</span>
+          </div>
+
+          <div class="field-grid compact-grid">
+            <label class="field" for="setting-photoOffsetY">
+              <span>Căn dọc mặt ảnh · %</span>
+              <input id="setting-photoOffsetY" data-setting="photoOffsetY" type="number" min="0" max="100" step="1" value="16">
+            </label>
+            <label class="field" for="setting-photoZoom">
+              <span>Phóng ảnh · ×</span>
+              <input id="setting-photoZoom" data-setting="photoZoom" type="number" min="1" max="2.2" step="0.05" value="1">
+            </label>
+          </div>
+        </div>
+
+        <!-- Step 02: Script -->
+        <div class="panel script-panel">
+          <div class="section-title">
+            <span class="step">02</span>
+            <h2>Kịch bản Nam / Nữ</h2>
+            <span id="script-count" class="count-pill">5 tin</span>
+          </div>
+
+          <div class="direction-banner" aria-label="Quy ước hai bên tin nhắn">
+            <span class="dir-chip left"><i></i> <b>Nam</b> · Bên trái (Avatar mèo)</span>
+            <span class="dir-chip right"><i></i> <b>Nữ</b> · Bên phải (Người gửi)</span>
+          </div>
+
+          <div class="sample-toolbar">
+            <span>KỊCH BẢN MẪU</span>
+            <button id="sample-sweet" class="text-button" type="button">5 tin (hỏi tội)</button>
+            <button id="sample-short" class="text-button" type="button">4 tin (ngắn)</button>
+          </div>
+
+          <label class="sr-only" for="script">Kịch bản hội thoại Nam Nữ</label>
+          <textarea id="script" spellcheck="false" placeholder="Nữ: Anh ngủ chưa? Giải thích ngay cho em cái này!!&#10;Nam: Ủa khoan... em đọc lén điện thoại anh à? 😨"></textarea>
+
+          <div class="editor-note">
+            <span>Mỗi tin bắt đầu bằng <code>Nữ:</code> hoặc <code>Nam:</code>. Giữ nguyên dấu &amp; emoji.</span>
+            <kbd>⌘ Enter</kbd>
+          </div>
+
+          <div class="field-grid quick-grid">
+            <label class="field" for="setting-receiverName">
+              <span>Tên người nhận (Nam)</span>
+              <input id="setting-receiverName" data-setting="receiverName" type="text" value="Anh yêu ❤️" placeholder="Anh yêu ❤️">
+            </label>
+            <label class="field" for="setting-chatTime">
+              <span>Mốc giờ (để trống để ẩn)</span>
+              <input id="setting-chatTime" data-setting="chatTime" type="text" value="Hôm nay 22:15" placeholder="Hôm nay 22:15">
+            </label>
+            <label class="field" for="setting-chatTopPercent">
+              <span>Vị trí khung chat (dời xuống) · %</span>
+              <input id="setting-chatTopPercent" data-setting="chatTopPercent" type="number" min="32" max="62" step="1" value="47">
+            </label>
+            <label class="field" for="setting-backdropStyle">
+              <span>Kiểu nền chuyển sắc dưới</span>
+              <select id="setting-backdropStyle" data-setting="backdropStyle">
+                <option value="love-pink">Hồng tình yêu dịu (Mặc định)</option>
+                <option value="photo-blur">Tự động theo tông ảnh</option>
+                <option value="warm-peach">Hồng đào ấm</option>
+              </select>
+            </label>
+          </div>
+
+          <button id="generate" type="button" class="primary wide">
+            <span aria-hidden="true">✦</span>
+            Generate ảnh 9:16
+            <span class="button-end" aria-hidden="true">↗</span>
+          </button>
+        </div>
+
+        <!-- Step 03: Avatar & Advanced -->
+        <div class="panel avatar-panel">
+          <div class="section-title">
+            <span class="step">03</span>
+            <h2>Avatar mèo &amp; khung chat</h2>
+          </div>
+
+          <div class="avatar-row">
+            <img id="avatar-preview" alt="Avatar nhân vật Nam" src="./assets/avatar-cat.jpg">
+            <div class="avatar-info">
+              <strong>Avatar Nam (Bên trái)</strong>
+              <span id="avatar-description">Mèo tai thỏ · ảnh mặc định giống web gốc</span>
+              <button id="avatar-default" class="text-button" type="button">Dùng lại mèo mặc định</button>
+            </div>
+            <label class="upload-button">
+              Đổi avatar
+              <input id="avatar-upload" aria-label="Upload avatar Nam" type="file" accept="image/png,image/jpeg,image/webp,image/avif">
+            </label>
+          </div>
+
+          <div class="toggle-list">
+            <label class="toggle-item">
+              <input id="setting-showHeader" data-setting="showHeader" type="checkbox" checked>
+              <span>Hiện thanh tiêu đề Messenger (avatar + tên + gọi)</span>
+            </label>
+            <label class="toggle-item">
+              <input id="setting-showComposer" data-setting="showComposer" type="checkbox" checked>
+              <span>Hiện thanh nhập tin nhắn &amp; nút tim Messenger</span>
+            </label>
+            <label class="toggle-item">
+              <input id="setting-showSeen" data-setting="showSeen" type="checkbox" checked>
+              <span>Hiện dấu đã xem (avatar nhỏ góc phải cuối tin Nữ)</span>
+            </label>
+          </div>
+
+          <details id="advanced-details">
+            <summary><span>Tùy chỉnh chi tiết (cỡ chữ, màu, độ nét)</span><span aria-hidden="true">+</span></summary>
+            <div class="field-grid detail-fields">
+              <label class="field" for="setting-receiverStatus">
+                <span>Trạng thái hoạt động</span>
+                <input id="setting-receiverStatus" data-setting="receiverStatus" type="text" value="Đang hoạt động" placeholder="Đang hoạt động">
+              </label>
+              <label class="field" for="setting-scale">
+                <span>Chất lượng xuất</span>
+                <select id="setting-scale" data-setting="scale">
+                  <option value="1">1× · 1080 × 1920 (TikTok chuẩn)</option>
+                  <option value="2">2× · 2160 × 3840 (Siêu nét)</option>
+                </select>
+              </label>
+              <label class="field" for="setting-fontSize">
+                <span>Cỡ chữ tin nhắn · px</span>
+                <input id="setting-fontSize" data-setting="fontSize" type="number" min="20" max="42" step="1" value="26">
+              </label>
+              <label class="field" for="setting-cardWidth">
+                <span>Rộng khung chat · px</span>
+                <input id="setting-cardWidth" data-setting="cardWidth" type="number" min="760" max="980" step="4" value="888">
+              </label>
+              <label class="field" for="setting-senderColor">
+                <span>Màu bubble Nữ (gửi)</span>
+                <input id="setting-senderColor" data-setting="senderColor" type="color" value="#f9025a">
+              </label>
+              <label class="field" for="setting-receiverColor">
+                <span>Màu bubble Nam (nhận)</span>
+                <input id="setting-receiverColor" data-setting="receiverColor" type="color" value="#fff5f5">
+              </label>
+              <label class="field" for="setting-photoFadeHeight">
+                <span>Vùng ảnh rõ phía trên · %</span>
+                <input id="setting-photoFadeHeight" data-setting="photoFadeHeight" type="number" min="42" max="76" step="1" value="60">
+              </label>
+              <label class="field" for="setting-strokeReduction">
+                <span>Làm mảnh nét chữ · 0–1</span>
+                <input id="setting-strokeReduction" data-setting="strokeReduction" type="number" min="0" max="0.8" step="0.05" value="0.22">
+              </label>
+            </div>
+          </details>
+
+          <button id="reset" class="reset-button" type="button">
+            <span aria-hidden="true">↺</span> Reset về thông số chuẩn Messenger Love
+          </button>
+        </div>
+
+        <p class="privacy-note"><span aria-hidden="true">⌁</span> Mọi ảnh và kịch bản chỉ xử lý trực tiếp trên trình duyệt, không tải lên máy chủ.</p>
+      </section>
+
+      <!-- Right Column: Single Final 9:16 Output -->
+      <section class="preview-column" aria-label="Ảnh thành phẩm 9:16">
+        <div class="preview-toolbar">
+          <div>
+            <div class="section-title">
+              <span class="step">04</span>
+              <h2>Ảnh thành phẩm 9:16</h2>
+              <span id="output-dimensions" class="count-pill">1080 × 1920</span>
+            </div>
+            <p id="preview-summary" class="muted">Ảnh xem trước chính là file PNG xuất ra, không watermark, không AI.</p>
+          </div>
+          <a id="download-png" class="dark-button disabled" aria-disabled="true" download="messenger-love-card.png" href="#">
+            <span aria-hidden="true">↓</span> Tải PNG
+          </a>
+        </div>
+
+        <div id="notice" class="notice" role="alert" hidden></div>
+
+        <div id="result-stage" class="result-stage" data-state="idle">
+          <div class="phone-frame">
+            <img id="result-image" alt="Ảnh thành phẩm Messenger Love 9:16">
+          </div>
+        </div>
+
+        <div class="preview-footer">
+          <span class="mini-heart">♡</span>
+          <p>Wallpaper tình yêu gốc Meta · Avatar mèo · Nữ gửi / Nam nhận · Không watermark.</p>
+          <span id="output-meta">PNG · 1080 × 1920</span>
+        </div>
+      </section>
+    </div>
+
+    <footer class="page-footer">
+      <span>LOVE / PHOTO CARD</span>
+      <p>Công cụ dựng ảnh chat tình yêu organic dành riêng cho TikTok 9:16.</p>
+      <span>Chạy 100% trên trình duyệt.</span>
+    </footer>
+  </main>
+</body>
+</html>
