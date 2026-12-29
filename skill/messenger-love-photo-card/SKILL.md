@@ -3,9 +3,11 @@ name: messenger-love-photo-card
 description: >-
   Generate a single organic 9:16 (1080×1920) TikTok chat photo card using **Mèo Con Studio**
   (global public web app: https://le-hai-dang.github.io/messenger-love-photo-card/) with 1
-  portrait/couple photo and 1 Nam/Nữ dialogue script. Supports 7 organic Messenger themes (Tình yêu
-  Meta gốc, Xanh gốc, Đêm tối Dark Mode, Tím mộng, Matcha, Hoàng hôn, Biển xanh) and 5 layout
-  templates (Thẻ tan mờ, Kính mờ Full, Polaroid, Tờ đáy iOS, Thả nổi) with reversed speaker sides
+  portrait/couple photo and 1 Nam/Nữ dialogue script. Supports 18 curated Messenger themes
+  (Tình yêu, Hoa anh đào, Dâu rừng, Kẹo ngọt, Trà sữa, Đêm tối, Vũ trụ sao, Lo-Fi Đêm mưa,
+  Tím khói, Biển đêm, Đồng quê Cottagecore, Matcha, Hoàng hôn, Biển xanh, Mùa thu, Xanh gốc,
+  Sắc màu Tie-Dye, Tối giản) via a compact mini-card popup gallery and 5 layout templates
+  (Thẻ tan mờ, Kính mờ Full, Polaroid, Tờ đáy iOS, Thả nổi) with reversed speaker sides
   (Nữ sender on right, Nam receiver on left with bunny-eared cat avatar), balanced 38px text,
   and "Hôm qua" default timestamp. Runs 100% via the global web URL with no local repository
   required. Use automatically or via `/messenger-love-photo-card` whenever the user supplies a
@@ -20,7 +22,7 @@ Turn **2 inputs** (**1 real couple/portrait photo** + **1 `Nữ:` / `Nam:` dialo
 > `https://le-hai-dang.github.io/messenger-love-photo-card/`
 >
 > Everything runs 100% client-side in the browser (images and scripts are never uploaded to any backend server).
-> Supports **7 Messenger themes** (`love`, `classic`, `dark`, `berry`, `matcha`, `sunset`, `ocean`) and **5 layout templates** (`fade-card`, `full-glass`, `polaroid`, `split-sheet`, `minimal-bubbles`).
+> Supports **18 Messenger themes** (`love`, `sakura`, `berry`, `candy`, `milk-tea`, `dark`, `astro`, `lofi`, `cyber-lavender`, `midnight-ocean`, `cottagecore`, `matcha`, `sunset`, `ocean`, `autumn`, `classic`, `tiedye`, `monochrome`) and **5 layout templates** (`fade-card`, `full-glass`, `polaroid`, `split-sheet`, `minimal-bubbles`) via clean mini-card popups.
 
 > **Detailed selectors, drag/layout tuning, and browser subagent prompt template:**
 > [references/browser-workflow.md](./references/browser-workflow.md)

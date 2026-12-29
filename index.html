@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Mèo Con Studio — Công cụ dựng ảnh chat 9:16 organic chuẩn Messenger nhiều chủ đề & nhiều template (Nữ gửi · Nam nhận · Avatar mèo), chạy 100% trên trình duyệt.">
+  <meta name="description" content="Mèo Con Studio — Công cụ dựng ảnh chat 9:16 organic chuẩn Messenger với 18 chủ đề & 5 template (Nữ gửi · Nam nhận · Avatar mèo), chạy 100% trên trình duyệt.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ed165e'/%3E%3Cpath d='M16 24 20 12 29 20h6l9-8 4 12c2 5 2 12-1 17-3 6-9 10-15 10s-12-4-15-10c-3-5-3-12-1-17Z' fill='white'/%3E%3Ccircle cx='25' cy='34' r='2.8' fill='%23ed165e'/%3E%3Ccircle cx='39' cy='34' r='2.8' fill='%23ed165e'/%3E%3Cpath d='M29 40q3 3 6 0' stroke='%23ed165e' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
   <title>Mèo Con Studio — Dựng ảnh chat 9:16 organic</title>
   <link rel="stylesheet" href="./styles.css">
@@ -28,9 +28,9 @@
   <main>
     <div class="intro">
       <div>
-        <p class="eyebrow">ẢNH 9:16 ORGANIC · 7 CHỦ ĐỀ · 5 TEMPLATE · NỮ GỬI → NAM NHẬN</p>
+        <p class="eyebrow">ẢNH 9:16 ORGANIC · 18 CHỦ ĐỀ · 5 TEMPLATE · NỮ GỬI → NAM NHẬN</p>
         <h1>Mèo Con<br><span> Studio</span><span class="title-dot">.</span></h1>
-        <p class="intro-copy">1 ảnh + 1 kịch bản Nam/Nữ → đổi nhanh chủ đề Messenger, chọn template khung 9:16, nắm kéo &amp; tùy chỉnh mọi chi tiết.</p>
+        <p class="intro-copy">1 ảnh + 1 kịch bản Nam/Nữ → chọn nhanh 18 chủ đề Messenger &amp; 5 template 9:16, nắm kéo &amp; tùy chỉnh mọi chi tiết.</p>
       </div>
       <div class="intro-stamp">
         <span>🐾</span>
@@ -41,77 +41,26 @@
 
     <div class="workspace">
       <section class="editor-column" aria-label="Chọn template, chủ đề, ảnh và kịch bản">
-        <!-- Step 00: Template & Theme Picker -->
-        <div class="panel style-panel">
-          <div class="section-title">
-            <span class="step">★</span>
-            <h2>Template &amp; Chủ đề màu</h2>
-            <span id="active-style-pill" class="count-pill">Thẻ tan mờ · Tình yêu</span>
-          </div>
+        <!-- Compact Style Bar (opens clean Popups — zero clutter!) -->
+        <div class="panel compact-style-panel">
+          <div class="compact-triggers">
+            <button id="open-template-modal" class="selector-trigger" type="button" aria-haspopup="dialog">
+              <span id="current-template-thumb" class="tpl-icon tpl-fade"></span>
+              <span class="trigger-text">
+                <small>Template khung</small>
+                <strong id="current-template-name">Thẻ tan mờ</strong>
+              </span>
+              <span class="trigger-caret" aria-hidden="true">Đổi ▾</span>
+            </button>
 
-          <div class="picker-block">
-            <span class="picker-label">CHỌN TEMPLATE BỐ CỤC (5 KIỂU)</span>
-            <div id="template-picker" class="template-grid" role="radiogroup" aria-label="Template bố cục">
-              <button type="button" class="template-card active" data-template="fade-card" aria-pressed="true">
-                <span class="tpl-icon tpl-fade"></span>
-                <strong>Thẻ tan mờ</strong>
-                <small>Ảnh mờ dần + thẻ</small>
-              </button>
-              <button type="button" class="template-card" data-template="full-glass" aria-pressed="false">
-                <span class="tpl-icon tpl-glass"></span>
-                <strong>Kính mờ Full</strong>
-                <small>Ảnh tràn 9:16</small>
-              </button>
-              <button type="button" class="template-card" data-template="polaroid" aria-pressed="false">
-                <span class="tpl-icon tpl-polaroid"></span>
-                <strong>Polaroid</strong>
-                <small>Khung ảnh kỷ niệm</small>
-              </button>
-              <button type="button" class="template-card" data-template="split-sheet" aria-pressed="false">
-                <span class="tpl-icon tpl-sheet"></span>
-                <strong>Tờ đáy iOS</strong>
-                <small>Tràn viền đáy</small>
-              </button>
-              <button type="button" class="template-card" data-template="minimal-bubbles" aria-pressed="false">
-                <span class="tpl-icon tpl-bubbles"></span>
-                <strong>Thả nổi</strong>
-                <small>Chỉ bong bóng</small>
-              </button>
-            </div>
-          </div>
-
-          <div class="picker-block">
-            <span class="picker-label">CHỌN CHỦ ĐỀ MESSENGER (7 CHỦ ĐỀ)</span>
-            <div id="theme-picker" class="theme-grid" role="radiogroup" aria-label="Chủ đề màu Messenger">
-              <button type="button" class="theme-chip active" data-theme="love" aria-pressed="true">
-                <span class="swatch" style="background:linear-gradient(135deg,#f9025a,#ffb6d3)"></span>
-                <span>Tình yêu</span>
-              </button>
-              <button type="button" class="theme-chip" data-theme="classic" aria-pressed="false">
-                <span class="swatch" style="background:linear-gradient(135deg,#0084ff,#dbeafe)"></span>
-                <span>Xanh gốc</span>
-              </button>
-              <button type="button" class="theme-chip" data-theme="dark" aria-pressed="false">
-                <span class="swatch" style="background:linear-gradient(135deg,#7c3aed,#18181b)"></span>
-                <span>Đêm tối</span>
-              </button>
-              <button type="button" class="theme-chip" data-theme="berry" aria-pressed="false">
-                <span class="swatch" style="background:linear-gradient(135deg,#8b3dff,#e9d5ff)"></span>
-                <span>Tím mộng</span>
-              </button>
-              <button type="button" class="theme-chip" data-theme="matcha" aria-pressed="false">
-                <span class="swatch" style="background:linear-gradient(135deg,#2f8f5b,#d1fae5)"></span>
-                <span>Matcha</span>
-              </button>
-              <button type="button" class="theme-chip" data-theme="sunset" aria-pressed="false">
-                <span class="swatch" style="background:linear-gradient(135deg,#ff5e3a,#fed7aa)"></span>
-                <span>Hoàng hôn</span>
-              </button>
-              <button type="button" class="theme-chip" data-theme="ocean" aria-pressed="false">
-                <span class="swatch" style="background:linear-gradient(135deg,#0ea5e9,#bae6fd)"></span>
-                <span>Biển xanh</span>
-              </button>
-            </div>
+            <button id="open-theme-modal" class="selector-trigger" type="button" aria-haspopup="dialog">
+              <span id="current-theme-swatch" class="theme-trigger-swatch"></span>
+              <span class="trigger-text">
+                <small>Chủ đề (18 kiểu)</small>
+                <strong id="current-theme-name">Tình yêu</strong>
+              </span>
+              <span class="trigger-caret" aria-hidden="true">Đổi ▾</span>
+            </button>
           </div>
 
           <div id="polaroid-caption-row" class="polaroid-extra" hidden>
@@ -558,7 +507,7 @@
 
         <div class="preview-footer">
           <span class="mini-heart">🐾</span>
-          <p>Mèo Con Studio · Nhiều chủ đề &amp; template organic · Không watermark.</p>
+          <p>Mèo Con Studio · 18 chủ đề &amp; 5 template organic · Không watermark.</p>
           <span id="output-meta">PNG · 1080 × 1920</span>
         </div>
       </section>
@@ -570,5 +519,36 @@
       <span>Chạy 100% trên trình duyệt.</span>
     </footer>
   </main>
+
+  <!-- Theme Gallery Popup Modal -->
+  <dialog id="theme-modal" class="studio-modal" aria-labelledby="theme-modal-title">
+    <div class="modal-head">
+      <div>
+        <h3 id="theme-modal-title">Chọn chủ đề Messenger (18 chủ đề)</h3>
+        <p>Mỗi thẻ hiển thị trước màu nền &amp; bong bóng chat thực tế. Bấm vào 1 thẻ để áp dụng ngay.</p>
+      </div>
+      <button id="close-theme-modal" class="modal-close" type="button" aria-label="Đóng bảng chủ đề">×</button>
+    </div>
+    <div id="theme-categories" class="modal-tabs" role="tablist" aria-label="Nhóm chủ đề">
+      <button type="button" class="cat-tab active" data-cat="all" aria-selected="true">Tất cả (18)</button>
+      <button type="button" class="cat-tab" data-cat="sweet" aria-selected="false">Ngọt ngào</button>
+      <button type="button" class="cat-tab" data-cat="dark" aria-selected="false">Đêm tối</button>
+      <button type="button" class="cat-tab" data-cat="nature" aria-selected="false">Thiên nhiên</button>
+      <button type="button" class="cat-tab" data-cat="style" aria-selected="false">Phong cách</button>
+    </div>
+    <div id="theme-modal-grid" class="modal-theme-grid"></div>
+  </dialog>
+
+  <!-- Template Gallery Popup Modal -->
+  <dialog id="template-modal" class="studio-modal studio-modal-sm" aria-labelledby="template-modal-title">
+    <div class="modal-head">
+      <div>
+        <h3 id="template-modal-title">Chọn Template khung 9:16 (5 kiểu)</h3>
+        <p>Thay đổi bố cục ảnh &amp; khung chat ngay lập tức mà vẫn giữ nguyên kịch bản của bạn.</p>
+      </div>
+      <button id="close-template-modal" class="modal-close" type="button" aria-label="Đóng bảng template">×</button>
+    </div>
+    <div id="template-modal-grid" class="modal-template-grid"></div>
+  </dialog>
 </body>
 </html>

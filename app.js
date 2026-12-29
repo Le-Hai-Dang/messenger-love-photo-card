@@ -2,8 +2,9 @@ const CANVAS_WIDTH = 1080;
 const CANVAS_HEIGHT = 1920;
 const DEFAULT_AVATAR_URL = "./assets/avatar-cat.jpg";
 const DEFAULT_WALLPAPER_URL = "./assets/love-wallpaper-original.jpg";
-const STORAGE_KEY = "meo-con-studio-v1";
+const STORAGE_KEY = "meo-con-studio-v2";
 const LEGACY_STORAGE_KEYS = [
+  "meo-con-studio-v1",
   "messenger-love-photo-card-v5",
   "messenger-love-photo-card-v4",
   "messenger-love-photo-card-v3",
@@ -12,10 +13,16 @@ const LEGACY_STORAGE_KEYS = [
 ];
 
 const THEMES = {
+  // Sweet & Romantic
   love: {
     label: "Tình yêu",
+    subtitle: "Tim hồng Meta gốc",
+    category: "sweet",
     wallpaperMode: "image",
+    motif: "hearts",
+    bgStops: ["#ffe6f0", "#ffd1e4"],
     senderColor: "#f9025a",
+    senderGradient: null,
     senderText: "#ffffff",
     receiverColor: "#fff5f5",
     receiverText: "#080809",
@@ -25,27 +32,94 @@ const THEMES = {
     backdropStyle: "love-pink",
     backdropColor: "#e4a4bf"
   },
-  classic: {
-    label: "Xanh gốc",
+  sakura: {
+    label: "Hoa anh đào",
+    subtitle: "Cánh hoa rơi dịu",
+    category: "sweet",
     wallpaperMode: "procedural",
-    bgStops: ["#ffffff", "#f7f9fc"],
-    bokehColor: "rgba(0, 132, 255, 0.04)",
-    senderColor: "#0084ff",
+    motif: "petals",
+    bgStops: ["#fff6f9", "#ffe7f0", "#ffd8e8"],
+    bokehColor: "rgba(255, 130, 175, 0.22)",
+    senderColor: "#f04e87",
+    senderGradient: ["#ff6b9d", "#e83e7c"],
     senderText: "#ffffff",
-    receiverColor: "#f0f2f5",
-    receiverText: "#050505",
-    accentColor: "#0084ff",
+    receiverColor: "#ffffff",
+    receiverText: "#28151d",
+    accentColor: "#e83e7c",
     darkChrome: false,
-    chromeBg: [255, 255, 255],
+    chromeBg: [255, 247, 250],
     backdropStyle: "custom",
-    backdropColor: "#a6c4e3"
+    backdropColor: "#edb8cd"
   },
+  berry: {
+    label: "Dâu rừng",
+    subtitle: "Berry tím hồng",
+    category: "sweet",
+    wallpaperMode: "procedural",
+    motif: "bokeh",
+    bgStops: ["#fdf3f8", "#f6dff1", "#ebd0f5"],
+    bokehColor: "rgba(216, 27, 96, 0.14)",
+    senderColor: "#c2185b",
+    senderGradient: ["#e91e63", "#8e24aa"],
+    senderText: "#ffffff",
+    receiverColor: "#ffffff",
+    receiverText: "#221024",
+    accentColor: "#c2185b",
+    darkChrome: false,
+    chromeBg: [253, 244, 249],
+    backdropStyle: "custom",
+    backdropColor: "#d39ec9"
+  },
+  candy: {
+    label: "Kẹo ngọt",
+    subtitle: "Pastel kẹo bông",
+    category: "sweet",
+    wallpaperMode: "procedural",
+    motif: "tiedye",
+    bgStops: ["#fff0f8", "#eef6ff", "#f3ecff"],
+    bokehColor: "rgba(255, 105, 180, 0.18)",
+    senderColor: "#ff4d94",
+    senderGradient: ["#ff5ea8", "#9b5de5"],
+    senderText: "#ffffff",
+    receiverColor: "#ffffff",
+    receiverText: "#21162a",
+    accentColor: "#ec4899",
+    darkChrome: false,
+    chromeBg: [255, 246, 252],
+    backdropStyle: "custom",
+    backdropColor: "#deb7dd"
+  },
+  "milk-tea": {
+    label: "Trà sữa",
+    subtitle: "Kem caramel ấm",
+    category: "sweet",
+    wallpaperMode: "procedural",
+    motif: "boba",
+    bgStops: ["#fdf9f3", "#f6eadb", "#ecdac4"],
+    bokehColor: "rgba(176, 107, 66, 0.16)",
+    senderColor: "#b06b42",
+    senderGradient: ["#c47c50", "#9e5a34"],
+    senderText: "#ffffff",
+    receiverColor: "#fffdf9",
+    receiverText: "#2b1c12",
+    accentColor: "#a86138",
+    darkChrome: false,
+    chromeBg: [253, 249, 243],
+    backdropStyle: "custom",
+    backdropColor: "#d5b599"
+  },
+
+  // Dark & Midnight
   dark: {
     label: "Đêm tối",
+    subtitle: "Dark Mode gốc",
+    category: "dark",
     wallpaperMode: "procedural",
+    motif: "bokeh",
     bgStops: ["#0d0e14", "#151221"],
     bokehColor: "rgba(168, 85, 247, 0.14)",
     senderColor: "#7c3aed",
+    senderGradient: ["#8b5cf6", "#6d28d9"],
     senderText: "#ffffff",
     receiverColor: "#26262c",
     receiverText: "#f4f4f6",
@@ -55,27 +129,113 @@ const THEMES = {
     backdropStyle: "custom",
     backdropColor: "#1b1826"
   },
-  berry: {
-    label: "Tím mộng",
+  astro: {
+    label: "Vũ trụ sao",
+    subtitle: "Bầu trời đêm lấp lánh",
+    category: "dark",
     wallpaperMode: "procedural",
-    bgStops: ["#faf5ff", "#f1e4ff", "#e8d5ff"],
-    bokehColor: "rgba(168, 85, 247, 0.16)",
-    senderColor: "#8b3dff",
+    motif: "stars",
+    bgStops: ["#090d1f", "#121536", "#1c1745"],
+    bokehColor: "rgba(99, 102, 241, 0.24)",
+    senderColor: "#6366f1",
+    senderGradient: ["#6366f1", "#a855f7"],
+    senderText: "#ffffff",
+    receiverColor: "#1e2246",
+    receiverText: "#eef2ff",
+    accentColor: "#818cf8",
+    darkChrome: true,
+    chromeBg: [13, 16, 36],
+    backdropStyle: "custom",
+    backdropColor: "#141733"
+  },
+  lofi: {
+    label: "Lo-Fi Đêm mưa",
+    subtitle: "Chill tím hoàng hôn",
+    category: "dark",
+    wallpaperMode: "procedural",
+    motif: "bokeh",
+    bgStops: ["#181226", "#271a38", "#321f3d"],
+    bokehColor: "rgba(232, 108, 168, 0.20)",
+    senderColor: "#b85de0",
+    senderGradient: ["#9d65f5", "#e86ca8"],
+    senderText: "#ffffff",
+    receiverColor: "#2f2442",
+    receiverText: "#f8f1ff",
+    accentColor: "#e879b9",
+    darkChrome: true,
+    chromeBg: [26, 20, 40],
+    backdropStyle: "custom",
+    backdropColor: "#291c38"
+  },
+  "cyber-lavender": {
+    label: "Tím khói",
+    subtitle: "Cyber Lavender tối",
+    category: "dark",
+    wallpaperMode: "procedural",
+    motif: "bokeh",
+    bgStops: ["#121019", "#1d192b"],
+    bokehColor: "rgba(177, 156, 217, 0.16)",
+    senderColor: "#9a7fd4",
+    senderGradient: ["#b19cd9", "#876ac9"],
+    senderText: "#161124",
+    receiverColor: "#2a2640",
+    receiverText: "#f3f0ff",
+    accentColor: "#b19cd9",
+    darkChrome: true,
+    chromeBg: [24, 21, 36],
+    backdropStyle: "custom",
+    backdropColor: "#1c1829"
+  },
+  "midnight-ocean": {
+    label: "Biển đêm",
+    subtitle: "Vapor Blue dịu mắt",
+    category: "dark",
+    wallpaperMode: "procedural",
+    motif: "stars",
+    bgStops: ["#0b131e", "#122133"],
+    bokehColor: "rgba(56, 189, 248, 0.18)",
+    senderColor: "#0ea5e9",
+    senderGradient: ["#0284c7", "#38bdf8"],
+    senderText: "#ffffff",
+    receiverColor: "#1c2c3f",
+    receiverText: "#f0f9ff",
+    accentColor: "#38bdf8",
+    darkChrome: true,
+    chromeBg: [15, 24, 38],
+    backdropStyle: "custom",
+    backdropColor: "#132234"
+  },
+
+  // Nature & Chill
+  cottagecore: {
+    label: "Đồng quê",
+    subtitle: "Cottagecore xanh dịu",
+    category: "nature",
+    wallpaperMode: "procedural",
+    motif: "leaves",
+    bgStops: ["#f7f5eb", "#eceee0", "#e2e7d6"],
+    bokehColor: "rgba(85, 122, 70, 0.14)",
+    senderColor: "#557a46",
+    senderGradient: ["#678f56", "#4a6d3d"],
     senderText: "#ffffff",
     receiverColor: "#ffffff",
-    receiverText: "#1b1229",
-    accentColor: "#7c2ae8",
+    receiverText: "#232b1e",
+    accentColor: "#557a46",
     darkChrome: false,
-    chromeBg: [250, 245, 255],
+    chromeBg: [247, 245, 236],
     backdropStyle: "custom",
-    backdropColor: "#c4ade8"
+    backdropColor: "#bcc6ad"
   },
   matcha: {
     label: "Matcha",
+    subtitle: "Trà xanh Hàn Quốc",
+    category: "nature",
     wallpaperMode: "procedural",
+    motif: "bokeh",
     bgStops: ["#f7fbf8", "#e8f5ec", "#dcf0e3"],
     bokehColor: "rgba(47, 143, 91, 0.13)",
     senderColor: "#2f8f5b",
+    senderGradient: null,
     senderText: "#ffffff",
     receiverColor: "#ffffff",
     receiverText: "#13261b",
@@ -87,10 +247,14 @@ const THEMES = {
   },
   sunset: {
     label: "Hoàng hôn",
+    subtitle: "Cam đào nắng chiều",
+    category: "nature",
     wallpaperMode: "procedural",
+    motif: "bokeh",
     bgStops: ["#fff8f3", "#ffebd9", "#ffe0cc"],
     bokehColor: "rgba(255, 112, 67, 0.15)",
     senderColor: "#ff5e3a",
+    senderGradient: ["#ff5e3a", "#ff8c42"],
     senderText: "#ffffff",
     receiverColor: "#ffffff",
     receiverText: "#24140d",
@@ -102,10 +266,14 @@ const THEMES = {
   },
   ocean: {
     label: "Biển xanh",
+    subtitle: "Xanh trời trong trẻo",
+    category: "nature",
     wallpaperMode: "procedural",
+    motif: "bokeh",
     bgStops: ["#f4faff", "#e1f3ff", "#d0ecff"],
     bokehColor: "rgba(14, 165, 233, 0.15)",
     senderColor: "#0ea5e9",
+    senderGradient: ["#0284c7", "#0ea5e9"],
     senderText: "#ffffff",
     receiverColor: "#ffffff",
     receiverText: "#0c2233",
@@ -114,12 +282,92 @@ const THEMES = {
     chromeBg: [244, 250, 255],
     backdropStyle: "custom",
     backdropColor: "#9dcbe8"
+  },
+  autumn: {
+    label: "Mùa thu",
+    subtitle: "Lá phong hổ phách",
+    category: "nature",
+    wallpaperMode: "procedural",
+    motif: "leaves",
+    bgStops: ["#fef8f0", "#f8e9d6", "#f2dbc0"],
+    bokehColor: "rgba(200, 90, 50, 0.15)",
+    senderColor: "#c85a32",
+    senderGradient: ["#d96b38", "#b84a27"],
+    senderText: "#ffffff",
+    receiverColor: "#fffdf9",
+    receiverText: "#2b1910",
+    accentColor: "#c85a32",
+    darkChrome: false,
+    chromeBg: [254, 248, 240],
+    backdropStyle: "custom",
+    backdropColor: "#dfb895"
+  },
+
+  // Classic & Trendy Style
+  classic: {
+    label: "Xanh gốc",
+    subtitle: "Messenger cổ điển",
+    category: "style",
+    wallpaperMode: "procedural",
+    motif: "clean",
+    bgStops: ["#ffffff", "#f7f9fc"],
+    bokehColor: null,
+    senderColor: "#0084ff",
+    senderGradient: null,
+    senderText: "#ffffff",
+    receiverColor: "#f0f2f5",
+    receiverText: "#050505",
+    accentColor: "#0084ff",
+    darkChrome: false,
+    chromeBg: [255, 255, 255],
+    backdropStyle: "custom",
+    backdropColor: "#a6c4e3"
+  },
+  tiedye: {
+    label: "Sắc màu",
+    subtitle: "Tie-Dye cầu vồng",
+    category: "style",
+    wallpaperMode: "procedural",
+    motif: "tiedye",
+    bgStops: ["#fff1f7", "#edf6ff", "#f0fff4"],
+    bokehColor: "rgba(59, 130, 246, 0.18)",
+    senderColor: "#7c3aed",
+    senderGradient: ["#3b82f6", "#ec4899"],
+    senderText: "#ffffff",
+    receiverColor: "#ffffff",
+    receiverText: "#1c1926",
+    accentColor: "#6366f1",
+    darkChrome: false,
+    chromeBg: [252, 249, 255],
+    backdropStyle: "custom",
+    backdropColor: "#c6b8e8"
+  },
+  monochrome: {
+    label: "Tối giản",
+    subtitle: "Đen trắng tạp chí",
+    category: "style",
+    wallpaperMode: "procedural",
+    motif: "clean",
+    bgStops: ["#fafafa", "#f2f2f4"],
+    bokehColor: null,
+    senderColor: "#18181b",
+    senderGradient: null,
+    senderText: "#ffffff",
+    receiverColor: "#ffffff",
+    receiverText: "#18181b",
+    accentColor: "#27272a",
+    darkChrome: false,
+    chromeBg: [250, 250, 251],
+    backdropStyle: "custom",
+    backdropColor: "#bdbdc4"
   }
 };
 
 const TEMPLATES = {
   "fade-card": {
     label: "Thẻ tan mờ",
+    iconClass: "tpl-fade",
+    description: "Ảnh rõ phía trên tan mờ mượt sang nền màu, khung chat nổi canh giữa.",
     defaults: {
       chatTopPercent: 42,
       cardWidth: 1004,
@@ -135,6 +383,8 @@ const TEMPLATES = {
   },
   "full-glass": {
     label: "Kính mờ Full",
+    iconClass: "tpl-glass",
+    description: "Ảnh tràn toàn bộ khung 9:16, khung chat bán trong suốt đặt phía dưới.",
     defaults: {
       chatTopPercent: 44,
       cardWidth: 988,
@@ -150,6 +400,8 @@ const TEMPLATES = {
   },
   polaroid: {
     label: "Polaroid",
+    iconClass: "tpl-polaroid",
+    description: "Ảnh đặt trong khung Polaroid nghiêng kèm chú thích kỷ niệm, chat ở dưới.",
     defaults: {
       chatTopPercent: 47,
       cardWidth: 988,
@@ -165,6 +417,8 @@ const TEMPLATES = {
   },
   "split-sheet": {
     label: "Tờ đáy iOS",
+    iconClass: "tpl-sheet",
+    description: "Khung chat tràn viền đáy kiểu sheet iOS bo góc trên, tối đa bề ngang đọc chữ.",
     defaults: {
       chatTopPercent: 42,
       cardWidth: 1080,
@@ -180,6 +434,8 @@ const TEMPLATES = {
   },
   "minimal-bubbles": {
     label: "Thả nổi",
+    iconClass: "tpl-bubbles",
+    description: "Bỏ khung hộp & thanh công cụ, chỉ thả nổi bong bóng chat trực tiếp trên ảnh.",
     defaults: {
       chatTopPercent: 46,
       cardWidth: 1004,
@@ -264,9 +520,19 @@ const $ = (id) => document.getElementById(id);
 const els = {
   script: $("script"),
   scriptCount: $("script-count"),
-  activeStylePill: $("active-style-pill"),
-  templatePicker: $("template-picker"),
-  themePicker: $("theme-picker"),
+  openTemplateModal: $("open-template-modal"),
+  openThemeModal: $("open-theme-modal"),
+  currentTemplateThumb: $("current-template-thumb"),
+  currentTemplateName: $("current-template-name"),
+  currentThemeSwatch: $("current-theme-swatch"),
+  currentThemeName: $("current-theme-name"),
+  themeModal: $("theme-modal"),
+  closeThemeModal: $("close-theme-modal"),
+  themeCategories: $("theme-categories"),
+  themeModalGrid: $("theme-modal-grid"),
+  templateModal: $("template-modal"),
+  closeTemplateModal: $("close-template-modal"),
+  templateModalGrid: $("template-modal-grid"),
   polaroidCaptionRow: $("polaroid-caption-row"),
   photoUpload: $("photo-upload"),
   photoDropzone: $("photo-dropzone"),
@@ -317,6 +583,7 @@ let assets = {
 };
 let customAvatarDataUrl = null;
 let customWallpaperDataUrl = null;
+let activeThemeCategory = "all";
 let currentPhotoName = "";
 let currentBlobUrl = null;
 let renderTimer = null;
@@ -513,6 +780,20 @@ function samplePhotoEdgeColor(photo) {
   };
 }
 
+function drawFourPointStar(ctx, cx, cy, outerR, innerR) {
+  ctx.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const r = i % 2 === 0 ? outerR : innerR;
+    const angle = (i * Math.PI) / 4;
+    const x = cx + Math.cos(angle) * r;
+    const y = cy + Math.sin(angle) * r;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.fill();
+}
+
 function drawThemeWallpaper(ctx, cardX, cardY, w, h, cfg) {
   const opacity = clamp(cfg.wallpaperOpacity / 100, 0, 1);
   if (opacity <= 0) return;
@@ -533,7 +814,7 @@ function drawThemeWallpaper(ctx, cardX, cardY, w, h, cfg) {
     return;
   }
 
-  // Crisp procedural organic Messenger theme wallpaper (no AI artifacts, deterministic)
+  // Base gradient
   const grad = ctx.createLinearGradient(cardX, cardY, cardX + w * 0.25, cardY + h);
   const stops = theme.bgStops ?? ["#ffffff", "#f5f7fb"];
   stops.forEach((col, idx) => {
@@ -542,14 +823,33 @@ function drawThemeWallpaper(ctx, cardX, cardY, w, h, cfg) {
   ctx.fillStyle = grad;
   ctx.fillRect(cardX, cardY, w, h);
 
-  // Subtle dreamy bokeh circles for berry/matcha/sunset/ocean/dark themes
-  if (theme.bokehColor) {
+  // Motif-specific organic vector background patterns
+  if (theme.motif === "tiedye") {
+    const blobs = [
+      [0.16, 0.22, 0.42, "rgba(255, 145, 195, 0.26)"],
+      [0.82, 0.26, 0.44, "rgba(120, 195, 255, 0.25)"],
+      [0.24, 0.78, 0.45, "rgba(160, 235, 200, 0.24)"],
+      [0.80, 0.76, 0.42, "rgba(195, 155, 255, 0.26)"]
+    ];
+    for (const [bx, by, br, col] of blobs) {
+      const cx = cardX + w * bx;
+      const cy = cardY + h * by;
+      const r = w * br;
+      const rg = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+      rg.addColorStop(0, col);
+      rg.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = rg;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (theme.bokehColor) {
     const orbs = [
-      [0.18, 0.22, 0.24],
-      [0.82, 0.30, 0.28],
-      [0.32, 0.68, 0.32],
-      [0.78, 0.78, 0.22],
-      [0.54, 0.46, 0.20]
+      [0.18, 0.22, 0.26],
+      [0.82, 0.30, 0.30],
+      [0.32, 0.68, 0.34],
+      [0.78, 0.78, 0.24],
+      [0.54, 0.46, 0.22]
     ];
     for (const [ox, oy, orad] of orbs) {
       const cx = cardX + w * ox;
@@ -565,6 +865,68 @@ function drawThemeWallpaper(ctx, cardX, cardY, w, h, cfg) {
     }
   }
 
+  if (theme.motif === "stars") {
+    const stars = [
+      [0.12, 0.19, 14, 0.45],
+      [0.86, 0.24, 18, 0.55],
+      [0.22, 0.48, 10, 0.35],
+      [0.76, 0.56, 15, 0.48],
+      [0.15, 0.79, 16, 0.42],
+      [0.88, 0.82, 11, 0.38],
+      [0.48, 0.31, 9, 0.32],
+      [0.62, 0.72, 12, 0.36]
+    ];
+    for (const [sx, sy, sr, sa] of stars) {
+      ctx.fillStyle = `rgba(225, 232, 255, ${sa})`;
+      drawFourPointStar(ctx, cardX + w * sx, cardY + h * sy, sr, sr * 0.28);
+    }
+    const dots = [
+      [0.08, 0.32], [0.34, 0.22], [0.68, 0.18], [0.92, 0.42],
+      [0.42, 0.62], [0.11, 0.66], [0.71, 0.86], [0.29, 0.84]
+    ];
+    ctx.fillStyle = "rgba(215, 226, 255, 0.35)";
+    for (const [dx, dy] of dots) {
+      ctx.beginPath();
+      ctx.arc(cardX + w * dx, cardY + h * dy, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (theme.motif === "petals" || theme.motif === "leaves") {
+    const items = [
+      [0.14, 0.24, 24, -0.5],
+      [0.84, 0.22, 28, 0.7],
+      [0.24, 0.58, 22, 0.4],
+      [0.80, 0.66, 26, -0.6],
+      [0.16, 0.82, 20, 0.9],
+      [0.68, 0.38, 18, -0.3]
+    ];
+    ctx.fillStyle =
+      theme.motif === "petals"
+        ? "rgba(255, 145, 185, 0.26)"
+        : cfg.theme === "autumn"
+          ? "rgba(215, 115, 65, 0.18)"
+          : "rgba(95, 138, 80, 0.16)";
+    for (const [px, py, size, rot] of items) {
+      ctx.save();
+      ctx.translate(cardX + w * px, cardY + h * py);
+      ctx.rotate(rot);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, size, size * 0.52, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  } else if (theme.motif === "boba") {
+    const pearls = [
+      [0.14, 0.76, 18], [0.22, 0.82, 14], [0.84, 0.78, 19],
+      [0.76, 0.84, 15], [0.88, 0.32, 14], [0.12, 0.28, 16]
+    ];
+    ctx.fillStyle = "rgba(155, 92, 54, 0.12)";
+    for (const [bx, by, br] of pearls) {
+      ctx.beginPath();
+      ctx.arc(cardX + w * bx, cardY + h * by, br, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
   ctx.restore();
 }
 
@@ -572,7 +934,7 @@ function drawBackdropAndPhoto(ctx, photo, cfg) {
   const isFullGlass = cfg.template === "full-glass";
   const isPolaroid = cfg.template === "polaroid";
 
-  // 1. Base blurred atmospheric layer across full 9:16
+  // 1. Base atmospheric layer
   if (photo) {
     ctx.save();
     const blurPx = clamp(isFullGlass ? 0 : cfg.backdropBlur, 0, 120);
@@ -581,7 +943,6 @@ function drawBackdropAndPhoto(ctx, photo, cfg) {
     }
     const pad = Math.round(blurPx * 1.3 + 20);
     if (isFullGlass) {
-      // Full-bleed crisp photo across entire 9:16, directly movable & zoomable!
       const baseScale = Math.max(CANVAS_WIDTH / photo.naturalWidth, CANVAS_HEIGHT / photo.naturalHeight) * cfg.photoZoom;
       const drawW = photo.naturalWidth * baseScale;
       const drawH = photo.naturalHeight * baseScale;
@@ -595,13 +956,13 @@ function drawBackdropAndPhoto(ctx, photo, cfg) {
   } else {
     const rgb = hexToRgb(cfg.backdropColor || "#e4a4bf");
     const sampleGrad = ctx.createLinearGradient(0, 0, 0, CANVAS_HEIGHT);
-    sampleGrad.addColorStop(0, `rgb(${Math.min(255, rgb.r + 24)}, ${Math.min(255, rgb.g + 24)}, ${Math.min(255, rgb.b + 24)})`);
+    sampleGrad.addColorStop(0, `rgb(${Math.min(255, rgb.r + 22)}, ${Math.min(255, rgb.g + 22)}, ${Math.min(255, rgb.b + 22)})`);
     sampleGrad.addColorStop(1, `rgb(${Math.max(0, rgb.r - 16)}, ${Math.max(0, rgb.g - 16)}, ${Math.max(0, rgb.b - 16)})`);
     ctx.fillStyle = sampleGrad;
     ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
   }
 
-  // 2. Adjustable atmospheric tint veil
+  // 2. Atmospheric tint veil
   const tintFactor = clamp(cfg.backdropTintOpacity / 100, 0, 1);
   if (tintFactor > 0) {
     const veilStart = isPolaroid ? 0 : clamp((cfg.photoFadeHeight - 28) / 100, 0.05, 0.65);
@@ -633,7 +994,7 @@ function drawBackdropAndPhoto(ctx, photo, cfg) {
     ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
   }
 
-  // Adjustable soft radial glow behind chat card
+  // Soft radial glow
   const glowAlpha = clamp(cfg.backdropGlow / 100, 0, 1);
   if (glowAlpha > 0 && !cfg.darkChrome) {
     const glow = ctx.createRadialGradient(
@@ -650,11 +1011,11 @@ function drawBackdropAndPhoto(ctx, photo, cfg) {
     ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
   }
 
-  // 3. Template-specific top photo rendering
+  // 3. Template-specific top photo
   if (isFullGlass) {
     if (!photo) {
       ctx.save();
-      ctx.fillStyle = "rgba(85, 52, 68, 0.42)";
+      ctx.fillStyle = cfg.darkChrome ? "rgba(255,255,255,0.45)" : "rgba(85, 52, 68, 0.42)";
       setFont(ctx, 28, 500);
       ctx.textAlign = "center";
       ctx.fillText("Ảnh full màn hình 9:16 sẽ hiển thị ở đây", CANVAS_WIDTH / 2, CANVAS_HEIGHT * 0.24);
@@ -664,7 +1025,6 @@ function drawBackdropAndPhoto(ctx, photo, cfg) {
   }
 
   if (isPolaroid) {
-    // Organic tilted Polaroid frame on top half
     const frameW = 790;
     const padSide = 30;
     const padTop = 30;
@@ -679,7 +1039,6 @@ function drawBackdropAndPhoto(ctx, photo, cfg) {
     ctx.translate(cx, cy);
     ctx.rotate((-2.2 * Math.PI) / 180);
 
-    // Paper drop shadow
     ctx.save();
     ctx.shadowColor = "rgba(35, 16, 28, 0.24)";
     ctx.shadowBlur = 46;
@@ -690,7 +1049,6 @@ function drawBackdropAndPhoto(ctx, photo, cfg) {
     ctx.fill();
     ctx.restore();
 
-    // Inner photo area (supports drag photoX/photoY & photoZoom!)
     const ix = -innerW / 2;
     const iy = -frameH / 2 + padTop;
     ctx.save();
@@ -713,7 +1071,6 @@ function drawBackdropAndPhoto(ctx, photo, cfg) {
     }
     ctx.restore();
 
-    // Subtle handwritten-feel caption at bottom border of Polaroid
     if (cfg.polaroidCaption && cfg.polaroidCaption.trim()) {
       ctx.fillStyle = "#5a4652";
       ctx.font = `italic 500 32px Georgia, "Times New Roman", serif`;
@@ -721,7 +1078,6 @@ function drawBackdropAndPhoto(ctx, photo, cfg) {
       ctx.fillText(cfg.polaroidCaption.trim(), 0, frameH / 2 - 36);
     }
 
-    // Subtle adhesive tape strip on top center
     ctx.fillStyle = "rgba(255, 255, 255, 0.52)";
     ctx.fillRect(-74, -frameH / 2 - 18, 148, 36);
 
@@ -750,7 +1106,6 @@ function drawBackdropAndPhoto(ctx, photo, cfg) {
 
     pctx.drawImage(photo, drawX, drawY, drawW, drawH);
 
-    // Unified single-pass vertical alpha feather mask across the full canvas
     pctx.globalCompositeOperation = "destination-in";
     const topY = Math.max(0, Math.round(drawY));
     const botY = Math.max(topY + 20, visibleBottom);
@@ -784,7 +1139,6 @@ function drawBackdropAndPhoto(ctx, photo, cfg) {
     pctx.fillStyle = vMask;
     pctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
-    // Softly feather exposed side edges when dragged or zoomed out
     const leftEdge = Math.round(drawX);
     const rightEdge = Math.round(drawX + drawW);
     if (edgeFade > 0 && (leftEdge > 2 || rightEdge < CANVAS_WIDTH - 2)) {
@@ -875,7 +1229,7 @@ function measureChatLayout(messages, cfg, density = 1) {
   const items = [];
   for (let i = 0; i < messages.length; i++) {
     const msg = messages[i];
-    const isSender = msg.speaker === "Nữ"; // Nữ = RIGHT sender, Nam = LEFT receiver
+    const isSender = msg.speaker === "Nữ";
     const prevSame = i > 0 && messages[i - 1].speaker === msg.speaker;
     const nextSame = i < messages.length - 1 && messages[i + 1].speaker === msg.speaker;
 
@@ -966,9 +1320,10 @@ function getChromePalette(cfg) {
   const theme = THEMES[cfg.theme] ?? THEMES.love;
   const alpha = clamp(cfg.chromeOpacity / 100, 0.3, 1);
   if (cfg.darkChrome) {
+    const [r, g, b] = theme.darkChrome ? theme.chromeBg : [20, 20, 26];
     return {
-      bg: `rgba(20, 20, 26, ${alpha.toFixed(2)})`,
-      solidBg: "#14141a",
+      bg: `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(2)})`,
+      solidBg: `rgb(${r}, ${g}, ${b})`,
       divider: "rgba(255, 255, 255, 0.12)",
       nameColor: "#f5f5f7",
       statusColor: "#a1a1aa",
@@ -1005,7 +1360,6 @@ function drawMessengerHeader(ctx, cardX, cardY, layout, cfg, avatarImg) {
   const cy = cardY + h / 2;
   const accent = cfg.accentColor || "#e71460";
 
-  // Back chevron (<)
   ctx.save();
   ctx.strokeStyle = accent;
   ctx.lineWidth = 5 * d;
@@ -1019,7 +1373,6 @@ function drawMessengerHeader(ctx, cardX, cardY, layout, cfg, avatarImg) {
   ctx.stroke();
   ctx.restore();
 
-  // Receiver cat avatar + green active dot
   const avSize = 74 * d;
   const avCx = cardX + 108 * d;
   drawCircularImage(ctx, avatarImg, avCx, cy, avSize);
@@ -1038,7 +1391,6 @@ function drawMessengerHeader(ctx, cardX, cardY, layout, cfg, avatarImg) {
     ctx.fill();
   }
 
-  // Name & status
   const textX = avCx + avSize / 2 + 18 * d;
   const hasStatus = Boolean(cfg.receiverStatus.trim());
   const nameSize = Math.round(layout.fontSize * 1.04 * clamp(cfg.headerScale, 0.7, 1.4));
@@ -1055,7 +1407,6 @@ function drawMessengerHeader(ctx, cardX, cardY, layout, cfg, avatarImg) {
   }
   ctx.restore();
 
-  // Right icons: Phone + Video
   ctx.save();
   ctx.fillStyle = accent;
 
@@ -1118,7 +1469,6 @@ function drawMessengerComposer(ctx, cardX, cardY, layout, cfg) {
   ctx.fillRect(cardX, y, w, 1);
 
   ctx.save();
-  // Plus circle
   const plusX = cardX + 42 * d;
   ctx.fillStyle = accent;
   ctx.beginPath();
@@ -1134,7 +1484,6 @@ function drawMessengerComposer(ctx, cardX, cardY, layout, cfg) {
   ctx.lineTo(plusX, cy + 7.5 * d);
   ctx.stroke();
 
-  // Camera
   const camX = cardX + 98 * d;
   ctx.fillStyle = accent;
   drawRoundedRectPath(ctx, camX - 16 * d, cy - 10.5 * d, 32 * d, 23 * d, 5.8 * d);
@@ -1146,7 +1495,6 @@ function drawMessengerComposer(ctx, cardX, cardY, layout, cfg) {
   ctx.arc(camX, cy + 1 * d, 6.4 * d, 0, Math.PI * 2);
   ctx.fill();
 
-  // Gallery
   const galX = cardX + 154 * d;
   ctx.fillStyle = accent;
   drawRoundedRectPath(ctx, galX - 15 * d, cy - 12.5 * d, 30 * d, 25 * d, 5.8 * d);
@@ -1164,7 +1512,6 @@ function drawMessengerComposer(ctx, cardX, cardY, layout, cfg) {
   ctx.closePath();
   ctx.fill();
 
-  // Input pill
   const pillX = cardX + 194 * d;
   const pillW = Math.max(120, w - 282 * d);
   const pillH = 56 * d;
@@ -1177,7 +1524,6 @@ function drawMessengerComposer(ctx, cardX, cardY, layout, cfg) {
   setFont(ctx, placeholderSize, 400);
   ctx.fillText(cfg.composerPlaceholder || "Nhắn tin", pillX + 24 * d, cy + placeholderSize * 0.34);
 
-  // Smiley
   const smileX = pillX + pillW - 30 * d;
   ctx.fillStyle = accent;
   ctx.beginPath();
@@ -1195,7 +1541,6 @@ function drawMessengerComposer(ctx, cardX, cardY, layout, cfg) {
   ctx.arc(smileX, cy + 0.7 * d, 6 * d, 0.15 * Math.PI, 0.85 * Math.PI);
   ctx.stroke();
 
-  // Heart icon
   const heartX = cardX + w - 44 * d;
   ctx.fillStyle = cfg.senderColor || "#f9025a";
   ctx.save();
@@ -1214,6 +1559,21 @@ function drawMessengerComposer(ctx, cardX, cardY, layout, cfg) {
   ctx.restore();
 }
 
+function getSenderBubbleFill(ctx, bx, by, bw, bh, cfg) {
+  const theme = THEMES[cfg.theme];
+  // Use authentic theme gradient when senderColor hasn't been manually overridden away from theme default
+  if (
+    theme?.senderGradient &&
+    cfg.senderColor.toLowerCase() === theme.senderColor.toLowerCase()
+  ) {
+    const grad = ctx.createLinearGradient(bx, by, bx + bw, by + bh);
+    grad.addColorStop(0, theme.senderGradient[0]);
+    grad.addColorStop(1, theme.senderGradient[1]);
+    return grad;
+  }
+  return cfg.senderColor;
+}
+
 function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = false) {
   targetCanvas.width = CANVAS_WIDTH * renderScale;
   targetCanvas.height = CANVAS_HEIGHT * renderScale;
@@ -1223,10 +1583,8 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
   const isSheet = cfg.template === "split-sheet";
   const isBubblesOnly = cfg.template === "minimal-bubbles";
 
-  // 1. Background photo / Polaroid / Full-bleed + fade divider
   drawBackdropAndPhoto(ctx, assets.photo, cfg);
 
-  // 2. Measure chat layout & keep centered horizontally
   const edgeMargin = isSheet ? 0 : 32;
   const maxAllowedHeight = CANVAS_HEIGHT - (isSheet ? 240 : edgeMargin * 2);
   let density = 1;
@@ -1239,7 +1597,6 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
   let cardY;
   let cardHeight = layout.cardHeight;
   if (isSheet) {
-    // Bottom sheet: user drags top edge up/down; sheet stretches cleanly to the bottom of 9:16!
     const desiredTopY = Math.round(CANVAS_HEIGHT * (cfg.chatTopPercent / 100));
     const maxTopY = Math.max(200, CANVAS_HEIGHT - layout.cardHeight);
     cardY = clamp(desiredTopY, 180, maxTopY);
@@ -1250,12 +1607,10 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
     cardY = clamp(desiredTopY, edgeMargin, maxTopY);
   }
 
-  // Always auto-centered horizontally!
   const cardX = Math.round((CANVAS_WIDTH - layout.cardWidth) / 2);
   const baseRadius = Math.round(clamp(cfg.cardRadius, 0, 64) * clamp(cfg.chatScale, 0.6, 1.2));
   const cardRadii = isSheet ? [baseRadius, baseRadius, 0, 0] : [baseRadius, baseRadius, baseRadius, baseRadius];
 
-  // 3. Adjustable drop shadow (skip when borderless floating bubbles)
   const shadowStrength = clamp(cfg.cardShadow / 100, 0, 1);
   if (!isBubblesOnly && shadowStrength > 0 && cfg.wallpaperOpacity > 0) {
     ctx.save();
@@ -1273,7 +1628,6 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
     ctx.restore();
   }
 
-  // 4. Clipped chat card contents
   ctx.save();
   if (!isBubblesOnly) {
     drawRoundedRectPath(ctx, cardX, cardY, layout.cardWidth, cardHeight, cardRadii);
@@ -1309,7 +1663,9 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
       ctx.shadowOffsetY = 6;
     }
     drawRoundedRectPath(ctx, bx, by, item.bubble.w, item.bubble.h, item.bubble.radii);
-    ctx.fillStyle = item.isSender ? cfg.senderColor : cfg.receiverColor;
+    ctx.fillStyle = item.isSender
+      ? getSenderBubbleFill(ctx, bx, by, item.bubble.w, item.bubble.h, cfg)
+      : cfg.receiverColor;
     ctx.fill();
     ctx.restore();
 
@@ -1336,7 +1692,6 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
     }
   }
 
-  // Render message text
   if (fastMode || cfg.strokeReduction <= 0) {
     ctx.save();
     setFont(ctx, layout.fontSize, cfg.fontWeight);
@@ -1381,7 +1736,6 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
     textCanvas.height = 1;
   }
 
-  // Seen indicator (mini cat avatar)
   if (layout.seenY !== null) {
     const miniSize = Math.round(26 * layout.uiScale);
     const miniCx = cardX + layout.cardWidth - layout.sidePad - miniSize / 2;
@@ -1389,7 +1743,6 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
     drawCircularImage(ctx, assets.avatar, miniCx, miniCy, miniSize);
   }
 
-  // Composer bar sits at bottom of cardHeight (anchored to bottom on split-sheet!)
   if (layout.showComposer) {
     const composerLayout = isSheet ? { ...layout, cardHeight } : layout;
     drawMessengerComposer(ctx, cardX, cardY, composerLayout, cfg);
@@ -1397,7 +1750,6 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
 
   ctx.restore();
 
-  // Outer crisp border
   const borderAlpha = clamp(cfg.cardBorderOpacity / 100, 0, 1);
   if (!isBubblesOnly && borderAlpha > 0) {
     ctx.save();
@@ -1416,6 +1768,112 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
     cardY,
     cardHeight
   };
+}
+
+function renderThemeModalCards() {
+  els.themeModalGrid.replaceChildren();
+  const frag = document.createDocumentFragment();
+
+  for (const [id, theme] of Object.entries(THEMES)) {
+    if (activeThemeCategory !== "all" && theme.category !== activeThemeCategory) continue;
+
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = `theme-mini-card ${settings.theme === id ? "active" : ""}`;
+    card.dataset.theme = id;
+    card.setAttribute("aria-pressed", String(settings.theme === id));
+
+    const preview = document.createElement("div");
+    preview.className = "theme-mini-preview";
+    const bgCss = `linear-gradient(155deg, ${theme.bgStops.join(", ")})`;
+    preview.style.background = bgCss;
+
+    const senderBg = theme.senderGradient
+      ? `linear-gradient(135deg, ${theme.senderGradient[0]}, ${theme.senderGradient[1]})`
+      : theme.senderColor;
+
+    const b1 = document.createElement("span");
+    b1.className = "mini-bubble right";
+    b1.style.background = senderBg;
+
+    const b2 = document.createElement("span");
+    b2.className = "mini-bubble left";
+    b2.style.background = theme.receiverColor;
+    if (!theme.darkChrome) b2.style.border = "1px solid rgba(0,0,0,0.06)";
+
+    const b3 = document.createElement("span");
+    b3.className = "mini-bubble right-sm";
+    b3.style.background = senderBg;
+
+    preview.append(b1, b2, b3);
+
+    if (settings.theme === id) {
+      const check = document.createElement("span");
+      check.className = "mini-check";
+      check.textContent = "✓";
+      preview.append(check);
+    }
+
+    const meta = document.createElement("div");
+    meta.className = "theme-mini-meta";
+    const title = document.createElement("strong");
+    title.textContent = theme.label;
+    const badge = document.createElement("span");
+    badge.textContent = theme.darkChrome ? "Tối" : "Sáng";
+    meta.append(title, badge);
+
+    const sub = document.createElement("div");
+    sub.className = "theme-mini-sub";
+    sub.textContent = theme.subtitle;
+
+    card.append(preview, meta, sub);
+    card.addEventListener("click", () => {
+      applyTheme(id);
+      els.themeModal.close();
+    });
+    frag.append(card);
+  }
+
+  els.themeModalGrid.append(frag);
+}
+
+function renderTemplateModalCards() {
+  els.templateModalGrid.replaceChildren();
+  const frag = document.createDocumentFragment();
+
+  for (const [id, tpl] of Object.entries(TEMPLATES)) {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = `template-mini-card ${settings.template === id ? "active" : ""}`;
+    card.dataset.template = id;
+    card.setAttribute("aria-pressed", String(settings.template === id));
+
+    const icon = document.createElement("span");
+    icon.className = `tpl-icon ${tpl.iconClass}`;
+
+    const title = document.createElement("strong");
+    title.textContent = tpl.label;
+
+    const desc = document.createElement("p");
+    desc.textContent = tpl.description;
+
+    card.append(icon, title, desc);
+
+    if (settings.template === id) {
+      const check = document.createElement("span");
+      check.className = "mini-check";
+      check.textContent = "✓";
+      card.append(check);
+    }
+
+    card.addEventListener("click", () => {
+      applyTemplate(id);
+      els.templateModal.close();
+    });
+    frag.append(card);
+  }
+
+  els.templateModalGrid.append(frag);
 }
 
 function updateChatOutlineOverlay() {
@@ -1447,20 +1905,18 @@ function readSettingsFromDOM() {
   return next;
 }
 
-function syncPickerUI() {
-  for (const btn of els.templatePicker.querySelectorAll("[data-template]")) {
-    const active = btn.dataset.template === settings.template;
-    btn.classList.toggle("active", active);
-    btn.setAttribute("aria-pressed", String(active));
-  }
-  for (const btn of els.themePicker.querySelectorAll("[data-theme]")) {
-    const active = btn.dataset.theme === settings.theme;
-    btn.classList.toggle("active", active);
-    btn.setAttribute("aria-pressed", String(active));
-  }
-  const tplLabel = TEMPLATES[settings.template]?.label ?? "Thẻ tan mờ";
-  const themeLabel = THEMES[settings.theme]?.label ?? "Tình yêu";
-  els.activeStylePill.textContent = `${tplLabel} · ${themeLabel}`;
+function syncCompactStyleTriggers() {
+  const tpl = TEMPLATES[settings.template] ?? TEMPLATES["fade-card"];
+  const theme = THEMES[settings.theme] ?? THEMES.love;
+
+  els.currentTemplateThumb.className = `tpl-icon ${tpl.iconClass}`;
+  els.currentTemplateName.textContent = tpl.label;
+
+  const senderTone = theme.senderGradient ? theme.senderGradient[0] : theme.senderColor;
+  const bgTone = theme.bgStops[theme.bgStops.length - 1] ?? "#ffd6e6";
+  els.currentThemeSwatch.style.background = `linear-gradient(145deg, ${senderTone} 46%, ${bgTone} 48%)`;
+  els.currentThemeName.textContent = theme.label;
+
   els.polaroidCaptionRow.hidden = settings.template !== "polaroid";
 }
 
@@ -1487,7 +1943,7 @@ function syncSettingsToDOM() {
       el.value = String(settings[key]);
     }
   }
-  syncPickerUI();
+  syncCompactStyleTriggers();
   syncValueReadouts();
   els.avatarPreview.src = customAvatarDataUrl ?? DEFAULT_AVATAR_URL;
   els.avatarDescription.textContent = customAvatarDataUrl
@@ -1511,7 +1967,6 @@ function applyTheme(themeId) {
   settings.darkChrome = theme.darkChrome;
   settings.backdropStyle = theme.backdropStyle;
   settings.backdropColor = theme.backdropColor;
-  // Clear custom wallpaper only if user switches theme explicitly so new theme wallpaper shows cleanly
   customWallpaperDataUrl = null;
   assets.customWallpaper = null;
   syncSettingsToDOM();
@@ -1592,7 +2047,7 @@ async function generate() {
 
   try {
     settings = readSettingsFromDOM();
-    syncPickerUI();
+    syncCompactStyleTriggers();
     syncValueReadouts();
     const messages = parseScript(els.script.value);
     await document.fonts.ready;
@@ -1881,13 +2336,36 @@ async function handleWallpaperFile(file) {
 }
 
 function bindEvents() {
-  for (const btn of els.templatePicker.querySelectorAll("[data-template]")) {
-    btn.addEventListener("click", () => applyTemplate(btn.dataset.template));
+  // Popup Modals for Themes & Templates
+  els.openThemeModal.addEventListener("click", () => {
+    renderThemeModalCards();
+    els.themeModal.showModal();
+  });
+  els.closeThemeModal.addEventListener("click", () => els.themeModal.close());
+  els.themeModal.addEventListener("click", (e) => {
+    if (e.target === els.themeModal) els.themeModal.close();
+  });
+
+  for (const tab of els.themeCategories.querySelectorAll("[data-cat]")) {
+    tab.addEventListener("click", () => {
+      activeThemeCategory = tab.dataset.cat;
+      for (const t of els.themeCategories.querySelectorAll("[data-cat]")) {
+        const active = t === tab;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
+      }
+      renderThemeModalCards();
+    });
   }
 
-  for (const btn of els.themePicker.querySelectorAll("[data-theme]")) {
-    btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
-  }
+  els.openTemplateModal.addEventListener("click", () => {
+    renderTemplateModalCards();
+    els.templateModal.showModal();
+  });
+  els.closeTemplateModal.addEventListener("click", () => els.templateModal.close());
+  els.templateModal.addEventListener("click", (e) => {
+    if (e.target === els.templateModal) els.templateModal.close();
+  });
 
   els.photoUpload.addEventListener("change", (e) => {
     const file = e.currentTarget.files?.[0];

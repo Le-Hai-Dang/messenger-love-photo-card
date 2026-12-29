@@ -3,8 +3,8 @@
 **Global Live Web App:** https://le-hai-dang.github.io/messenger-love-photo-card/
 
 Static 100% browser-only studio creating organic 9:16 (`1080 × 1920`, optional `2×`) TikTok chat photo cards:
-- **5 Layout Templates:** `Thẻ tan mờ` (`fade-card`), `Kính mờ Full` (`full-glass`), `Polaroid` (`polaroid`), `Tờ đáy iOS` (`split-sheet`), and `Thả nổi` (`minimal-bubbles`)
-- **7 Authentic Messenger Themes:** `Tình yêu` (Meta Love original floating hearts), `Xanh gốc` (Classic Blue), `Đêm tối` (Dark Mode), `Tím mộng` (Berry), `Matcha`, `Hoàng hôn` (Sunset), and `Biển xanh` (Ocean)
+- **5 Layout Templates (via compact popup):** `Thẻ tan mờ` (`fade-card`), `Kính mờ Full` (`full-glass`), `Polaroid` (`polaroid`), `Tờ đáy iOS` (`split-sheet`), and `Thả nổi` (`minimal-bubbles`)
+- **18 Authentic Messenger Themes (via mini-card popup with category tabs):** `Tình yêu` (Meta Love), `Hoa anh đào`, `Dâu rừng` (Berry), `Kẹo ngọt`, `Trà sữa`, `Đêm tối` (Dark Mode), `Vũ trụ sao` (Astrology), `Lo-Fi Đêm mưa`, `Tím khói` (Cyber Lavender), `Biển đêm` (Vapor Blue), `Đồng quê` (Cottagecore), `Matcha`, `Hoàng hôn`, `Biển xanh`, `Mùa thu`, `Xanh gốc`, `Sắc màu` (Tie-Dye), and `Tối giản` (Monochrome)
 - **Reversed speaker sides (Girlfriend POV):** `Nữ:` on the right (sender) and `Nam:` on the left (receiver with bunny-eared cat avatar)
 - **Balanced authentic Messenger proportions:** `38px` message typography balanced with `~40px` Semibold header name and safe `"Hôm qua 22:15"` default timestamp
 - **Full interactive control:** drag photo freely, drag chat vertically (auto-centered), zoom both photo & chat card, fine-tune the clear-to-blur transition divider, colors, spacing, custom avatar, and custom chat wallpaper
