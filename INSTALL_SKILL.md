@@ -64,16 +64,20 @@ Get-ChildItem -Recurse "$env:USERPROFILE\.gemini\config\skills\messenger-love-ph
 
 ---
 
-### Bước 3: Báo hoàn tất & Cách dùng cho người dùng
+### Bước 3: Báo hoàn tất & Cách dùng bằng giọng nói tự nhiên (Cho người không rành công nghệ)
 
-Sau khi xác nhận đủ 3 file, báo người dùng đã cài xong skill **`/messenger-love-photo-card`** (**Mèo Con Studio**). Từ giờ chỉ cần gửi:
-1. **1 ảnh cặp đôi / chân dung**
-2. **1 kịch bản hội thoại dạng `Nữ:` / `Nam:`** *(có thể kèm yêu cầu chủ đề trong 18 chủ đề hoặc template trong 5 template)*
+Sau khi xác nhận đủ 3 file, báo người dùng đã cài xong skill **Mèo Con Studio** (`messenger-love-photo-card`).
 
-Ví dụ:
+**Người dùng không cần nhớ lệnh `/messenger-love-photo-card` hay thuật ngữ kỹ thuật** — chỉ cần nói/nhắn câu đời thường như:
+- **`"Tạo hình ảnh"`**
+- **`"Tạo hình ảnh từ kịch bản"`**
+- **`"Làm ảnh tin nhắn"`** / **`"Ghép ảnh với kịch bản"`**
+
+Nếu người dùng chưa gửi kèm ảnh hoặc kịch bản, Antigravity sẽ hỏi lại nhẹ nhàng, dễ hiểu để họ gửi **1 ảnh + đoạn hội thoại** (kể cả gõ `Em:`/`Anh:` cũng tự chuyển sang `Nữ:`/`Nam:`).
+
+Ví dụ người dùng nói/nhắn bình thường:
 ```text
-/messenger-love-photo-card
-Chủ đề: Hoa anh đào | Template: Polaroid
+Tạo hình ảnh từ kịch bản giúp em, chọn chủ đề Hoa anh đào khung Polaroid nha:
 
 Nữ: Tối nay anh đi nhậu mấy giờ về để em biết đường khóa cổng?
 Nam: Dạ báo cáo nóc nhà, 9h30 anh có mặt kèm ly trà sữa full topping ạ 🥺
@@ -81,4 +85,4 @@ Nữ: 9h31 là ra ghế sofa ngủ với muỗi nha anh
 Nam: 9h15 anh đứng đợi sẵn ở cổng luôn cho chắc kèo ❤️
 ```
 
-Antigravity sẽ tự mở trang web global `https://le-hai-dang.github.io/messenger-love-photo-card/`, upload ảnh, nhập kịch bản, áp dụng chủ đề/template, xuất PNG `1080×1920` organic, tự mở ảnh nghiệm thu trực quan và trả kết quả hoàn chỉnh.
+Antigravity sẽ tự mở trang web global `https://le-hai-dang.github.io/messenger-love-photo-card/`, tự đọc giao thức AI trên trang (`meo-con-studio-ai/1.0`), upload ảnh, nhập kịch bản, chỉnh đúng chủ đề/template/sáng tối/cắt ảnh theo ý người dùng, xuất PNG `1080×1920` organic, tự mở ảnh kiểm tra trực quan và trả kết quả hoàn chỉnh bằng lời giải thích dễ hiểu.

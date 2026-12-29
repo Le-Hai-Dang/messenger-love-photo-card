@@ -45,13 +45,14 @@ Kiểm tra các file sau đã tồn tại:
 ls -la ~/.gemini/config/skills/messenger-love-photo-card
 ```
 
-### Bước 3: Cách sử dụng sau khi cài
+### Bước 3: Cách sử dụng sau khi cài (Siêu đơn giản cho người không rành công nghệ)
 
-- Mở bất kỳ cuộc trò chuyện Antigravity mới nào và gửi **1 ảnh cặp đôi/chân dung + 1 kịch bản `Nữ:` / `Nam:`** (hoặc gõ `/messenger-love-photo-card`).
-- Có thể ghi thêm yêu cầu chủ đề hoặc template, ví dụ:
-  - *"/messenger-love-photo-card dùng template Polaroid, chủ đề Hoa anh đào"*
-  - *"/messenger-love-photo-card dùng chủ đề Vũ trụ sao (Dark Mode), tờ đáy iOS"*
-- Antigravity sẽ tự mở trang web global `https://le-hai-dang.github.io/messenger-love-photo-card/`, upload ảnh, dán kịch bản, xuất PNG `1080×1920` (hoặc `2×`), mở ảnh kiểm tra trực quan rồi trả về cho người dùng.
+- **Không cần nhớ lệnh kỹ thuật!** Chỉ cần mở Antigravity và nói/nhắn bằng giọng nói hoặc câu bình thường như:
+  - **`"Tạo hình ảnh"`**
+  - **`"Tạo hình ảnh từ kịch bản"`**
+  - **`"Làm ảnh tin nhắn"`** / **`"Ghép ảnh với kịch bản"`**
+- Hoặc thả thẳng **1 ảnh + 1 đoạn hội thoại `Nữ:` / `Nam:`** (kể cả `Em:` / `Anh:`) vào khung chat — Antigravity sẽ tự hiểu, tự mở trang web global `https://le-hai-dang.github.io/messenger-love-photo-card/`, dựng ảnh, kiểm tra trực quan rồi trả ảnh `1080×1920` hoàn chỉnh.
+- Sau khi xem ảnh, có thể nói tiếp bằng ngôn ngữ bình thường như *"cho ảnh sáng lên xíu"*, *"cắt bớt phần dưới ảnh"*, *"đổi sang chủ đề Hoa anh đào / Vũ trụ sao"*, *"chuyển sang khung Polaroid"* để Antigravity tự chỉnh lại ngay.
 
 ---
 
