@@ -587,7 +587,7 @@ const IMAGE_STICKER_PACKS = {
 const ALL_IMAGE_STICKERS = new Map(
   Object.values(IMAGE_STICKER_PACKS)
     .flat()
-    .map((item) => [item.id, { ...item, url: `./assets/stickers/${item.id}.webp` }])
+    .map((item) => [item.id, { ...item, url: `./assets/stickers/${item.id}.webp?v=2` }])
 );
 
 const INLINE_EMOJIS = [
@@ -3231,7 +3231,7 @@ function renderStickerBar() {
       btn.setAttribute("aria-label", `Gửi sticker ${item.label} (${item.id}) như 1 tin nhắn riêng`);
       btn.title = `Gửi riêng 1 tin nhắn sticker: ${item.label}`;
       const img = document.createElement("img");
-      img.src = `./assets/stickers/${item.id}.webp`;
+      img.src = `./assets/stickers/${item.id}.webp?v=2`;
       img.alt = item.label;
       img.loading = "lazy";
       const lbl = document.createElement("small");
