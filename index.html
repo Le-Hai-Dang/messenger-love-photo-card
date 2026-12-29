@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ghép ảnh cặp đôi với khung chat Messenger Love thật (Nữ gửi · Nam nhận · Avatar mèo), xuất ảnh 9:16 chuẩn organic trên máy của bạn.">
+  <meta name="description" content="Ghép ảnh cặp đôi với khung chat Messenger Love thật (Nữ gửi · Nam nhận · Avatar mèo), kéo thả trực tiếp ảnh và khung chat, xuất ảnh 9:16 chuẩn organic.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ed165e'/%3E%3Cpath d='M32 47 15 31C3 16 24 8 32 23 40 8 61 16 49 31Z' fill='white'/%3E%3C/svg%3E">
   <title>Messenger Love Photo Card — Nữ gửi · Nam nhận</title>
   <link rel="stylesheet" href="./styles.css">
@@ -26,7 +26,7 @@
       <div>
         <p class="eyebrow">ẢNH 9:16 · MESSENGER LOVE THẬT · NỮ GỬI → NAM NHẬN</p>
         <h1>Messenger Love<br><span> Photo Card</span><span class="title-dot">.</span></h1>
-        <p class="intro-copy">1 ảnh cặp đôi + 1 kịch bản Nam/Nữ → xuất 1 ảnh 9:16 organic chuẩn khung chat tình yêu Messenger.</p>
+        <p class="intro-copy">1 ảnh cặp đôi + 1 kịch bản Nam/Nữ → nắm kéo trực tiếp ảnh &amp; khung chat trên preview, xuất 1 ảnh 9:16 organic chữ to rõ trên điện thoại.</p>
       </div>
       <div class="intro-stamp">
         <span>♡</span>
@@ -44,7 +44,7 @@
             <h2>Ảnh cặp đôi (nền trên)</h2>
             <span id="photo-status" class="count-pill" data-has-photo="false">Chưa chọn ảnh</span>
           </div>
-          <p class="muted">Tải 1 ảnh thật của cặp đôi. Phần dưới ảnh sẽ tự tan mờ sang tông hồng tình yêu, không cắt cứng.</p>
+          <p class="muted">Tải 1 ảnh thật của cặp đôi, sau đó <strong>nắm kéo trực tiếp ảnh</strong> ngay bên khung xem trước để căn mặt đẹp nhất.</p>
 
           <label id="photo-dropzone" class="photo-dropzone" for="photo-upload">
             <img id="photo-thumb" alt="Xem trước ảnh nền" hidden>
@@ -58,17 +58,22 @@
 
           <div class="photo-actions">
             <button id="photo-clear" class="text-button" type="button" hidden>Xóa ảnh đã chọn</button>
+            <button id="photo-recenter" class="text-button" type="button">Đặt lại vị trí ảnh</button>
             <span id="photo-meta" class="meta-text">Đang dùng nền mẫu dịu</span>
           </div>
 
-          <div class="field-grid compact-grid">
-            <label class="field" for="setting-photoOffsetY">
-              <span>Căn dọc mặt ảnh · %</span>
-              <input id="setting-photoOffsetY" data-setting="photoOffsetY" type="number" min="0" max="100" step="1" value="16">
+          <div class="field-grid triple-grid">
+            <label class="field" for="setting-photoX">
+              <span>Dịch ảnh ngang · px</span>
+              <input id="setting-photoX" data-setting="photoX" type="number" min="-600" max="600" step="4" value="0">
+            </label>
+            <label class="field" for="setting-photoY">
+              <span>Dịch ảnh dọc · px</span>
+              <input id="setting-photoY" data-setting="photoY" type="number" min="-800" max="800" step="4" value="0">
             </label>
             <label class="field" for="setting-photoZoom">
               <span>Phóng ảnh · ×</span>
-              <input id="setting-photoZoom" data-setting="photoZoom" type="number" min="1" max="2.2" step="0.05" value="1">
+              <input id="setting-photoZoom" data-setting="photoZoom" type="number" min="0.8" max="2.5" step="0.05" value="1">
             </label>
           </div>
         </div>
@@ -110,16 +115,12 @@
               <input id="setting-chatTime" data-setting="chatTime" type="text" value="Hôm qua 22:15" placeholder="Hôm qua 22:15">
             </label>
             <label class="field" for="setting-chatTopPercent">
-              <span>Vị trí khung chat (dời xuống) · %</span>
-              <input id="setting-chatTopPercent" data-setting="chatTopPercent" type="number" min="32" max="62" step="1" value="47">
+              <span>Vị trí khung chat (tự canh giữa) · %</span>
+              <input id="setting-chatTopPercent" data-setting="chatTopPercent" type="number" min="5" max="75" step="1" value="44">
             </label>
-            <label class="field" for="setting-backdropStyle">
-              <span>Kiểu nền chuyển sắc dưới</span>
-              <select id="setting-backdropStyle" data-setting="backdropStyle">
-                <option value="love-pink">Hồng tình yêu dịu (Mặc định)</option>
-                <option value="photo-blur">Tự động theo tông ảnh</option>
-                <option value="warm-peach">Hồng đào ấm</option>
-              </select>
+            <label class="field" for="setting-fontSize">
+              <span>Cỡ chữ tin nhắn · px</span>
+              <input id="setting-fontSize" data-setting="fontSize" type="number" min="22" max="50" step="1" value="34">
             </label>
           </div>
 
@@ -166,8 +167,16 @@
           </div>
 
           <details id="advanced-details">
-            <summary><span>Tùy chỉnh chi tiết (cỡ chữ, màu, độ nét)</span><span aria-hidden="true">+</span></summary>
+            <summary><span>Tùy chỉnh chi tiết (nền, độ rộng, màu, độ nét)</span><span aria-hidden="true">+</span></summary>
             <div class="field-grid detail-fields">
+              <label class="field" for="setting-backdropStyle">
+                <span>Kiểu nền chuyển sắc dưới</span>
+                <select id="setting-backdropStyle" data-setting="backdropStyle">
+                  <option value="love-pink">Hồng tình yêu dịu (Mặc định)</option>
+                  <option value="photo-blur">Tự động theo tông ảnh</option>
+                  <option value="warm-peach">Hồng đào ấm</option>
+                </select>
+              </label>
               <label class="field" for="setting-receiverStatus">
                 <span>Trạng thái hoạt động</span>
                 <input id="setting-receiverStatus" data-setting="receiverStatus" type="text" value="Đang hoạt động" placeholder="Đang hoạt động">
@@ -179,13 +188,9 @@
                   <option value="2">2× · 2160 × 3840 (Siêu nét)</option>
                 </select>
               </label>
-              <label class="field" for="setting-fontSize">
-                <span>Cỡ chữ tin nhắn · px</span>
-                <input id="setting-fontSize" data-setting="fontSize" type="number" min="20" max="42" step="1" value="26">
-              </label>
               <label class="field" for="setting-cardWidth">
                 <span>Rộng khung chat · px</span>
-                <input id="setting-cardWidth" data-setting="cardWidth" type="number" min="760" max="980" step="4" value="888">
+                <input id="setting-cardWidth" data-setting="cardWidth" type="number" min="780" max="1040" step="4" value="980">
               </label>
               <label class="field" for="setting-senderColor">
                 <span>Màu bubble Nữ (gửi)</span>
@@ -197,11 +202,11 @@
               </label>
               <label class="field" for="setting-photoFadeHeight">
                 <span>Vùng ảnh rõ phía trên · %</span>
-                <input id="setting-photoFadeHeight" data-setting="photoFadeHeight" type="number" min="42" max="76" step="1" value="60">
+                <input id="setting-photoFadeHeight" data-setting="photoFadeHeight" type="number" min="36" max="85" step="1" value="62">
               </label>
               <label class="field" for="setting-strokeReduction">
                 <span>Làm mảnh nét chữ · 0–1</span>
-                <input id="setting-strokeReduction" data-setting="strokeReduction" type="number" min="0" max="0.8" step="0.05" value="0.22">
+                <input id="setting-strokeReduction" data-setting="strokeReduction" type="number" min="0" max="0.6" step="0.02" value="0.12">
               </label>
             </div>
           </details>
@@ -214,7 +219,7 @@
         <p class="privacy-note"><span aria-hidden="true">⌁</span> Mọi ảnh và kịch bản chỉ xử lý trực tiếp trên trình duyệt, không tải lên máy chủ.</p>
       </section>
 
-      <!-- Right Column: Single Final 9:16 Output -->
+      <!-- Right Column: Interactive Single Final 9:16 Output -->
       <section class="preview-column" aria-label="Ảnh thành phẩm 9:16">
         <div class="preview-toolbar">
           <div>
@@ -223,18 +228,31 @@
               <h2>Ảnh thành phẩm 9:16</h2>
               <span id="output-dimensions" class="count-pill">1080 × 1920</span>
             </div>
-            <p id="preview-summary" class="muted">Ảnh xem trước chính là file PNG xuất ra, không watermark, không AI.</p>
+            <p id="preview-summary" class="muted">Nắm kéo trực tiếp ảnh phía trên hoặc khung chat lên/xuống (tự canh giữa).</p>
           </div>
           <a id="download-png" class="dark-button disabled" aria-disabled="true" download="messenger-love-card.png" href="#">
             <span aria-hidden="true">↓</span> Tải PNG
           </a>
         </div>
 
+        <div class="drag-hint-bar" aria-label="Hướng dẫn kéo thả trực tiếp">
+          <span>✋ <b>Kéo ảnh người</b> để dịch tự do (cuộn chuột để zoom)</span>
+          <span>↕ <b>Kéo khung chat</b> lên/xuống (luôn tự canh giữa)</span>
+        </div>
+
         <div id="notice" class="notice" role="alert" hidden></div>
 
         <div id="result-stage" class="result-stage" data-state="idle">
-          <div class="phone-frame">
-            <img id="result-image" alt="Ảnh thành phẩm Messenger Love 9:16">
+          <div id="phone-frame" class="phone-frame" aria-label="Khung xem trước có thể nắm kéo">
+            <canvas id="live-canvas" width="1080" height="1920"></canvas>
+            <img id="result-image" alt="Ảnh thành phẩm Messenger Love 9:16" hidden>
+            <div id="drag-overlay" class="drag-overlay" aria-hidden="true">
+              <div id="center-guide" class="center-guide"></div>
+              <div id="chat-outline" class="chat-outline">
+                <span class="outline-tag">↕ Kéo khung chat (tự canh giữa)</span>
+              </div>
+              <div id="drag-badge" class="drag-badge"></div>
+            </div>
           </div>
         </div>
 
