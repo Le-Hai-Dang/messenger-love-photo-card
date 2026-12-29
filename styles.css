@@ -1045,9 +1045,12 @@ textarea::placeholder {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 5px;
+  max-height: 172px;
+  overflow-y: auto;
+  padding-right: 2px;
 }
 
-.sticker-grid.big-mode {
+.sticker-grid.image-mode {
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 6px;
 }
@@ -1060,7 +1063,7 @@ textarea::placeholder {
   gap: 2px;
   min-height: 36px;
   padding: 4px 2px;
-  border-radius: 9px;
+  border-radius: 10px;
   border: 1px solid transparent;
   background: #fff;
   font-size: 20px;
@@ -1069,22 +1072,34 @@ textarea::placeholder {
 }
 
 .sticker-btn:hover {
-  transform: scale(1.08);
+  transform: scale(1.06);
   background: #fff0f6;
   border-color: #efb8d0;
 }
 
-.sticker-btn.big-sticker {
-  min-height: 52px;
-  font-size: 26px;
+.sticker-btn.image-sticker {
+  min-height: 60px;
+  padding: 5px 3px 4px;
   border: 1px solid #efe3ea;
 }
 
-.sticker-btn.big-sticker small {
-  font-size: 9px;
+.sticker-btn.image-sticker img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.sticker-btn.image-sticker small {
+  font-size: 8.5px;
   font-weight: 600;
-  color: #8f7483;
-  line-height: 1;
+  color: #846a79;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .editor-note {

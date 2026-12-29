@@ -492,6 +492,7 @@ const DEFAULT_SETTINGS = {
   bubbleRadius: 31,
   bubbleMaxWidthPercent: 78,
   avatarSize: 56,
+  stickerSize: 200,
   senderColor: "#f9025a",
   senderText: "#ffffff",
   receiverColor: "#fff5f5",
@@ -516,34 +517,87 @@ Nam: Dạ báo cáo nóc nhà, 9h30 anh có mặt trước cửa kèm ly trà s�
 Nữ: 9h31 là ra ghế sofa ngủ với muỗi nha anh
 Nam: 9h15 anh đứng đợi sẵn ở cổng luôn cho chắc kèo ❤️`;
 
-const STICKER_PACKS = {
-  love: [
-    "❤️", "🥰", "🥺", "😘", "😍", "💕", "💖", "🫶",
-    "🤭", "😳", "💋", "🌹", "💓", "🥹", "🤗", "💘"
+const IMAGE_STICKER_PACKS = {
+  blob: [
+    { id: "blob_heart_hug", label: "Ôm tim" },
+    { id: "blob_love", label: "Yêu lắm" },
+    { id: "blob_heart_eyes", label: "Mắt tim" },
+    { id: "blob_kissy", label: "Hôn gió" },
+    { id: "blob_blush_plead", label: "Nũng nịu" },
+    { id: "blob_plead_stare", label: "Long lanh" },
+    { id: "blob_uwu", label: "UwU" },
+    { id: "blob_snuggle", label: "Chui chăn" },
+    { id: "blob_flower", label: "Tặng hoa" },
+    { id: "blob_huggies", label: "Ôm nhau" },
+    { id: "blob_pout", label: "Phồng má" },
+    { id: "blob_glare", label: "Lườm gắt" },
+    { id: "blob_sip_glare", label: "Uống lườm" },
+    { id: "blob_kinda_sus", label: "Nghi ngờ" },
+    { id: "blob_cry", label: "Khóc hu hu" },
+    { id: "blob_sad_sob", label: "Tủi thân" },
+    { id: "blob_heart_broken", label: "Tan nát" },
+    { id: "blob_melt_heart", label: "Tan chảy" },
+    { id: "blob_nervous", label: "Đổ mồ hôi" },
+    { id: "blob_wait_what", label: "Ủa gì vậy" },
+    { id: "blob_laugh", label: "Cười xỉu" },
+    { id: "blob_blep_wink", label: "Nháy mắt" },
+    { id: "blob_peek", label: "Lén nhìn" },
+    { id: "blob_popcorn", label: "Hóng hớt" }
   ],
-  funny: [
-    "😂", "🤣", "😭", "😤", "🙄", "😏", "👀", "😨",
-    "😱", "🤨", "🤡", "💀", "😒", "😮‍💨", "🫠", "🤯"
+  cuppy: [
+    { id: "cuppy_love", label: "Yêu quá" },
+    { id: "cuppy_smile", label: "Cười tươi" },
+    { id: "cuppy_lol", label: "Haha" },
+    { id: "cuppy_rofl", label: "Cười lăn" },
+    { id: "cuppy_sad", label: "Buồn xỉu" },
+    { id: "cuppy_cry", label: "Khóc lụt" },
+    { id: "cuppy_upset", label: "Hờn dỗi" },
+    { id: "cuppy_angry", label: "Quạu rồi" },
+    { id: "cuppy_hmm", label: "Khó hiểu" },
+    { id: "cuppy_curious", label: "Tò mò" },
+    { id: "cuppy_love_mug", label: "Đôi ly" },
+    { id: "cuppy_cookie", label: "Ăn bánh" },
+    { id: "cuppy_greentea", label: "Matcha" },
+    { id: "cuppy_phone", label: "Nhắn tin" },
+    { id: "cuppy_hi", label: "Chào nè" },
+    { id: "cuppy_bye", label: "Bai bai" },
+    { id: "cuppy_tired", label: "Hết pin" },
+    { id: "cuppy_shine", label: "Lấp lánh" }
   ],
-  cute: [
-    "🐱", "🐾", "🎀", "🍓", "🧋", "🍰", "✨", "🌙",
-    "⭐", "🔥", "💯", "👌", "🎉", "🧸", "🦋", "🌸"
-  ],
-  big: [
-    { emoji: "❤️", label: "Tim to" },
-    { emoji: "🥺", label: "Nũng nịu" },
-    { emoji: "😭", label: "Khóc lóc" },
-    { emoji: "😤", label: "Giận dỗi" },
-    { emoji: "🥰", label: "Yêu lắm" },
-    { emoji: "🫶", label: "Thả tim" },
-    { emoji: "🤣", label: "Cười xỉu" },
-    { emoji: "😘", label: "Hôn cái" },
-    { emoji: "😨", label: "Hoảng hốt" },
-    { emoji: "🐱", label: "Mèo con" },
-    { emoji: "🧋", label: "Trà sữa" },
-    { emoji: "🌹", label: "Tặng hoa" }
+  f3d: [
+    { id: "f3d_cat_heart", label: "Mèo tim" },
+    { id: "f3d_cat_joy", label: "Mèo cười" },
+    { id: "f3d_cat_cry", label: "Mèo khóc" },
+    { id: "f3d_cat_kiss", label: "Mèo hôn" },
+    { id: "f3d_cat_pout", label: "Mèo quạu" },
+    { id: "f3d_cat_weary", label: "Mèo sốc" },
+    { id: "f3d_pleading", label: "Cún con" },
+    { id: "f3d_hearts", label: "Ôm tim" },
+    { id: "f3d_kiss", label: "Hôn gió" },
+    { id: "f3d_cry", label: "Khóc to" },
+    { id: "f3d_steam", label: "Xì khói" },
+    { id: "f3d_melt", label: "Tan chảy" },
+    { id: "f3d_heart_hands", label: "Bắn tim" },
+    { id: "f3d_sparkle_heart", label: "Tim sáng" },
+    { id: "f3d_boba", label: "Trà sữa" },
+    { id: "f3d_rose", label: "Hoa hồng" }
   ]
 };
+
+const ALL_IMAGE_STICKERS = new Map(
+  Object.values(IMAGE_STICKER_PACKS)
+    .flat()
+    .map((item) => [item.id, { ...item, url: `./assets/stickers/${item.id}.webp` }])
+);
+
+const INLINE_EMOJIS = [
+  "❤️", "🥰", "🥺", "😘", "😍", "💕", "💖", "🫶",
+  "🤭", "😳", "💋", "🌹", "🥹", "🤗", "💘", "💓",
+  "😂", "🤣", "😭", "😤", "🙄", "😏", "👀", "😨",
+  "😱", "🤨", "🤡", "🫠", "🐱", "🐾", "🧋", "✨"
+];
+
+const stickerImageCache = new Map();
 
 const graphemeSegmenter = new Intl.Segmenter("vi", { granularity: "grapheme" });
 
@@ -629,7 +683,7 @@ let assets = {
 let customAvatarDataUrl = null;
 let customWallpaperDataUrl = null;
 let activeThemeCategory = "all";
-let activeStickerTab = "love";
+let activeStickerTab = "blob";
 let lastFocusedTextTarget = null;
 let currentPhotoName = "";
 let currentPhotoObjectUrl = null;
@@ -1271,6 +1325,37 @@ function drawBackdropAndPhoto(ctx, photo, cfg) {
   }
 }
 
+function parseImageStickerId(text) {
+  const m = /^\[sticker:([a-z0-9_-]+)\]$/i.exec(text.trim());
+  if (!m) return null;
+  const id = m[1].toLowerCase();
+  return ALL_IMAGE_STICKERS.has(id) ? id : null;
+}
+
+function loadStickerImage(id) {
+  if (stickerImageCache.has(id)) return stickerImageCache.get(id);
+  const meta = ALL_IMAGE_STICKERS.get(id);
+  if (!meta) return Promise.resolve(null);
+  const p = loadImage(meta.url)
+    .then((img) => {
+      stickerImageCache.set(id, img);
+      return img;
+    })
+    .catch(() => null);
+  stickerImageCache.set(id, p);
+  return p;
+}
+
+async function ensureStickersLoaded(messages) {
+  const ids = new Set();
+  for (const msg of messages) {
+    const sid = parseImageStickerId(msg.text);
+    if (sid) ids.add(sid);
+  }
+  if (!ids.size) return;
+  await Promise.all([...ids].map((id) => loadStickerImage(id)));
+}
+
 function isEmojiOnlyMessage(text) {
   const trimmed = text.trim();
   if (!trimmed || trimmed.includes("\n")) return false;
@@ -1338,13 +1423,19 @@ function measureChatLayout(messages, cfg, density = 1) {
     }
 
     const maxBubbleW = isSender ? maxSenderW : maxReceiverW;
-    const emojiSticker = isEmojiOnlyMessage(msg.text);
+    const imageStickerId = parseImageStickerId(msg.text);
+    const emojiSticker = !imageStickerId && isEmojiOnlyMessage(msg.text);
     let lines;
     let bubbleW;
     let bubbleH;
     let stickerFontSize = null;
 
-    if (emojiSticker) {
+    if (imageStickerId) {
+      lines = [];
+      const sz = Math.round(clamp(cfg.stickerSize ?? 200, 110, 320) * uiScale);
+      bubbleW = Math.min(maxBubbleW, sz);
+      bubbleH = bubbleW;
+    } else if (emojiSticker) {
       lines = [msg.text.trim()];
       stickerFontSize = Math.round(fontSize * 1.92);
       setFont(mctx, stickerFontSize, 400);
@@ -1397,6 +1488,7 @@ function measureChatLayout(messages, cfg, density = 1) {
     items.push({
       msg,
       isSender,
+      imageStickerId,
       emojiSticker,
       stickerFontSize,
       lines,
@@ -1774,7 +1866,7 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
   for (const item of layout.items) {
     const bx = cardX + item.bubble.x;
     const by = cardY + item.bubble.y;
-    if (!item.emojiSticker) {
+    if (!item.emojiSticker && !item.imageStickerId) {
       ctx.save();
       if (isBubblesOnly) {
         ctx.shadowColor = "rgba(30, 12, 24, 0.22)";
@@ -1792,6 +1884,25 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
         ctx.strokeStyle = "rgba(200, 175, 190, 0.26)";
         ctx.lineWidth = 1;
         ctx.stroke();
+      }
+    }
+
+    if (item.imageStickerId) {
+      const cached = stickerImageCache.get(item.imageStickerId);
+      if (cached && cached instanceof HTMLImageElement && cached.complete) {
+        ctx.save();
+        if (isBubblesOnly) {
+          ctx.shadowColor = "rgba(20, 10, 18, 0.24)";
+          ctx.shadowBlur = 16;
+          ctx.shadowOffsetY = 5;
+        }
+        ctx.drawImage(cached, bx, by, item.bubble.w, item.bubble.h);
+        ctx.restore();
+      } else {
+        // Trigger background load & refresh once loaded
+        loadStickerImage(item.imageStickerId).then((img) => {
+          if (img) scheduleExportAfterDrag();
+        });
       }
     }
 
@@ -1834,7 +1945,7 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
     const descent = metrics.fontBoundingBoxDescent ?? layout.fontSize * 0.24;
     const baselineShift = (layout.lineHeight - ascent - descent) / 2 + ascent;
     for (const item of layout.items) {
-      if (item.emojiSticker) continue;
+      if (item.emojiSticker || item.imageStickerId) continue;
       ctx.fillStyle = item.isSender ? cfg.senderText : cfg.receiverText;
       item.lines.forEach((line, lineIdx) => {
         const tx = cardX + item.bubble.x + layout.padX;
@@ -1857,7 +1968,7 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
     const baselineShift = (layout.lineHeight - ascent - descent) / 2 + ascent;
 
     for (const item of layout.items) {
-      if (item.emojiSticker) continue;
+      if (item.emojiSticker || item.imageStickerId) continue;
       tctx.fillStyle = item.isSender ? cfg.senderText : cfg.receiverText;
       item.lines.forEach((line, lineIdx) => {
         const tx = item.bubble.x + layout.padX;
@@ -2187,7 +2298,7 @@ async function generate({ strict = false, silent = false } = {}) {
       els.resultStage.dataset.state = "idle";
       return;
     }
-    await document.fonts.ready;
+    await Promise.all([document.fonts.ready, ensureStickersLoaded(messages)]);
 
     const { layout, cardX, cardY, cardHeight } = drawCardScene(els.liveCanvas, messages, settings, 1, false);
     lastCardRect = { x: cardX, y: cardY, w: layout.cardWidth, h: cardHeight };
@@ -3076,38 +3187,28 @@ function insertEmojiAtCursor(emoji) {
   scheduleGenerate();
 }
 
-function appendBigStickerTurn(emoji, speakerOverride) {
+async function appendImageStickerTurn(stickerId, speakerOverride) {
+  if (!ALL_IMAGE_STICKERS.has(stickerId)) return;
   const speaker = speakerOverride || els.stickerSpeakerSelect.value || "Nữ";
   const current = els.script.value.replace(/\s+$/g, "");
-  els.script.value = current ? `${current}\n${speaker}: ${emoji}` : `${speaker}: ${emoji}`;
+  const token = `${speaker}: [sticker:${stickerId}]`;
+  els.script.value = current ? `${current}\n${token}` : token;
   els.script.scrollTop = els.script.scrollHeight;
-  scheduleGenerate();
+  updateScriptCount();
+  await loadStickerImage(stickerId);
+  await generate({ strict: false, silent: true });
 }
 
 function renderStickerBar() {
-  const isBig = activeStickerTab === "big";
-  els.stickerGrid.classList.toggle("big-mode", isBig);
-  els.stickerSpeakerSelect.hidden = !isBig;
+  const isEmoji = activeStickerTab === "emoji";
+  els.stickerGrid.classList.toggle("image-mode", !isEmoji);
+  els.stickerSpeakerSelect.hidden = isEmoji;
   els.stickerGrid.replaceChildren();
 
   const frag = document.createDocumentFragment();
-  const items = STICKER_PACKS[activeStickerTab] ?? STICKER_PACKS.love;
 
-  if (isBig) {
-    for (const item of items) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "sticker-btn big-sticker";
-      btn.dataset.insertSticker = item.emoji;
-      btn.dataset.aiAction = "insert-sticker-turn";
-      btn.setAttribute("aria-label", `Gửi sticker lớn ${item.label} (${item.emoji})`);
-      btn.title = `Thêm 1 lượt sticker lớn: ${item.label}`;
-      btn.innerHTML = `<span>${item.emoji}</span><small>${item.label}</small>`;
-      btn.addEventListener("click", () => appendBigStickerTurn(item.emoji));
-      frag.append(btn);
-    }
-  } else {
-    for (const emoji of items) {
+  if (isEmoji) {
+    for (const emoji of INLINE_EMOJIS) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "sticker-btn";
@@ -3117,6 +3218,26 @@ function renderStickerBar() {
       btn.title = `Bấm để chèn ${emoji} vào vị trí con trỏ`;
       btn.textContent = emoji;
       btn.addEventListener("click", () => insertEmojiAtCursor(emoji));
+      frag.append(btn);
+    }
+  } else {
+    const items = IMAGE_STICKER_PACKS[activeStickerTab] ?? IMAGE_STICKER_PACKS.blob;
+    for (const item of items) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sticker-btn image-sticker";
+      btn.dataset.insertImageSticker = item.id;
+      btn.dataset.aiAction = "insert-image-sticker-turn";
+      btn.setAttribute("aria-label", `Gửi sticker ${item.label} (${item.id}) như 1 tin nhắn riêng`);
+      btn.title = `Gửi riêng 1 tin nhắn sticker: ${item.label}`;
+      const img = document.createElement("img");
+      img.src = `./assets/stickers/${item.id}.webp`;
+      img.alt = item.label;
+      img.loading = "lazy";
+      const lbl = document.createElement("small");
+      lbl.textContent = item.label;
+      btn.append(img, lbl);
+      btn.addEventListener("click", () => appendImageStickerTurn(item.id));
       frag.append(btn);
     }
   }
@@ -3199,8 +3320,12 @@ function exposeAIProtocol() {
     insertEmoji(emoji) {
       insertEmojiAtCursor(emoji);
     },
-    insertBigSticker(emoji, speaker = "Nữ") {
-      appendBigStickerTurn(emoji, speaker);
+    async insertImageSticker(stickerId, speaker = "Nữ") {
+      await appendImageStickerTurn(stickerId, speaker);
+      return this.getState();
+    },
+    listStickers() {
+      return IMAGE_STICKER_PACKS;
     }
   };
 }

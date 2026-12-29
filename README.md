@@ -70,7 +70,7 @@ ls -la ~/.gemini/config/skills/messenger-love-photo-card
   - Cắt trực tiếp trên ảnh gốc không phá hủy (`Tự do`, `4:3`, `1:1`, `4:5`, `9:16`).
   - Chỉnh độ sáng/tối (`40–160%`), tương phản, độ tươi màu ảnh.
   - Nắm kéo trực tiếp ảnh người (X/Y) & khung chat (lên/xuống, luôn tự canh giữa ngang), phóng to/thu nhỏ cả 2 phần.
-  - **Bảng Emoji & Sticker tích hợp cho Windows:** bấm chèn nhanh 48 emoji cảm xúc tại con trỏ hoặc thả **Sticker lớn không viền bong bóng** chuẩn Messenger thật, tự cập nhật tức thì lên ảnh ngay khi gõ.
+  - **Kho 58 Sticker hình dễ thương mã nguồn mở + Emoji cho Windows:** gồm **24 Mèo Blob** (`DuckOfDisorder/BlobCats`, Apache 2.0), **18 Cuppy** (`WhatsApp/stickers`, BSD), **16 3D Mịn** (`microsoft/fluentui-emoji`, MIT) gửi riêng từng tin nhắn sticker to không viền bong bóng giống Messenger thật (`Nữ: [sticker:<id>]` / `Nam: [sticker:<id>]`), kèm 32 emoji chèn nhanh trong chữ.
   - **Giao thức điều khiển thân thiện với AI (`meo-con-studio-ai/1.0`):** nhúng sẵn `script#ai-agent-manifest` (JSON intent playbook), nhãn ngữ nghĩa `data-ai-*` / `aria-description` trên mọi nút & thanh trượt, telemetry trạng thái trực tiếp trên `#result-stage[data-*]` và cầu nối `window.MeoConStudioAI` để Antigravity hiểu rõ mục tiêu người dùng và tùy chỉnh sâu mọi thông số.
   - Chỉnh vị trí ranh giới ảnh rõ, độ dày dải mờ ngăn cách, độ mờ hậu cảnh, cỡ chữ (`38px` cân đối chuẩn Messenger thật), màu sắc, avatar riêng, và hình nền khung chat riêng.
 

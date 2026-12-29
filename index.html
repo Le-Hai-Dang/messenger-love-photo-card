@@ -64,11 +64,19 @@
         }
       },
       "insert_emoji_or_sticker": {
-        "when": "User wants emojis/reactions or standalone Messenger stickers added to dialogue",
+        "when": "User wants emojis inside text or cute standalone Messenger image stickers as separate chat messages",
+        "syntax": "Standalone image sticker turn: 'Nữ: [sticker:<id>]' or 'Nam: [sticker:<id>]' (renders bubble-free at ~205px like real Messenger). Inline emoji: click Emoji tab or type directly.",
         "controls": {
+          "tabs": "#sticker-tabs [data-stk-tab='blob|cuppy|f3d|emoji']",
+          "speakerSwitch": "#sticker-speaker-select",
+          "imageStickerButton": "#sticker-bar [data-insert-image-sticker='<id>']",
           "emojiInsert": "#sticker-bar [data-insert-emoji]",
-          "stickerTurnInsert": "#sticker-bar [data-insert-sticker]",
-          "speakerSwitch": "#sticker-speaker-select"
+          "stickerSizePx": "#setting-stickerSize"
+        },
+        "packs": {
+          "blob_24_cats": ["blob_heart_hug","blob_love","blob_heart_eyes","blob_kissy","blob_blush_plead","blob_plead_stare","blob_uwu","blob_snuggle","blob_flower","blob_huggies","blob_pout","blob_glare","blob_sip_glare","blob_kinda_sus","blob_cry","blob_sad_sob","blob_heart_broken","blob_melt_heart","blob_nervous","blob_wait_what","blob_laugh","blob_blep_wink","blob_peek","blob_popcorn"],
+          "cuppy_18_meta": ["cuppy_love","cuppy_smile","cuppy_lol","cuppy_rofl","cuppy_sad","cuppy_cry","cuppy_upset","cuppy_angry","cuppy_hmm","cuppy_curious","cuppy_love_mug","cuppy_cookie","cuppy_greentea","cuppy_phone","cuppy_hi","cuppy_bye","cuppy_tired","cuppy_shine"],
+          "fluent_3d_16": ["f3d_cat_heart","f3d_cat_joy","f3d_cat_cry","f3d_cat_kiss","f3d_cat_pout","f3d_cat_weary","f3d_pleading","f3d_hearts","f3d_kiss","f3d_cry","f3d_steam","f3d_melt","f3d_heart_hands","f3d_sparkle_heart","f3d_boba","f3d_rose"]
         }
       },
       "switch_template": {
@@ -340,25 +348,25 @@
           <label class="sr-only" for="script">Kịch bản hội thoại Nam Nữ</label>
           <textarea id="script" spellcheck="false" data-ai-action="edit-script" data-ai-intent="Enter Nam:/Nữ: lines; auto-updates live preview immediately without clicking Tạo ảnh. Lines containing only 1-3 emojis render as large bubble-free Messenger stickers." aria-description="Khung nhập kịch bản hội thoại Nữ:/Nam:. Thay đổi chữ sẽ tự cập nhật trực tiếp lên ảnh xem trước ngay lập tức." placeholder="Nữ: Anh ngủ chưa? Giải thích ngay cho em cái này!!&#10;Nam: Ủa khoan... em đọc lén điện thoại anh à? 😨"></textarea>
 
-          <!-- Windows-Friendly Emoji & Messenger Sticker Bar -->
-          <div id="sticker-bar" class="sticker-bar" data-ai-section="emoji-and-sticker-picker" data-ai-purpose="Insert emojis at cursor or append standalone large Messenger stickers into textarea#script (especially helpful on Windows keyboards without native sticker panels).">
+          <!-- Windows-Friendly Cute Sticker & Emoji Picker (58 Open-Source Image Stickers + Inline Emojis) -->
+          <div id="sticker-bar" class="sticker-bar" data-ai-section="emoji-and-sticker-picker" data-ai-purpose="Send cute standalone Messenger image stickers (58 stickers from BlobCats, Meta Cuppy, Microsoft Fluent 3D) as separate chat turns ('Nữ: [sticker:id]' / 'Nam: [sticker:id]') or insert inline emojis at cursor on Windows keyboards.">
             <div class="sticker-bar-head">
-              <div id="sticker-tabs" class="sticker-tabs" role="tablist" aria-label="Nhóm emoji và sticker">
-                <button type="button" class="stk-tab active" data-stk-tab="love" aria-selected="true">Ngọt ngào</button>
-                <button type="button" class="stk-tab" data-stk-tab="funny" aria-selected="false">Hài / Dỗi</button>
-                <button type="button" class="stk-tab" data-stk-tab="cute" aria-selected="false">Mèo &amp; Cute</button>
-                <button type="button" class="stk-tab" data-stk-tab="big" aria-selected="false">Sticker lớn</button>
+              <div id="sticker-tabs" class="sticker-tabs" role="tablist" aria-label="Bộ sticker và emoji">
+                <button type="button" class="stk-tab active" data-stk-tab="blob" aria-selected="true">Mèo Blob (24)</button>
+                <button type="button" class="stk-tab" data-stk-tab="cuppy" aria-selected="false">Cuppy (18)</button>
+                <button type="button" class="stk-tab" data-stk-tab="f3d" aria-selected="false">3D Mịn (16)</button>
+                <button type="button" class="stk-tab" data-stk-tab="emoji" aria-selected="false">Emoji chữ</button>
               </div>
-              <select id="sticker-speaker-select" class="sticker-speaker-select" aria-label="Người gửi sticker lớn" title="Chọn người gửi khi bấm Sticker lớn" hidden>
-                <option value="Nữ">Nữ gửi</option>
-                <option value="Nam">Nam gửi</option>
+              <select id="sticker-speaker-select" class="sticker-speaker-select" aria-label="Người gửi sticker" title="Chọn người gửi khi thả sticker riêng">
+                <option value="Nữ">Nữ gửi →</option>
+                <option value="Nam">← Nam gửi</option>
               </select>
             </div>
-            <div id="sticker-grid" class="sticker-grid" role="group" aria-label="Danh sách emoji và sticker bấm để chèn"></div>
+            <div id="sticker-grid" class="sticker-grid image-mode" role="group" aria-label="Danh sách sticker dễ thương và emoji"></div>
           </div>
 
           <div class="editor-note">
-            <span>Tự động cập nhật chữ lên ảnh ngay khi gõ · Bấm emoji để chèn tại con trỏ.</span>
+            <span>Gõ đâu cập nhật đó · Bấm sticker để gửi riêng 1 tin nhắn mới (hoặc chuyển sang <b>Emoji chữ</b> để chèn trong câu).</span>
             <kbd>⌘ Enter</kbd>
           </div>
 
@@ -545,6 +553,10 @@
               <label class="field" for="setting-avatarSize">
                 <span>Cỡ avatar tin nhắn · px</span>
                 <input id="setting-avatarSize" data-setting="avatarSize" type="number" min="32" max="86" step="2" value="56">
+              </label>
+              <label class="field" for="setting-stickerSize">
+                <span>Cỡ sticker tin nhắn · px</span>
+                <input id="setting-stickerSize" data-setting="stickerSize" type="number" min="110" max="320" step="10" value="200">
               </label>
               <label class="field" for="setting-bubbleMaxWidthPercent">
                 <span>Rộng tối đa bong bóng · %</span>

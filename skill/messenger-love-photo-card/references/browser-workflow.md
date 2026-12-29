@@ -26,7 +26,7 @@ The live page embeds a structured AI Control Protocol so any Antigravity / brows
 | *"Chữ to/nhỏ/đậm hơn / đổi tỉ lệ chữ Anh yêu"* | `input#setting-fontSize` (`22–64`, default `38`), `select#setting-fontWeight` (`400\|500\|600` in `#bubble-details`), `input#setting-headerScale` (`0.7–1.4` in `#card-details`), `input#setting-cardWidth` (`680–1060` in `#card-details`) |
 | *"Đổi vibe / chủ đề tối, lãng mạn, chill, tối giản"* | Click `#open-theme-modal` → click `#theme-modal [data-theme="<id>"]` (`love`, `sakura`, `berry`, `candy`, `milk-tea`, `dark`, `astro`, `lofi`, `cyber-lavender`, `midnight-ocean`, `cottagecore`, `matcha`, `sunset`, `ocean`, `autumn`, `classic`, `tiedye`, `monochrome`) |
 | *"Đổi kiểu bố cục Polaroid / ảnh full kính mờ / tờ đáy / thả nổi"* | Click `#open-template-modal` → click `#template-modal [data-template="<id>"]` (`fade-card`, `full-glass`, `polaroid`, `split-sheet`, `minimal-bubbles`); edit `input#setting-polaroidCaption` for Polaroid |
-| *"Thêm emoji / thả sticker to kiểu Messenger"* | Click `#sticker-tabs [data-stk-tab="love\|funny\|cute\|big"]` → click `#sticker-bar [data-insert-emoji]` (inserts at cursor) or `[data-insert-sticker]` (appends standalone large bubble-free Messenger sticker turn using `#sticker-speaker-select`) |
+| *"Thêm emoji / gửi riêng tin nhắn sticker dễ thương"* | Click `#sticker-tabs [data-stk-tab="blob\|cuppy\|f3d\|emoji"]` → choose `#sticker-speaker-select` (`Nữ` or `Nam`) → click `[data-insert-image-sticker="<id>"]` (appends separate standalone message `Nữ: [sticker:<id>]` or `Nam: [sticker:<id>]`, 58 cute open-source stickers from BlobCats/Cuppy/Fluent3D) or use `emoji` tab (`[data-insert-emoji]`) for inline emojis; adjust size via `input#setting-stickerSize` (`110–320px`) |
 | *"Xuất ảnh siêu nét 2×"* | Open `details#advanced-details` → set `select#setting-scale` to `"2"` (`2160×3840`) → click `a#download-png` |
 
 ---
@@ -51,7 +51,7 @@ The live page embeds a structured AI Control Protocol so any Antigravity / brows
 | Lower color veil opacity (%) | `input#setting-backdropTintOpacity` | Default `85` (`0`–`100`) |
 | Backdrop gradient style & custom color | `select#setting-backdropStyle`, `input#setting-backdropColor` | `love-pink` (default), `photo-blur`, `warm-peach`, `custom` |
 | Dialogue script textarea | `textarea#script` | Exact `Nữ:` / `Nam:` lines (auto-updates preview live on every keystroke; 1–3 emoji-only lines render as large bubble-free stickers) |
-| Windows Emoji & Sticker bar | `#sticker-bar`, `#sticker-tabs [data-stk-tab="love\|funny\|cute\|big"]`, `[data-insert-emoji]`, `[data-insert-sticker]`, `#sticker-speaker-select` | 1-click insert emoji at cursor or append standalone large Messenger sticker turn |
+| Cute Image Sticker & Emoji bar (58 stickers + 32 emojis) | `#sticker-bar`, `#sticker-tabs [data-stk-tab="blob\|cuppy\|f3d\|emoji"]`, `[data-insert-image-sticker="<id>"]`, `[data-insert-emoji]`, `#sticker-speaker-select`, `input#setting-stickerSize` | Sends standalone bubble-free Messenger image sticker turn (`Nữ: [sticker:<id>]` or `Nam: [sticker:<id>]`) or inserts inline emoji at cursor |
 | Receiver name / status | `input#setting-receiverName`, `input#setting-receiverStatus` | Default `Anh yêu ❤️` / `Đang hoạt động` |
 | Timestamp | `input#setting-chatTime` | Default `Hôm qua 22:15` (clear to hide) |
 | Chat vertical position (%) | `input#setting-chatTopPercent` | Default `42` (`2`–`78`; always auto-centered horizontally; also vertically draggable on `#phone-frame`) |
