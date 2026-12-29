@@ -2,26 +2,26 @@ const CANVAS_WIDTH = 1080;
 const CANVAS_HEIGHT = 1920;
 const DEFAULT_AVATAR_URL = "./assets/avatar-cat.jpg";
 const DEFAULT_WALLPAPER_URL = "./assets/love-wallpaper-original.jpg";
-const STORAGE_KEY = "messenger-love-photo-card-v2";
-const LEGACY_STORAGE_KEY = "messenger-love-photo-card-v1";
+const STORAGE_KEY = "messenger-love-photo-card-v3";
+const LEGACY_STORAGE_KEYS = ["messenger-love-photo-card-v2", "messenger-love-photo-card-v1"];
 
 const DEFAULT_SETTINGS = {
   scale: 1,
   receiverName: "Anh yêu ❤️",
   receiverStatus: "Đang hoạt động",
   chatTime: "Hôm qua 22:15",
-  chatTopPercent: 44,
+  chatTopPercent: 40,
   backdropStyle: "love-pink",
   photoX: 0,
   photoY: 0,
   photoZoom: 1,
-  photoFadeHeight: 62,
-  cardWidth: 980,
-  fontSize: 34,
+  photoFadeHeight: 56,
+  cardWidth: 1016,
+  fontSize: 44,
   senderColor: "#f9025a",
   receiverColor: "#fff5f5",
   receiverText: "#080809",
-  strokeReduction: 0.12,
+  strokeReduction: 0.08,
   showHeader: true,
   showComposer: true,
   showSeen: true
@@ -423,28 +423,28 @@ function measureChatLayout(messages, cfg, density = 1) {
 
   const cardWidth = cfg.cardWidth;
   const fontSize = Math.round(cfg.fontSize * density * 10) / 10;
-  const lineHeight = Math.round(fontSize * 1.31);
-  const padX = Math.round(24 * density);
-  const padY = Math.round(14 * density);
-  const bubbleRadius = Math.round(30 * density);
-  const tightRadius = Math.round(9 * density);
-  const sidePad = Math.round(20 * density);
-  const avatarSize = Math.round(52 * density);
-  const avatarGap = Math.round(13 * density);
-  const sameGap = Math.round(6 * density);
-  const diffGap = Math.round(15 * density);
+  const lineHeight = Math.round(fontSize * 1.27);
+  const padX = Math.round(28 * density);
+  const padY = Math.round(16 * density);
+  const bubbleRadius = Math.round(34 * density);
+  const tightRadius = Math.round(10 * density);
+  const sidePad = Math.round(18 * density);
+  const avatarSize = Math.round(58 * density);
+  const avatarGap = Math.round(14 * density);
+  const sameGap = Math.round(7 * density);
+  const diffGap = Math.round(16 * density);
 
   const headerH = cfg.showHeader ? Math.round(102 * density) : 0;
-  const composerH = cfg.showComposer ? Math.round(78 * density) : 0;
-  const topPad = Math.round(18 * density);
-  const bottomPad = Math.round(18 * density);
-  const timeH = cfg.chatTime.trim() ? Math.round(38 * density) : 0;
+  const composerH = cfg.showComposer ? Math.round(76 * density) : 0;
+  const topPad = Math.round(16 * density);
+  const bottomPad = Math.round(16 * density);
+  const timeH = cfg.chatTime.trim() ? Math.round(40 * density) : 0;
 
   setFont(mctx, fontSize, 400);
   const measure = (txt) => mctx.measureText(txt).width;
 
-  const maxSenderW = Math.round((cardWidth - sidePad * 2) * 0.78);
-  const maxReceiverW = Math.round((cardWidth - sidePad * 2 - avatarSize - avatarGap) * 0.82);
+  const maxSenderW = Math.round((cardWidth - sidePad * 2) * 0.82);
+  const maxReceiverW = Math.round((cardWidth - sidePad * 2 - avatarSize - avatarGap) * 0.86);
 
   let y = headerH + topPad;
   const timeY = timeH ? y + Math.round(20 * density) : null;
@@ -765,11 +765,11 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
   drawBackdropAndPhoto(ctx, assets.photo, cfg);
 
   // 2. Measure chat layout & keep centered horizontally, respecting user vertical drag
-  const edgeMargin = 44;
+  const edgeMargin = 36;
   const maxAllowedHeight = CANVAS_HEIGHT - edgeMargin * 2;
   let density = 1;
   let layout = measureChatLayout(messages, cfg, density);
-  while (layout.cardHeight > maxAllowedHeight && density > 0.68) {
+  while (layout.cardHeight > maxAllowedHeight && density > 0.64) {
     density = Math.round((density - 0.04) * 100) / 100;
     layout = measureChatLayout(messages, cfg, density);
   }
@@ -985,12 +985,15 @@ function restoreDraft() {
       if (data?.settings) settings = { ...DEFAULT_SETTINGS, ...data.settings };
       return;
     }
-    // Migrate only user script & receiverName from legacy v1 so new larger font & drag defaults apply cleanly
-    const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
-    if (legacyRaw) {
-      const legacy = JSON.parse(legacyRaw);
-      if (legacy?.script) els.script.value = legacy.script;
-      if (legacy?.settings?.receiverName) settings.receiverName = legacy.settings.receiverName;
+    // Migrate only user script & receiverName from legacy drafts so new larger 44px mobile defaults apply cleanly
+    for (const legacyKey of LEGACY_STORAGE_KEYS) {
+      const legacyRaw = localStorage.getItem(legacyKey);
+      if (legacyRaw) {
+        const legacy = JSON.parse(legacyRaw);
+        if (legacy?.script) els.script.value = legacy.script;
+        if (legacy?.settings?.receiverName) settings.receiverName = legacy.settings.receiverName;
+        break;
+      }
     }
   } catch {
     // Ignore corrupt local draft
