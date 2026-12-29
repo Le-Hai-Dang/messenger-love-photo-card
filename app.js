@@ -3613,15 +3613,15 @@ function updateAxStatusSummary() {
   if (!els.aiAxStatus) return;
   const ds = els.resultStage?.dataset ?? {};
   const stateLabel = ds.state === "ready" ? "Sẵn sàng" : ds.state === "generating" ? "Đang vẽ" : "Chờ";
-  const photoLabel = assets.photo ? (currentCroppedBlobUrl ? "Đã tải (đã cắt)" : "Đã tải") : "Nền mẫu";
+  const photoLabel = assets.photo ? (currentCroppedBlobUrl ? "Ảnh đã cắt" : "Đã có ảnh") : "Nền mẫu";
   const themeLabel = THEMES[settings.theme]?.label ?? settings.theme;
   const tplLabel = TEMPLATES[settings.template]?.label ?? settings.template;
   const nuSmall = latestSuggestionsSnapshot?.bySpeaker?.["Nữ"]?.smallRecommendations?.slice(0, 4).map((r) => r.emoji).join(" ") ?? "";
   const namSmall = latestSuggestionsSnapshot?.bySpeaker?.["Nam"]?.smallRecommendations?.slice(0, 4).map((r) => r.emoji).join(" ") ?? "";
-  const msgCount = ds.messageCount || els.scriptCount?.textContent || "0";
+  const msgCount = ds.messageCount || els.scriptCount?.textContent?.replace(/\D+/g, "") || "0";
 
   els.aiAxStatus.textContent =
-    `Trạng thái Mèo Con Studio: ${stateLabel} | Ảnh: ${photoLabel} | ${msgCount} tin | Chủ đề: ${themeLabel} (${settings.theme}) | Template: ${tplLabel} (${settings.template}) | Khung chat: ${ds.chatTopPct ?? settings.chatTopPercent}% (${settings.chatScale}×) | Cỡ chữ: ${ds.fontSize ?? settings.fontSize}px | Sáng ảnh: ${settings.photoBrightness}% | Chế độ gợi ý: ${activeSuggestionMode === "small" ? "Nhỏ (trong câu)" : "To (tin riêng)"} | Gợi ý nhỏ Nữ: ${nuSmall} | Gợi ý nhỏ Nam: ${namSmall}`;
+    `Trạng thái Mèo Con Studio: ${stateLabel} · ${photoLabel} · ${msgCount} tin · ${themeLabel} (${tplLabel}) · Khung chat ${ds.chatTopPct ?? settings.chatTopPercent}% · Chữ ${ds.fontSize ?? settings.fontSize}px · Sáng ${settings.photoBrightness}% · Gợi ý nhỏ Nữ: ${nuSmall} | Nam: ${namSmall}`;
 }
 
 function updateStickerSuggestions(parsedMessages = null) {
