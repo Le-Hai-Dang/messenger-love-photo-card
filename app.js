@@ -7,7 +7,7 @@ const DEFAULT_SETTINGS = {
   scale: 1,
   receiverName: "Anh yêu ❤️",
   receiverStatus: "Đang hoạt động",
-  chatTime: "Hôm nay 22:15",
+  chatTime: "Hôm qua 22:15",
   chatTopPercent: 47,
   backdropStyle: "love-pink",
   photoOffsetY: 16,
@@ -923,7 +923,13 @@ function restoreDraft() {
     if (!raw) return;
     const data = JSON.parse(raw);
     if (data?.script) els.script.value = data.script;
-    if (data?.settings) settings = { ...DEFAULT_SETTINGS, ...data.settings };
+    if (data?.settings) {
+      const migrated = { ...DEFAULT_SETTINGS, ...data.settings };
+      if (migrated.chatTime === "Hôm nay 22:15") {
+        migrated.chatTime = DEFAULT_SETTINGS.chatTime;
+      }
+      settings = migrated;
+    }
   } catch {
     // Ignore corrupt local draft
   }
