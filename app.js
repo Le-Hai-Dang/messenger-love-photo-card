@@ -2,27 +2,57 @@ const CANVAS_WIDTH = 1080;
 const CANVAS_HEIGHT = 1920;
 const DEFAULT_AVATAR_URL = "./assets/avatar-cat.jpg";
 const DEFAULT_WALLPAPER_URL = "./assets/love-wallpaper-original.jpg";
-const STORAGE_KEY = "messenger-love-photo-card-v4";
-const LEGACY_STORAGE_KEYS = ["messenger-love-photo-card-v3", "messenger-love-photo-card-v2", "messenger-love-photo-card-v1"];
+const STORAGE_KEY = "messenger-love-photo-card-v5";
+const LEGACY_STORAGE_KEYS = [
+  "messenger-love-photo-card-v4",
+  "messenger-love-photo-card-v3",
+  "messenger-love-photo-card-v2",
+  "messenger-love-photo-card-v1"
+];
 
 const DEFAULT_SETTINGS = {
   scale: 1,
   receiverName: "Anh yêu ❤️",
   receiverStatus: "Đang hoạt động",
+  composerPlaceholder: "Nhắn tin",
   chatTime: "Hôm qua 22:15",
   chatTopPercent: 42,
+  chatScale: 1,
   backdropStyle: "love-pink",
+  backdropColor: "#e4a4bf",
+  backdropBlur: 68,
+  backdropTintOpacity: 85,
+  backdropGlow: 34,
   photoX: 0,
   photoY: 0,
   photoZoom: 1,
   photoFadeHeight: 58,
+  photoFadeSoftness: 220,
+  edgeFadeWidth: 100,
   cardWidth: 1004,
+  cardRadius: 34,
+  cardShadow: 100,
+  wallpaperOpacity: 100,
+  chromeOpacity: 88,
+  cardBorderOpacity: 56,
+  sidePad: 20,
+  headerScale: 1,
   fontSize: 38,
+  fontWeight: 400,
+  lineHeightRatio: 1.28,
+  messageGap: 15,
+  bubblePadScale: 1,
+  bubbleRadius: 31,
+  bubbleMaxWidthPercent: 78,
+  avatarSize: 56,
   senderColor: "#f9025a",
+  senderText: "#ffffff",
   receiverColor: "#fff5f5",
   receiverText: "#080809",
+  accentColor: "#e71460",
   strokeReduction: 0.1,
   showHeader: true,
+  showActiveDot: true,
   showComposer: true,
   showSeen: true
 };
@@ -57,6 +87,10 @@ const els = {
   avatarPreview: $("avatar-preview"),
   avatarDescription: $("avatar-description"),
   avatarDefault: $("avatar-default"),
+  wallpaperUpload: $("wallpaper-upload"),
+  wallpaperPreview: $("wallpaper-preview"),
+  wallpaperDescription: $("wallpaper-description"),
+  wallpaperDefault: $("wallpaper-default"),
   generateBtn: $("generate"),
   downloadBtn: $("download-png"),
   resultStage: $("result-stage"),
@@ -65,6 +99,12 @@ const els = {
   resultImage: $("result-image"),
   chatOutline: $("chat-outline"),
   dragBadge: $("drag-badge"),
+  photoZoomOut: $("photo-zoom-out"),
+  photoZoomIn: $("photo-zoom-in"),
+  photoZoomLabel: $("photo-zoom-label"),
+  chatZoomOut: $("chat-zoom-out"),
+  chatZoomIn: $("chat-zoom-in"),
+  chatZoomLabel: $("chat-zoom-label"),
   outputDimensions: $("output-dimensions"),
   outputMeta: $("output-meta"),
   previewSummary: $("preview-summary"),
@@ -82,15 +122,26 @@ let assets = {
   photo: null
 };
 let customAvatarDataUrl = null;
+let customWallpaperDataUrl = null;
 let currentPhotoName = "";
 let currentBlobUrl = null;
 let renderTimer = null;
 let exportTimer = null;
-let lastCardRect = { x: 50, y: 840, w: 980, h: 860 };
+let lastCardRect = { x: 38, y: 806, w: 1004, h: 980 };
 let dragState = null;
 
 function clamp(val, min, max) {
   return Math.max(min, Math.min(max, val));
+}
+
+function hexToRgb(hex) {
+  const clean = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  if (!clean) return { r: 228, g: 164, b: 191 };
+  return {
+    r: parseInt(clean[1], 16),
+    g: parseInt(clean[2], 16),
+    b: parseInt(clean[3], 16)
+  };
 }
 
 function parseScript(raw) {
@@ -269,11 +320,15 @@ function samplePhotoEdgeColor(photo) {
 }
 
 function drawBackdropAndPhoto(ctx, photo, cfg) {
-  // 1. Base atmospheric layer across full 9:16
+  // 1. Base blurred atmospheric layer across full 9:16
   if (photo) {
     ctx.save();
-    ctx.filter = "blur(68px) saturate(1.12)";
-    drawCoverImage(ctx, photo, -80, -80, CANVAS_WIDTH + 160, CANVAS_HEIGHT + 160, 0.5, 0.5, 1.08);
+    const blurPx = clamp(cfg.backdropBlur, 0, 120);
+    if (blurPx > 0) {
+      ctx.filter = `blur(${blurPx}px) saturate(1.12)`;
+    }
+    const pad = Math.round(blurPx * 1.3 + 20);
+    drawCoverImage(ctx, photo, -pad, -pad, CANVAS_WIDTH + pad * 2, CANVAS_HEIGHT + pad * 2, 0.5, 0.5, 1.06);
     ctx.restore();
   } else {
     const sampleGrad = ctx.createLinearGradient(0, 0, 0, CANVAS_HEIGHT);
@@ -284,58 +339,71 @@ function drawBackdropAndPhoto(ctx, photo, cfg) {
     ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
   }
 
-  // 2. Soft Messenger Love rose atmospheric veil in lower portion
-  const veil = ctx.createLinearGradient(0, CANVAS_HEIGHT * 0.28, 0, CANVAS_HEIGHT);
-  if (cfg.backdropStyle === "photo-blur" && photo) {
-    const c = samplePhotoEdgeColor(photo);
-    const mixR = Math.round(c.r * 0.55 + 232 * 0.45);
-    const mixG = Math.round(c.g * 0.55 + 178 * 0.45);
-    const mixB = Math.round(c.b * 0.55 + 198 * 0.45);
-    veil.addColorStop(0, `rgba(${mixR}, ${mixG}, ${mixB}, 0.0)`);
-    veil.addColorStop(0.32, `rgba(${mixR}, ${mixG}, ${mixB}, 0.58)`);
-    veil.addColorStop(0.72, `rgba(${mixR}, ${mixG}, ${mixB}, 0.82)`);
-    veil.addColorStop(1, `rgba(${Math.max(0, mixR - 18)}, ${Math.max(0, mixG - 22)}, ${Math.max(0, mixB - 16)}, 0.90)`);
-  } else if (cfg.backdropStyle === "warm-peach") {
-    veil.addColorStop(0, "rgba(248, 212, 214, 0.0)");
-    veil.addColorStop(0.32, "rgba(241, 194, 198, 0.62)");
-    veil.addColorStop(0.7, "rgba(232, 168, 180, 0.84)");
-    veil.addColorStop(1, "rgba(215, 146, 166, 0.92)");
-  } else {
-    veil.addColorStop(0, "rgba(250, 218, 230, 0.0)");
-    veil.addColorStop(0.28, "rgba(244, 196, 215, 0.66)");
-    veil.addColorStop(0.65, "rgba(235, 176, 200, 0.85)");
-    veil.addColorStop(1, "rgba(222, 154, 184, 0.92)");
+  // 2. Adjustable atmospheric tint veil in lower portion
+  const tintFactor = clamp(cfg.backdropTintOpacity / 100, 0, 1);
+  if (tintFactor > 0) {
+    const veilStart = clamp((cfg.photoFadeHeight - 28) / 100, 0.05, 0.65);
+    const veil = ctx.createLinearGradient(0, CANVAS_HEIGHT * veilStart, 0, CANVAS_HEIGHT);
+    if (cfg.backdropStyle === "photo-blur" && photo) {
+      const c = samplePhotoEdgeColor(photo);
+      const mixR = Math.round(c.r * 0.55 + 232 * 0.45);
+      const mixG = Math.round(c.g * 0.55 + 178 * 0.45);
+      const mixB = Math.round(c.b * 0.55 + 198 * 0.45);
+      veil.addColorStop(0, `rgba(${mixR}, ${mixG}, ${mixB}, 0.0)`);
+      veil.addColorStop(0.32, `rgba(${mixR}, ${mixG}, ${mixB}, ${(0.68 * tintFactor).toFixed(3)})`);
+      veil.addColorStop(0.72, `rgba(${mixR}, ${mixG}, ${mixB}, ${(0.92 * tintFactor).toFixed(3)})`);
+      veil.addColorStop(1, `rgba(${Math.max(0, mixR - 18)}, ${Math.max(0, mixG - 22)}, ${Math.max(0, mixB - 16)}, ${(1.0 * tintFactor).toFixed(3)})`);
+    } else if (cfg.backdropStyle === "warm-peach") {
+      veil.addColorStop(0, "rgba(248, 212, 214, 0.0)");
+      veil.addColorStop(0.32, `rgba(241, 194, 198, ${(0.72 * tintFactor).toFixed(3)})`);
+      veil.addColorStop(0.7, `rgba(232, 168, 180, ${(0.96 * tintFactor).toFixed(3)})`);
+      veil.addColorStop(1, `rgba(215, 146, 166, ${(1.0 * tintFactor).toFixed(3)})`);
+    } else if (cfg.backdropStyle === "custom") {
+      const rgb = hexToRgb(cfg.backdropColor);
+      veil.addColorStop(0, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.0)`);
+      veil.addColorStop(0.3, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${(0.75 * tintFactor).toFixed(3)})`);
+      veil.addColorStop(0.7, `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${(0.96 * tintFactor).toFixed(3)})`);
+      veil.addColorStop(1, `rgba(${Math.max(0, rgb.r - 18)}, ${Math.max(0, rgb.g - 18)}, ${Math.max(0, rgb.b - 18)}, ${(1.0 * tintFactor).toFixed(3)})`);
+    } else {
+      // love-pink (default pastel rose)
+      veil.addColorStop(0, "rgba(250, 218, 230, 0.0)");
+      veil.addColorStop(0.28, `rgba(244, 196, 215, ${(0.78 * tintFactor).toFixed(3)})`);
+      veil.addColorStop(0.65, `rgba(235, 176, 200, ${(1.0 * tintFactor).toFixed(3)})`);
+      veil.addColorStop(1, `rgba(222, 154, 184, ${(1.0 * tintFactor).toFixed(3)})`);
+    }
+    ctx.fillStyle = veil;
+    ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
   }
-  ctx.fillStyle = veil;
-  ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
-  // Subtle soft glow behind card for organic depth
-  const glow = ctx.createRadialGradient(
-    CANVAS_WIDTH * 0.5,
-    CANVAS_HEIGHT * 0.64,
-    60,
-    CANVAS_WIDTH * 0.5,
-    CANVAS_HEIGHT * 0.64,
-    740
-  );
-  glow.addColorStop(0, "rgba(255, 224, 236, 0.34)");
-  glow.addColorStop(1, "rgba(255, 224, 236, 0)");
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+  // Adjustable soft radial glow behind chat card
+  const glowAlpha = clamp(cfg.backdropGlow / 100, 0, 1);
+  if (glowAlpha > 0) {
+    const glow = ctx.createRadialGradient(
+      CANVAS_WIDTH * 0.5,
+      CANVAS_HEIGHT * 0.64,
+      60,
+      CANVAS_WIDTH * 0.5,
+      CANVAS_HEIGHT * 0.64,
+      740
+    );
+    glow.addColorStop(0, `rgba(255, 224, 236, ${glowAlpha.toFixed(3)})`);
+    glow.addColorStop(1, "rgba(255, 224, 236, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+  }
 
-  // 3. Sharp top photo with direct drag (photoX, photoY) & zoom + smooth bottom/edge feathering
+  // 3. Sharp top photo with direct drag (photoX, photoY), zoom, adjustable clear region & adjustable blur divider
   if (photo) {
     const drawW = CANVAS_WIDTH * cfg.photoZoom;
     const drawH = drawW * (photo.naturalHeight / photo.naturalWidth);
     const drawX = (CANVAS_WIDTH - drawW) / 2 + cfg.photoX;
-    // Slightly bias tall portrait photos upward by default so faces stay framed, then add user drag photoY
     const tallBias = drawH > CANVAS_HEIGHT * 0.64 ? -Math.round((drawH - CANVAS_HEIGHT * 0.64) * 0.14) : 0;
     const drawY = tallBias + cfg.photoY;
 
     const maxFadeY = Math.round(CANVAS_HEIGHT * (cfg.photoFadeHeight / 100));
     const photoBottom = Math.round(drawY + drawH);
-    const visibleBottom = clamp(Math.min(photoBottom, maxFadeY + Math.max(0, cfg.photoY)), 240, CANVAS_HEIGHT);
-    const featherBand = Math.min(280, Math.max(140, Math.round((visibleBottom - Math.max(0, drawY)) * 0.25)));
+    const visibleBottom = clamp(Math.min(photoBottom, maxFadeY), 120, CANVAS_HEIGHT);
+    const featherBand = clamp(Math.round(cfg.photoFadeSoftness), 0, Math.max(0, visibleBottom - Math.max(0, Math.round(drawY)) - 10));
     const sharpEnd = Math.max(0, visibleBottom - featherBand);
 
     const photoLayer = document.createElement("canvas");
@@ -345,16 +413,17 @@ function drawBackdropAndPhoto(ctx, photo, cfg) {
 
     pctx.drawImage(photo, drawX, drawY, drawW, drawH);
 
-    // Unified single-pass vertical alpha feather mask across the full canvas (never erases interior)
+    // Unified single-pass vertical alpha feather mask across the full canvas
     pctx.globalCompositeOperation = "destination-in";
     const topY = Math.max(0, Math.round(drawY));
-    const botY = Math.max(topY + 40, visibleBottom);
+    const botY = Math.max(topY + 20, visibleBottom);
     const span = Math.max(1, botY - topY);
     const vMask = pctx.createLinearGradient(0, topY, 0, botY);
+    const edgeFade = clamp(Math.round(cfg.edgeFadeWidth), 0, 240);
 
     let bodyStart = 0;
-    if (drawY > 2) {
-      bodyStart = Math.min(0.22, 110 / span);
+    if (drawY > 2 && edgeFade > 0) {
+      bodyStart = Math.min(0.24, edgeFade / span);
       vMask.addColorStop(0, "rgba(0,0,0,0)");
       vMask.addColorStop(bodyStart * 0.45, "rgba(0,0,0,0.68)");
       vMask.addColorStop(bodyStart, "rgba(0,0,0,1)");
@@ -362,27 +431,31 @@ function drawBackdropAndPhoto(ctx, photo, cfg) {
       vMask.addColorStop(0, "rgba(0,0,0,1)");
     }
 
-    const rawBotStart = (sharpEnd - topY) / span;
-    const botStart = clamp(rawBotStart, bodyStart + 0.05, 0.92);
-    const tail = 1 - botStart;
-    vMask.addColorStop(botStart, "rgba(0,0,0,1)");
-    vMask.addColorStop(botStart + tail * 0.28, "rgba(0,0,0,0.92)");
-    vMask.addColorStop(botStart + tail * 0.58, "rgba(0,0,0,0.56)");
-    vMask.addColorStop(botStart + tail * 0.82, "rgba(0,0,0,0.18)");
-    vMask.addColorStop(1, "rgba(0,0,0,0)");
+    if (featherBand <= 2) {
+      vMask.addColorStop(0.999, "rgba(0,0,0,1)");
+      vMask.addColorStop(1, "rgba(0,0,0,0)");
+    } else {
+      const rawBotStart = (sharpEnd - topY) / span;
+      const botStart = clamp(rawBotStart, bodyStart + 0.02, 0.96);
+      const tail = 1 - botStart;
+      vMask.addColorStop(botStart, "rgba(0,0,0,1)");
+      vMask.addColorStop(botStart + tail * 0.28, "rgba(0,0,0,0.92)");
+      vMask.addColorStop(botStart + tail * 0.58, "rgba(0,0,0,0.56)");
+      vMask.addColorStop(botStart + tail * 0.82, "rgba(0,0,0,0.18)");
+      vMask.addColorStop(1, "rgba(0,0,0,0)");
+    }
     pctx.fillStyle = vMask;
     pctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
 
-    // If horizontal drag exposes left or right photo edge, softly feather exposed side edges in one full-canvas pass
+    // Softly feather exposed side edges when dragged or zoomed out (< 1x)
     const leftEdge = Math.round(drawX);
     const rightEdge = Math.round(drawX + drawW);
-    if (leftEdge > 2 || rightEdge < CANVAS_WIDTH - 2) {
+    if (edgeFade > 0 && (leftEdge > 2 || rightEdge < CANVAS_WIDTH - 2)) {
       const hMask = pctx.createLinearGradient(0, 0, CANVAS_WIDTH, 0);
-      const sideFade = 90;
       const l0 = clamp(leftEdge / CANVAS_WIDTH, 0, 0.45);
-      const l1 = clamp((leftEdge + sideFade) / CANVAS_WIDTH, l0 + 0.01, 0.48);
+      const l1 = clamp((leftEdge + edgeFade) / CANVAS_WIDTH, l0 + 0.01, 0.48);
       const r1 = clamp(rightEdge / CANVAS_WIDTH, 0.55, 1);
-      const r0 = clamp((rightEdge - sideFade) / CANVAS_WIDTH, 0.52, r1 - 0.01);
+      const r0 = clamp((rightEdge - edgeFade) / CANVAS_WIDTH, 0.52, r1 - 0.01);
 
       if (leftEdge > 2) {
         hMask.addColorStop(0, "rgba(0,0,0,0)");
@@ -421,32 +494,35 @@ function measureChatLayout(messages, cfg, density = 1) {
   const measureCanvas = document.createElement("canvas");
   const mctx = measureCanvas.getContext("2d");
 
-  const cardWidth = cfg.cardWidth;
-  const fontSize = Math.round(cfg.fontSize * density * 10) / 10;
-  // Tie Chrome UI scale to fontSize so header ("Anh yêu") & composer always match real Messenger proportions
-  const uiScale = density * clamp(cfg.fontSize / 38, 0.82, 1.2);
-  const lineHeight = Math.round(fontSize * 1.28);
-  const padX = Math.round(25 * uiScale);
-  const padY = Math.round(14 * uiScale);
-  const bubbleRadius = Math.round(31 * uiScale);
+  const totalScale = density * clamp(cfg.chatScale, 0.6, 1.2);
+  const cardWidth = Math.min(CANVAS_WIDTH - 20, Math.round(cfg.cardWidth * clamp(cfg.chatScale, 0.6, 1.2)));
+  const fontSize = Math.round(cfg.fontSize * totalScale * 10) / 10;
+  const uiScale = totalScale * clamp(cfg.fontSize / 38, 0.82, 1.22);
+  const headerUiScale = uiScale * clamp(cfg.headerScale, 0.7, 1.4);
+  const lineHeight = Math.round(fontSize * clamp(cfg.lineHeightRatio, 1.1, 1.6));
+  const padScale = clamp(cfg.bubblePadScale, 0.7, 1.4);
+  const padX = Math.round(25 * uiScale * padScale);
+  const padY = Math.round(14 * uiScale * padScale);
+  const bubbleRadius = Math.round(cfg.bubbleRadius * uiScale);
   const tightRadius = Math.round(9 * uiScale);
-  const sidePad = Math.round(20 * uiScale);
-  const avatarSize = Math.round(56 * uiScale);
+  const sidePad = Math.round(cfg.sidePad * uiScale);
+  const avatarSize = Math.round(cfg.avatarSize * uiScale);
   const avatarGap = Math.round(14 * uiScale);
-  const sameGap = Math.round(6 * uiScale);
-  const diffGap = Math.round(15 * uiScale);
+  const sameGap = Math.round(Math.max(4, cfg.messageGap * 0.4) * uiScale);
+  const diffGap = Math.round(cfg.messageGap * uiScale);
 
-  const headerH = cfg.showHeader ? Math.round(118 * uiScale) : 0;
+  const headerH = cfg.showHeader ? Math.round(118 * headerUiScale) : 0;
   const composerH = cfg.showComposer ? Math.round(90 * uiScale) : 0;
   const topPad = Math.round(16 * uiScale);
   const bottomPad = Math.round(16 * uiScale);
   const timeH = cfg.chatTime.trim() ? Math.round(44 * uiScale) : 0;
 
-  setFont(mctx, fontSize, 400);
+  setFont(mctx, fontSize, cfg.fontWeight);
   const measure = (txt) => mctx.measureText(txt).width;
 
-  const maxSenderW = Math.round((cardWidth - sidePad * 2) * 0.78);
-  const maxReceiverW = Math.round((cardWidth - sidePad * 2 - avatarSize - avatarGap) * 0.82);
+  const maxRatio = clamp(cfg.bubbleMaxWidthPercent / 100, 0.55, 0.9);
+  const maxSenderW = Math.round((cardWidth - sidePad * 2) * maxRatio);
+  const maxReceiverW = Math.round((cardWidth - sidePad * 2 - avatarSize - avatarGap) * Math.min(0.92, maxRatio + 0.04));
 
   let y = headerH + topPad;
   const timeY = timeH ? y + Math.round(24 * uiScale) : null;
@@ -523,6 +599,7 @@ function measureChatLayout(messages, cfg, density = 1) {
   return {
     density,
     uiScale,
+    headerUiScale,
     cardWidth,
     cardHeight: y,
     headerH,
@@ -540,22 +617,23 @@ function measureChatLayout(messages, cfg, density = 1) {
 }
 
 function drawMessengerHeader(ctx, cardX, cardY, layout, cfg, avatarImg) {
-  const d = layout.uiScale;
+  const d = layout.headerUiScale;
   const w = layout.cardWidth;
   const h = layout.headerH;
+  const alpha = clamp(cfg.chromeOpacity / 100, 0.4, 1);
 
-  ctx.fillStyle = "rgba(255, 245, 249, 0.88)";
+  ctx.fillStyle = `rgba(255, 245, 249, ${alpha.toFixed(2)})`;
   ctx.fillRect(cardX, cardY, w, h);
 
   ctx.fillStyle = "rgba(225, 180, 200, 0.42)";
   ctx.fillRect(cardX, cardY + h - 1, w, 1);
 
   const cy = cardY + h / 2;
-  const pink = "#e71460";
+  const accent = cfg.accentColor || "#e71460";
 
   // Back chevron (<)
   ctx.save();
-  ctx.strokeStyle = pink;
+  ctx.strokeStyle = accent;
   ctx.lineWidth = 5 * d;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
@@ -567,12 +645,12 @@ function drawMessengerHeader(ctx, cardX, cardY, layout, cfg, avatarImg) {
   ctx.stroke();
   ctx.restore();
 
-  // Receiver cat avatar + green active dot (real Messenger ~40pt avatar proportion)
+  // Receiver cat avatar + optional green active dot
   const avSize = 74 * d;
   const avCx = cardX + 108 * d;
   drawCircularImage(ctx, avatarImg, avCx, cy, avSize);
 
-  if (cfg.receiverStatus.trim()) {
+  if (cfg.showActiveDot && cfg.receiverStatus.trim()) {
     const dotR = 9.5 * d;
     const dotX = avCx + avSize * 0.35;
     const dotY = cy + avSize * 0.35;
@@ -586,11 +664,11 @@ function drawMessengerHeader(ctx, cardX, cardY, layout, cfg, avatarImg) {
     ctx.fill();
   }
 
-  // Name & status — authentic real Messenger proportion: Name (~17pt) slightly larger than Message (~16pt)
+  // Name & status — balanced real Messenger proportion
   const textX = avCx + avSize / 2 + 18 * d;
   const hasStatus = Boolean(cfg.receiverStatus.trim());
-  const nameSize = Math.round(layout.fontSize * 1.04);
-  const statusSize = Math.round(layout.fontSize * 0.68);
+  const nameSize = Math.round(layout.fontSize * 1.04 * clamp(cfg.headerScale, 0.7, 1.4));
+  const statusSize = Math.round(layout.fontSize * 0.68 * clamp(cfg.headerScale, 0.7, 1.4));
   ctx.save();
   ctx.fillStyle = "#1c1e21";
   setFont(ctx, nameSize, 600);
@@ -603,9 +681,9 @@ function drawMessengerHeader(ctx, cardX, cardY, layout, cfg, avatarImg) {
   }
   ctx.restore();
 
-  // Right icons: Phone + Video (scaled to match real Messenger header)
+  // Right icons: Phone + Video
   ctx.save();
-  ctx.fillStyle = pink;
+  ctx.fillStyle = accent;
 
   const phoneCx = cardX + w - 128 * d;
   ctx.save();
@@ -650,15 +728,16 @@ function drawMessengerHeader(ctx, cardX, cardY, layout, cfg, avatarImg) {
   ctx.restore();
 }
 
-function drawMessengerComposer(ctx, cardX, cardY, layout) {
+function drawMessengerComposer(ctx, cardX, cardY, layout, cfg) {
   const d = layout.uiScale;
   const w = layout.cardWidth;
   const h = layout.composerH;
   const y = cardY + layout.cardHeight - h;
   const cy = y + h / 2;
-  const pink = "#e71460";
+  const accent = cfg.accentColor || "#e71460";
+  const alpha = clamp(cfg.chromeOpacity / 100, 0.4, 1);
 
-  ctx.fillStyle = "rgba(255, 245, 249, 0.90)";
+  ctx.fillStyle = `rgba(255, 245, 249, ${Math.min(1, alpha + 0.02).toFixed(2)})`;
   ctx.fillRect(cardX, y, w, h);
 
   ctx.fillStyle = "rgba(225, 180, 200, 0.40)";
@@ -667,7 +746,7 @@ function drawMessengerComposer(ctx, cardX, cardY, layout) {
   ctx.save();
   // Plus circle
   const plusX = cardX + 42 * d;
-  ctx.fillStyle = pink;
+  ctx.fillStyle = accent;
   ctx.beginPath();
   ctx.arc(plusX, cy, 17 * d, 0, Math.PI * 2);
   ctx.fill();
@@ -683,7 +762,7 @@ function drawMessengerComposer(ctx, cardX, cardY, layout) {
 
   // Camera
   const camX = cardX + 98 * d;
-  ctx.fillStyle = pink;
+  ctx.fillStyle = accent;
   drawRoundedRectPath(ctx, camX - 16 * d, cy - 10.5 * d, 32 * d, 23 * d, 5.8 * d);
   ctx.fill();
   drawRoundedRectPath(ctx, camX - 8.5 * d, cy - 15 * d, 17 * d, 6.8 * d, 3.2 * d);
@@ -695,7 +774,7 @@ function drawMessengerComposer(ctx, cardX, cardY, layout) {
 
   // Gallery
   const galX = cardX + 154 * d;
-  ctx.fillStyle = pink;
+  ctx.fillStyle = accent;
   drawRoundedRectPath(ctx, galX - 15 * d, cy - 12.5 * d, 30 * d, 25 * d, 5.8 * d);
   ctx.fill();
   ctx.fillStyle = "#fff5f9";
@@ -713,7 +792,7 @@ function drawMessengerComposer(ctx, cardX, cardY, layout) {
 
   // Input pill
   const pillX = cardX + 194 * d;
-  const pillW = w - 282 * d;
+  const pillW = Math.max(120, w - 282 * d);
   const pillH = 56 * d;
   drawRoundedRectPath(ctx, pillX, cy - pillH / 2, pillW, pillH, pillH / 2);
   ctx.fillStyle = "rgba(232, 212, 222, 0.45)";
@@ -722,11 +801,11 @@ function drawMessengerComposer(ctx, cardX, cardY, layout) {
   const placeholderSize = Math.round(layout.fontSize * 0.8);
   ctx.fillStyle = "#7a6d74";
   setFont(ctx, placeholderSize, 400);
-  ctx.fillText("Nhắn tin", pillX + 24 * d, cy + placeholderSize * 0.34);
+  ctx.fillText(cfg.composerPlaceholder || "Nhắn tin", pillX + 24 * d, cy + placeholderSize * 0.34);
 
   // Smiley
   const smileX = pillX + pillW - 30 * d;
-  ctx.fillStyle = pink;
+  ctx.fillStyle = accent;
   ctx.beginPath();
   ctx.arc(smileX, cy, 14.5 * d, 0, Math.PI * 2);
   ctx.fill();
@@ -744,7 +823,7 @@ function drawMessengerComposer(ctx, cardX, cardY, layout) {
 
   // Heart icon
   const heartX = cardX + w - 44 * d;
-  ctx.fillStyle = "#f9025a";
+  ctx.fillStyle = cfg.senderColor || "#f9025a";
   ctx.save();
   ctx.translate(heartX, cy + 1 * d);
   ctx.scale(d * 1.35, d * 1.35);
@@ -767,15 +846,15 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
   const ctx = targetCanvas.getContext("2d");
   ctx.scale(renderScale, renderScale);
 
-  // 1. Background photo + organic pink fade
+  // 1. Background photo + organic pink fade divider
   drawBackdropAndPhoto(ctx, assets.photo, cfg);
 
   // 2. Measure chat layout & keep centered horizontally, respecting user vertical drag
-  const edgeMargin = 36;
+  const edgeMargin = 32;
   const maxAllowedHeight = CANVAS_HEIGHT - edgeMargin * 2;
   let density = 1;
   let layout = measureChatLayout(messages, cfg, density);
-  while (layout.cardHeight > maxAllowedHeight && density > 0.64) {
+  while (layout.cardHeight > maxAllowedHeight && density > 0.6) {
     density = Math.round((density - 0.04) * 100) / 100;
     layout = measureChatLayout(messages, cfg, density);
   }
@@ -785,25 +864,32 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
   const cardY = clamp(desiredTopY, edgeMargin, maxTopY);
   // Always auto-centered horizontally!
   const cardX = Math.round((CANVAS_WIDTH - layout.cardWidth) / 2);
-  const cardRadius = 34;
+  const cardRadius = Math.round(clamp(cfg.cardRadius, 0, 64) * clamp(cfg.chatScale, 0.6, 1.2));
 
-  // 3. Soft realistic drop shadow
-  ctx.save();
-  ctx.shadowColor = "rgba(64, 18, 38, 0.18)";
-  ctx.shadowBlur = 52;
-  ctx.shadowOffsetX = 0;
-  ctx.shadowOffsetY = 20;
-  drawRoundedRectPath(ctx, cardX, cardY, layout.cardWidth, layout.cardHeight, cardRadius);
-  ctx.fillStyle = "#fce7ef";
-  ctx.fill();
-  ctx.restore();
+  // 3. Adjustable drop shadow
+  const shadowStrength = clamp(cfg.cardShadow / 100, 0, 1);
+  if (shadowStrength > 0) {
+    ctx.save();
+    ctx.shadowColor = `rgba(64, 18, 38, ${(0.18 * shadowStrength).toFixed(3)})`;
+    ctx.shadowBlur = Math.round(52 * shadowStrength);
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = Math.round(20 * shadowStrength);
+    drawRoundedRectPath(ctx, cardX, cardY, layout.cardWidth, layout.cardHeight, cardRadius);
+    ctx.fillStyle = `rgba(252, 231, 239, ${clamp(cfg.wallpaperOpacity / 100, 0.2, 1).toFixed(2)})`;
+    ctx.fill();
+    ctx.restore();
+  }
 
   // 4. Clipped Messenger Love card contents
   ctx.save();
   drawRoundedRectPath(ctx, cardX, cardY, layout.cardWidth, layout.cardHeight, cardRadius);
   ctx.clip();
 
+  // Wallpaper with adjustable opacity
+  ctx.save();
+  ctx.globalAlpha = clamp(cfg.wallpaperOpacity / 100, 0.2, 1);
   drawCoverImage(ctx, assets.wallpaper, cardX, cardY, layout.cardWidth, layout.cardHeight, 0.5, 0.5, 1);
+  ctx.restore();
 
   if (cfg.showHeader) {
     drawMessengerHeader(ctx, cardX, cardY, layout, cfg, assets.avatar);
@@ -842,16 +928,16 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
     }
   }
 
-  // Render message text (fast direct draw while dragging; 2x supersampled + strokeReduction on final render)
+  // Render message text (fast direct draw while dragging; 2x supersampled + strokeReduction on final)
   if (fastMode || cfg.strokeReduction <= 0) {
     ctx.save();
-    setFont(ctx, layout.fontSize, 400);
+    setFont(ctx, layout.fontSize, cfg.fontWeight);
     const metrics = ctx.measureText("Ágjệ");
     const ascent = metrics.fontBoundingBoxAscent ?? layout.fontSize * 0.8;
     const descent = metrics.fontBoundingBoxDescent ?? layout.fontSize * 0.24;
     const baselineShift = (layout.lineHeight - ascent - descent) / 2 + ascent;
     for (const item of layout.items) {
-      ctx.fillStyle = item.isSender ? "#ffffff" : cfg.receiverText;
+      ctx.fillStyle = item.isSender ? cfg.senderText : cfg.receiverText;
       item.lines.forEach((line, lineIdx) => {
         const tx = cardX + item.bubble.x + layout.padX;
         const ty = cardY + item.bubble.y + layout.padY + lineIdx * layout.lineHeight + baselineShift - 0.5;
@@ -865,7 +951,7 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
     textCanvas.height = Math.round(layout.cardHeight * renderScale * 2);
     const tctx = textCanvas.getContext("2d", { willReadFrequently: true });
     tctx.scale(renderScale * 2, renderScale * 2);
-    setFont(tctx, layout.fontSize, 400);
+    setFont(tctx, layout.fontSize, cfg.fontWeight);
 
     const metrics = tctx.measureText("Ágjệ");
     const ascent = metrics.fontBoundingBoxAscent ?? layout.fontSize * 0.8;
@@ -873,7 +959,7 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
     const baselineShift = (layout.lineHeight - ascent - descent) / 2 + ascent;
 
     for (const item of layout.items) {
-      tctx.fillStyle = item.isSender ? "#ffffff" : cfg.receiverText;
+      tctx.fillStyle = item.isSender ? cfg.senderText : cfg.receiverText;
       item.lines.forEach((line, lineIdx) => {
         const tx = item.bubble.x + layout.padX;
         const ty = item.bubble.y + layout.padY + lineIdx * layout.lineHeight + baselineShift - 0.5;
@@ -896,18 +982,21 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
   }
 
   if (cfg.showComposer) {
-    drawMessengerComposer(ctx, cardX, cardY, layout);
+    drawMessengerComposer(ctx, cardX, cardY, layout, cfg);
   }
 
   ctx.restore();
 
-  // Outer crisp glass border
-  ctx.save();
-  drawRoundedRectPath(ctx, cardX, cardY, layout.cardWidth, layout.cardHeight, cardRadius);
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.56)";
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-  ctx.restore();
+  // Adjustable outer border
+  const borderAlpha = clamp(cfg.cardBorderOpacity / 100, 0, 1);
+  if (borderAlpha > 0) {
+    ctx.save();
+    drawRoundedRectPath(ctx, cardX, cardY, layout.cardWidth, layout.cardHeight, cardRadius);
+    ctx.strokeStyle = `rgba(255, 255, 255, ${borderAlpha.toFixed(2)})`;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.restore();
+  }
 
   return {
     layout,
@@ -945,6 +1034,20 @@ function readSettingsFromDOM() {
   return next;
 }
 
+function syncValueReadouts() {
+  for (const badge of document.querySelectorAll("[data-value-for]")) {
+    const key = badge.dataset.valueFor;
+    const val = settings[key];
+    badge.textContent = key === "photoZoom" || key === "chatScale" ? Number(val).toFixed(2) : String(Math.round(val));
+  }
+  for (const range of document.querySelectorAll("[data-range-for]")) {
+    const key = range.dataset.rangeFor;
+    if (key in settings) range.value = String(settings[key]);
+  }
+  els.photoZoomLabel.textContent = `${Math.round(settings.photoZoom * 100)}%`;
+  els.chatZoomLabel.textContent = `${Math.round(settings.chatScale * 100)}%`;
+}
+
 function syncSettingsToDOM() {
   for (const el of document.querySelectorAll("[data-setting]")) {
     const key = el.dataset.setting;
@@ -954,10 +1057,15 @@ function syncSettingsToDOM() {
       el.value = String(settings[key]);
     }
   }
+  syncValueReadouts();
   els.avatarPreview.src = customAvatarDataUrl ?? DEFAULT_AVATAR_URL;
   els.avatarDescription.textContent = customAvatarDataUrl
     ? "Ảnh avatar riêng · chỉ lưu trên máy bạn"
     : "Mèo tai thỏ · ảnh mặc định giống web gốc";
+  els.wallpaperPreview.src = customWallpaperDataUrl ?? DEFAULT_WALLPAPER_URL;
+  els.wallpaperDescription.textContent = customWallpaperDataUrl
+    ? "Nền khung chat tùy chỉnh · chỉ lưu trên máy bạn"
+    : "Wallpaper tim hồng gốc Meta Messenger Love";
 }
 
 function updateScriptCount() {
@@ -991,7 +1099,6 @@ function restoreDraft() {
       if (data?.settings) settings = { ...DEFAULT_SETTINGS, ...data.settings };
       return;
     }
-    // Migrate only user script & receiverName from legacy drafts so new larger 44px mobile defaults apply cleanly
     for (const legacyKey of LEGACY_STORAGE_KEYS) {
       const legacyRaw = localStorage.getItem(legacyKey);
       if (legacyRaw) {
@@ -1014,7 +1121,7 @@ function renderLivePreviewFast() {
     lastCardRect = { x: cardX, y: cardY, w: layout.cardWidth, h: layout.cardHeight };
     updateChatOutlineOverlay();
   } catch {
-    // Keep last valid frame while editing
+    // Keep last valid frame
   }
 }
 
@@ -1026,15 +1133,14 @@ async function generate() {
 
   try {
     settings = readSettingsFromDOM();
+    syncValueReadouts();
     const messages = parseScript(els.script.value);
     await document.fonts.ready;
 
-    // Render crisp preview on visible live canvas (1x)
     const { layout, cardX, cardY } = drawCardScene(els.liveCanvas, messages, settings, 1, false);
     lastCardRect = { x: cardX, y: cardY, w: layout.cardWidth, h: layout.cardHeight };
     updateChatOutlineOverlay();
 
-    // Render export canvas at chosen scale (1x reuses liveCanvas directly!)
     let exportCanvas = els.liveCanvas;
     if (settings.scale > 1) {
       exportCanvas = document.createElement("canvas");
@@ -1071,7 +1177,7 @@ async function generate() {
     const actualPct = Math.round((cardY / CANVAS_HEIGHT) * 100);
     els.outputDimensions.textContent = `${w} × ${h}`;
     els.outputMeta.textContent = `PNG · ${w} × ${h} · Chữ ${Math.round(layout.fontSize)}px · Khung chat ${actualPct}%`;
-    els.previewSummary.textContent = `${nuCount} tin Nữ (phải) · ${namCount} tin Nam (trái) · Chữ ${Math.round(layout.fontSize)}px (${Math.round(layout.density * 100)}%).`;
+    els.previewSummary.textContent = `${nuCount} tin Nữ (phải) · ${namCount} tin Nam (trái) · Chữ ${Math.round(layout.fontSize)}px · Thu phóng ${Math.round(settings.chatScale * 100)}%.`;
 
     els.resultStage.dataset.state = "ready";
     els.resultStage.dataset.dimensions = `${w}x${h}`;
@@ -1087,10 +1193,13 @@ async function generate() {
 
 function scheduleGenerate() {
   updateScriptCount();
+  settings = readSettingsFromDOM();
+  syncValueReadouts();
+  renderLivePreviewFast();
   clearTimeout(renderTimer);
   renderTimer = setTimeout(() => {
     generate();
-  }, 100);
+  }, 110);
 }
 
 function scheduleExportAfterDrag() {
@@ -1133,17 +1242,16 @@ function bindPreviewDrag() {
     const dy = pt.y - dragState.startPt.y;
 
     if (dragState.mode === "chat") {
-      // Vertical drag only — horizontally locked dead-center!
       const newTopY = dragState.startCardY + dy;
-      const pct = clamp(Math.round((newTopY / CANVAS_HEIGHT) * 100), 5, 75);
+      const pct = clamp(Math.round((newTopY / CANVAS_HEIGHT) * 100), 2, 78);
       settings.chatTopPercent = pct;
       $("setting-chatTopPercent").value = String(pct);
+      syncValueReadouts();
       els.dragBadge.textContent = `Khung chat: ${pct}% · Tự canh giữa`;
       renderLivePreviewFast();
     } else if (dragState.mode === "photo") {
-      // Free 2D drag for couple photo
-      const nextX = clamp(Math.round(dragState.startPhotoX + dx), -600, 600);
-      const nextY = clamp(Math.round(dragState.startPhotoY + dy), -800, 800);
+      const nextX = clamp(Math.round(dragState.startPhotoX + dx), -800, 800);
+      const nextY = clamp(Math.round(dragState.startPhotoY + dy), -900, 900);
       settings.photoX = nextX;
       settings.photoY = nextY;
       $("setting-photoX").value = String(nextX);
@@ -1187,18 +1295,28 @@ function bindPreviewDrag() {
     if (!dragState) frame.classList.remove("hover-chat");
   });
 
-  // Wheel over photo area zooms photo smoothly
+  // Wheel over photo zooms photo; wheel over chat card scales chat card!
   frame.addEventListener(
     "wheel",
     (e) => {
       const pt = getLogicalPoint(e.clientX, e.clientY);
-      if (isPointInsideChat(pt) || !assets.photo) return;
+      const overChat = isPointInsideChat(pt);
+      if (!overChat && !assets.photo) return;
       e.preventDefault();
-      const step = e.deltaY < 0 ? 0.05 : -0.05;
-      const nextZoom = clamp(Math.round((settings.photoZoom + step) * 100) / 100, 0.8, 2.5);
-      if (nextZoom === settings.photoZoom) return;
-      settings.photoZoom = nextZoom;
-      $("setting-photoZoom").value = String(nextZoom);
+      if (overChat) {
+        const step = e.deltaY < 0 ? 0.02 : -0.02;
+        const nextScale = clamp(Math.round((settings.chatScale + step) * 100) / 100, 0.6, 1.2);
+        if (nextScale === settings.chatScale) return;
+        settings.chatScale = nextScale;
+        $("setting-chatScale").value = String(nextScale);
+      } else {
+        const step = e.deltaY < 0 ? 0.04 : -0.04;
+        const nextZoom = clamp(Math.round((settings.photoZoom + step) * 100) / 100, 0.5, 3);
+        if (nextZoom === settings.photoZoom) return;
+        settings.photoZoom = nextZoom;
+        $("setting-photoZoom").value = String(nextZoom);
+      }
+      syncValueReadouts();
       renderLivePreviewFast();
       scheduleExportAfterDrag();
     },
@@ -1217,7 +1335,6 @@ async function handlePhotoFile(file) {
       const img = await loadImage(url);
       assets.photo = img;
       currentPhotoName = file.name;
-      // Reset drag offset nicely when loading a new photo
       settings.photoX = 0;
       settings.photoY = 0;
       settings.photoZoom = 1;
@@ -1278,6 +1395,28 @@ async function handleAvatarFile(file) {
   }
 }
 
+async function handleWallpaperFile(file) {
+  if (!file) return;
+  try {
+    if (!/^image\/(png|jpeg|webp|avif)$/.test(file.type)) {
+      throw new Error("Chỉ hỗ trợ ảnh nền PNG, JPG, WebP hoặc AVIF.");
+    }
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await loadImage(url);
+      customWallpaperDataUrl = url;
+      assets.wallpaper = img;
+      syncSettingsToDOM();
+      await generate();
+    } catch (err) {
+      URL.revokeObjectURL(url);
+      throw err;
+    }
+  } catch (err) {
+    showNotice(err instanceof Error ? err.message : "Không đổi được hình nền chat.");
+  }
+}
+
 function bindEvents() {
   els.photoUpload.addEventListener("change", (e) => {
     const file = e.currentTarget.files?.[0];
@@ -1333,6 +1472,19 @@ function bindEvents() {
     generate();
   });
 
+  els.wallpaperUpload.addEventListener("change", (e) => {
+    const file = e.currentTarget.files?.[0];
+    if (file) handleWallpaperFile(file);
+    e.currentTarget.value = "";
+  });
+
+  els.wallpaperDefault.addEventListener("click", async () => {
+    customWallpaperDataUrl = null;
+    assets.wallpaper = await loadImage(DEFAULT_WALLPAPER_URL);
+    syncSettingsToDOM();
+    generate();
+  });
+
   els.script.addEventListener("input", scheduleGenerate);
   els.script.addEventListener("keydown", (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
@@ -1341,10 +1493,45 @@ function bindEvents() {
     }
   });
 
+  // Sync range sliders <-> numeric setting inputs with instant 60fps preview
+  for (const range of document.querySelectorAll("[data-range-for]")) {
+    const key = range.dataset.rangeFor;
+    const targetInput = $(`setting-${key}`);
+    range.addEventListener("input", () => {
+      if (targetInput) targetInput.value = range.value;
+      settings[key] = Number(range.value);
+      syncValueReadouts();
+      renderLivePreviewFast();
+      scheduleExportAfterDrag();
+    });
+  }
+
   for (const el of document.querySelectorAll("[data-setting]")) {
     el.addEventListener("input", scheduleGenerate);
     el.addEventListener("change", scheduleGenerate);
   }
+
+  // Quick zoom +/- buttons above preview
+  els.photoZoomOut.addEventListener("click", () => {
+    settings.photoZoom = clamp(Math.round((settings.photoZoom - 0.08) * 100) / 100, 0.5, 3);
+    syncSettingsToDOM();
+    scheduleGenerate();
+  });
+  els.photoZoomIn.addEventListener("click", () => {
+    settings.photoZoom = clamp(Math.round((settings.photoZoom + 0.08) * 100) / 100, 0.5, 3);
+    syncSettingsToDOM();
+    scheduleGenerate();
+  });
+  els.chatZoomOut.addEventListener("click", () => {
+    settings.chatScale = clamp(Math.round((settings.chatScale - 0.04) * 100) / 100, 0.6, 1.2);
+    syncSettingsToDOM();
+    scheduleGenerate();
+  });
+  els.chatZoomIn.addEventListener("click", () => {
+    settings.chatScale = clamp(Math.round((settings.chatScale + 0.04) * 100) / 100, 0.6, 1.2);
+    syncSettingsToDOM();
+    scheduleGenerate();
+  });
 
   els.generateBtn.addEventListener("click", generate);
 
@@ -1361,7 +1548,13 @@ function bindEvents() {
   els.resetBtn.addEventListener("click", async () => {
     settings = { ...DEFAULT_SETTINGS };
     customAvatarDataUrl = null;
-    assets.avatar = await loadImage(DEFAULT_AVATAR_URL);
+    customWallpaperDataUrl = null;
+    const [wallpaper, avatar] = await Promise.all([
+      loadImage(DEFAULT_WALLPAPER_URL),
+      loadImage(DEFAULT_AVATAR_URL)
+    ]);
+    assets.wallpaper = wallpaper;
+    assets.avatar = avatar;
     syncSettingsToDOM();
     showNotice(null);
     generate();

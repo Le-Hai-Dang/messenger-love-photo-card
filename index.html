@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ghép ảnh cặp đôi với khung chat Messenger Love thật (Nữ gửi · Nam nhận · Avatar mèo), kéo thả trực tiếp ảnh và khung chat, xuất ảnh 9:16 chuẩn organic.">
+  <meta name="description" content="Ghép ảnh cặp đôi với khung chat Messenger Love thật (Nữ gửi · Nam nhận · Avatar mèo), nắm kéo & tùy chỉnh toàn diện mọi thông số, xuất ảnh 9:16 organic.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ed165e'/%3E%3Cpath d='M32 47 15 31C3 16 24 8 32 23 40 8 61 16 49 31Z' fill='white'/%3E%3C/svg%3E">
   <title>Messenger Love Photo Card — Nữ gửi · Nam nhận</title>
   <link rel="stylesheet" href="./styles.css">
@@ -26,7 +26,7 @@
       <div>
         <p class="eyebrow">ẢNH 9:16 · MESSENGER LOVE THẬT · NỮ GỬI → NAM NHẬN</p>
         <h1>Messenger Love<br><span> Photo Card</span><span class="title-dot">.</span></h1>
-        <p class="intro-copy">1 ảnh cặp đôi + 1 kịch bản Nam/Nữ → nắm kéo trực tiếp ảnh &amp; khung chat trên preview, xuất 1 ảnh 9:16 organic chữ to rõ trên điện thoại.</p>
+        <p class="intro-copy">1 ảnh cặp đôi + 1 kịch bản Nam/Nữ → nắm kéo, phóng to/thu nhỏ &amp; tùy chỉnh toàn diện phần mờ chuyển nền, khung chat, chữ, màu sắc.</p>
       </div>
       <div class="intro-stamp">
         <span>♡</span>
@@ -36,15 +36,15 @@
     </div>
 
     <div class="workspace">
-      <section class="editor-column" aria-label="Nhập ảnh và kịch bản">
-        <!-- Step 01: Photo -->
+      <section class="editor-column" aria-label="Nhập ảnh, kịch bản và tùy chỉnh">
+        <!-- Step 01: Photo & Fade Separator -->
         <div class="panel photo-panel">
           <div class="section-title">
             <span class="step">01</span>
-            <h2>Ảnh cặp đôi (nền trên)</h2>
+            <h2>Ảnh cặp đôi &amp; Phần mờ ngăn cách</h2>
             <span id="photo-status" class="count-pill" data-has-photo="false">Chưa chọn ảnh</span>
           </div>
-          <p class="muted">Tải 1 ảnh thật của cặp đôi, sau đó <strong>nắm kéo trực tiếp ảnh</strong> ngay bên khung xem trước để căn mặt đẹp nhất.</p>
+          <p class="muted">Nắm kéo trực tiếp ảnh bên phải để di chuyển. Kéo thanh trượt dưới để phóng to/thu nhỏ và chỉnh dải mờ chuyển tiếp giữa ảnh rõ với khung chat.</p>
 
           <label id="photo-dropzone" class="photo-dropzone" for="photo-upload">
             <img id="photo-thumb" alt="Xem trước ảnh nền" hidden>
@@ -57,32 +57,109 @@
           </label>
 
           <div class="photo-actions">
-            <button id="photo-clear" class="text-button" type="button" hidden>Xóa ảnh đã chọn</button>
-            <button id="photo-recenter" class="text-button" type="button">Đặt lại vị trí ảnh</button>
+            <button id="photo-clear" class="text-button" type="button" hidden>Xóa ảnh</button>
+            <button id="photo-recenter" class="text-button" type="button">Đặt lại vị trí &amp; zoom</button>
             <span id="photo-meta" class="meta-text">Đang dùng nền mẫu dịu</span>
           </div>
 
-          <div class="field-grid triple-grid">
-            <label class="field" for="setting-photoX">
-              <span>Dịch ảnh ngang · px</span>
-              <input id="setting-photoX" data-setting="photoX" type="number" min="-600" max="600" step="4" value="0">
-            </label>
-            <label class="field" for="setting-photoY">
-              <span>Dịch ảnh dọc · px</span>
-              <input id="setting-photoY" data-setting="photoY" type="number" min="-800" max="800" step="4" value="0">
-            </label>
-            <label class="field" for="setting-photoZoom">
-              <span>Phóng ảnh · ×</span>
-              <input id="setting-photoZoom" data-setting="photoZoom" type="number" min="0.8" max="2.5" step="0.05" value="1">
-            </label>
+          <div class="slider-stack">
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="setting-photoZoom">Phóng to / Thu nhỏ ảnh</label>
+                <span class="slider-value"><span data-value-for="photoZoom">1.00</span>×</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" data-range-for="photoZoom" min="0.5" max="3" step="0.02" value="1">
+                <input id="setting-photoZoom" data-setting="photoZoom" type="number" min="0.5" max="3" step="0.02" value="1">
+              </div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="setting-photoFadeHeight">Vị trí ranh giới ảnh rõ · %</label>
+                <span class="slider-value"><span data-value-for="photoFadeHeight">58</span>%</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" data-range-for="photoFadeHeight" min="20" max="95" step="1" value="58">
+                <input id="setting-photoFadeHeight" data-setting="photoFadeHeight" type="number" min="20" max="95" step="1" value="58">
+              </div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="setting-photoFadeSoftness">Độ dày dải mờ ngăn cách · px</label>
+                <span class="slider-value"><span data-value-for="photoFadeSoftness">220</span>px</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" data-range-for="photoFadeSoftness" min="0" max="650" step="10" value="220">
+                <input id="setting-photoFadeSoftness" data-setting="photoFadeSoftness" type="number" min="0" max="650" step="10" value="220">
+              </div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="setting-backdropBlur">Độ mờ hậu cảnh phía dưới · px</label>
+                <span class="slider-value"><span data-value-for="backdropBlur">68</span>px</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" data-range-for="backdropBlur" min="0" max="120" step="2" value="68">
+                <input id="setting-backdropBlur" data-setting="backdropBlur" type="number" min="0" max="120" step="2" value="68">
+              </div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="setting-backdropTintOpacity">Độ đậm lớp phủ màu dưới · %</label>
+                <span class="slider-value"><span data-value-for="backdropTintOpacity">85</span>%</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" data-range-for="backdropTintOpacity" min="0" max="100" step="1" value="85">
+                <input id="setting-backdropTintOpacity" data-setting="backdropTintOpacity" type="number" min="0" max="100" step="1" value="85">
+              </div>
+            </div>
           </div>
+
+          <details id="photo-more-details">
+            <summary><span>Tọa độ ảnh &amp; Tông màu hậu cảnh</span><span aria-hidden="true">+</span></summary>
+            <div class="field-grid detail-fields">
+              <label class="field" for="setting-photoX">
+                <span>Dịch ảnh ngang · px</span>
+                <input id="setting-photoX" data-setting="photoX" type="number" min="-800" max="800" step="4" value="0">
+              </label>
+              <label class="field" for="setting-photoY">
+                <span>Dịch ảnh dọc · px</span>
+                <input id="setting-photoY" data-setting="photoY" type="number" min="-900" max="900" step="4" value="0">
+              </label>
+              <label class="field" for="setting-backdropStyle">
+                <span>Kiểu phủ hậu cảnh</span>
+                <select id="setting-backdropStyle" data-setting="backdropStyle">
+                  <option value="love-pink">Hồng tình yêu dịu (Mặc định)</option>
+                  <option value="photo-blur">Tự động theo tông ảnh</option>
+                  <option value="warm-peach">Hồng đào ấm</option>
+                  <option value="custom">Tự chọn màu phủ</option>
+                </select>
+              </label>
+              <label class="field" for="setting-backdropColor">
+                <span>Màu phủ tùy chọn</span>
+                <input id="setting-backdropColor" data-setting="backdropColor" type="color" value="#e4a4bf">
+              </label>
+              <label class="field" for="setting-edgeFadeWidth">
+                <span>Làm mờ mép ảnh khi kéo · px</span>
+                <input id="setting-edgeFadeWidth" data-setting="edgeFadeWidth" type="number" min="0" max="240" step="5" value="100">
+              </label>
+              <label class="field" for="setting-backdropGlow">
+                <span>Ánh sáng dịu sau khung · %</span>
+                <input id="setting-backdropGlow" data-setting="backdropGlow" type="number" min="0" max="100" step="2" value="34">
+              </label>
+            </div>
+          </details>
         </div>
 
-        <!-- Step 02: Script -->
+        <!-- Step 02: Script & Main Chat Controls -->
         <div class="panel script-panel">
           <div class="section-title">
             <span class="step">02</span>
-            <h2>Kịch bản Nam / Nữ</h2>
+            <h2>Kịch bản Nam / Nữ &amp; Khung chat</h2>
             <span id="script-count" class="count-pill">5 tin</span>
           </div>
 
@@ -114,14 +191,41 @@
               <span>Mốc giờ (để trống để ẩn)</span>
               <input id="setting-chatTime" data-setting="chatTime" type="text" value="Hôm qua 22:15" placeholder="Hôm qua 22:15">
             </label>
-            <label class="field" for="setting-chatTopPercent">
-              <span>Vị trí khung chat (tự canh giữa) · %</span>
-              <input id="setting-chatTopPercent" data-setting="chatTopPercent" type="number" min="5" max="75" step="1" value="42">
-            </label>
-            <label class="field" for="setting-fontSize">
-              <span>Cỡ chữ tin nhắn · px</span>
-              <input id="setting-fontSize" data-setting="fontSize" type="number" min="26" max="64" step="1" value="38">
-            </label>
+          </div>
+
+          <div class="slider-stack chat-sliders">
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="setting-chatTopPercent">Vị trí khung chat dọc (tự canh giữa) · %</label>
+                <span class="slider-value"><span data-value-for="chatTopPercent">42</span>%</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" data-range-for="chatTopPercent" min="2" max="78" step="1" value="42">
+                <input id="setting-chatTopPercent" data-setting="chatTopPercent" type="number" min="2" max="78" step="1" value="42">
+              </div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="setting-chatScale">Phóng to / Thu nhỏ toàn bộ khung chat</label>
+                <span class="slider-value"><span data-value-for="chatScale">1.00</span>×</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" data-range-for="chatScale" min="0.6" max="1.2" step="0.02" value="1">
+                <input id="setting-chatScale" data-setting="chatScale" type="number" min="0.6" max="1.2" step="0.02" value="1">
+              </div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="setting-fontSize">Cỡ chữ tin nhắn · px</label>
+                <span class="slider-value"><span data-value-for="fontSize">38</span>px</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" data-range-for="fontSize" min="22" max="64" step="1" value="38">
+                <input id="setting-fontSize" data-setting="fontSize" type="number" min="22" max="64" step="1" value="38">
+              </div>
+            </div>
           </div>
 
           <button id="generate" type="button" class="primary wide">
@@ -131,11 +235,11 @@
           </button>
         </div>
 
-        <!-- Step 03: Avatar & Advanced -->
+        <!-- Step 03: Full Studio Customization -->
         <div class="panel avatar-panel">
           <div class="section-title">
             <span class="step">03</span>
-            <h2>Avatar mèo &amp; khung chat</h2>
+            <h2>Tùy chỉnh toàn diện khung chat</h2>
           </div>
 
           <div class="avatar-row">
@@ -151,10 +255,27 @@
             </label>
           </div>
 
+          <div class="avatar-row compact-asset-row">
+            <img id="wallpaper-preview" alt="Hình nền khung chat" src="./assets/love-wallpaper-original.jpg">
+            <div class="avatar-info">
+              <strong>Hình nền bên trong khung chat</strong>
+              <span id="wallpaper-description">Wallpaper tim hồng gốc Meta Messenger Love</span>
+              <button id="wallpaper-default" class="text-button" type="button">Dùng lại nền tim gốc</button>
+            </div>
+            <label class="upload-button">
+              Đổi nền chat
+              <input id="wallpaper-upload" aria-label="Upload nền khung chat" type="file" accept="image/png,image/jpeg,image/webp,image/avif">
+            </label>
+          </div>
+
           <div class="toggle-list">
             <label class="toggle-item">
               <input id="setting-showHeader" data-setting="showHeader" type="checkbox" checked>
               <span>Hiện thanh tiêu đề Messenger (avatar + tên + gọi)</span>
+            </label>
+            <label class="toggle-item">
+              <input id="setting-showActiveDot" data-setting="showActiveDot" type="checkbox" checked>
+              <span>Hiện chấm xanh đang hoạt động trên avatar</span>
             </label>
             <label class="toggle-item">
               <input id="setting-showComposer" data-setting="showComposer" type="checkbox" checked>
@@ -166,20 +287,119 @@
             </label>
           </div>
 
-          <details id="advanced-details">
-            <summary><span>Tùy chỉnh chi tiết (nền, độ rộng, màu, độ nét)</span><span aria-hidden="true">+</span></summary>
+          <!-- Group A: Card Frame & Chrome -->
+          <details id="card-details">
+            <summary><span>Khung thẻ, Tiêu đề &amp; Thanh nhập tin</span><span aria-hidden="true">+</span></summary>
             <div class="field-grid detail-fields">
-              <label class="field" for="setting-backdropStyle">
-                <span>Kiểu nền chuyển sắc dưới</span>
-                <select id="setting-backdropStyle" data-setting="backdropStyle">
-                  <option value="love-pink">Hồng tình yêu dịu (Mặc định)</option>
-                  <option value="photo-blur">Tự động theo tông ảnh</option>
-                  <option value="warm-peach">Hồng đào ấm</option>
-                </select>
+              <label class="field" for="setting-cardWidth">
+                <span>Rộng khung chat · px</span>
+                <input id="setting-cardWidth" data-setting="cardWidth" type="number" min="680" max="1060" step="4" value="1004">
+              </label>
+              <label class="field" for="setting-cardRadius">
+                <span>Bo góc khung chat · px</span>
+                <input id="setting-cardRadius" data-setting="cardRadius" type="number" min="0" max="64" step="2" value="34">
+              </label>
+              <label class="field" for="setting-headerScale">
+                <span>Tỉ lệ thanh tiêu đề · ×</span>
+                <input id="setting-headerScale" data-setting="headerScale" type="number" min="0.7" max="1.4" step="0.05" value="1">
               </label>
               <label class="field" for="setting-receiverStatus">
                 <span>Trạng thái hoạt động</span>
                 <input id="setting-receiverStatus" data-setting="receiverStatus" type="text" value="Đang hoạt động" placeholder="Đang hoạt động">
+              </label>
+              <label class="field" for="setting-composerPlaceholder">
+                <span>Chữ thanh nhập tin</span>
+                <input id="setting-composerPlaceholder" data-setting="composerPlaceholder" type="text" value="Nhắn tin" placeholder="Nhắn tin">
+              </label>
+              <label class="field" for="setting-cardShadow">
+                <span>Độ đổ bóng khung · %</span>
+                <input id="setting-cardShadow" data-setting="cardShadow" type="number" min="0" max="100" step="5" value="100">
+              </label>
+              <label class="field" for="setting-wallpaperOpacity">
+                <span>Độ rõ nền trong khung · %</span>
+                <input id="setting-wallpaperOpacity" data-setting="wallpaperOpacity" type="number" min="20" max="100" step="5" value="100">
+              </label>
+              <label class="field" for="setting-chromeOpacity">
+                <span>Độ mờ thanh trên/dưới · %</span>
+                <input id="setting-chromeOpacity" data-setting="chromeOpacity" type="number" min="40" max="100" step="2" value="88">
+              </label>
+              <label class="field" for="setting-cardBorderOpacity">
+                <span>Độ sáng viền khung · %</span>
+                <input id="setting-cardBorderOpacity" data-setting="cardBorderOpacity" type="number" min="0" max="100" step="4" value="56">
+              </label>
+              <label class="field" for="setting-sidePad">
+                <span>Lề trong trái/phải · px</span>
+                <input id="setting-sidePad" data-setting="sidePad" type="number" min="8" max="48" step="2" value="20">
+              </label>
+            </div>
+          </details>
+
+          <!-- Group B: Typography & Bubbles -->
+          <details id="bubble-details">
+            <summary><span>Chữ, Bong bóng &amp; Avatar tin nhắn</span><span aria-hidden="true">+</span></summary>
+            <div class="field-grid detail-fields">
+              <label class="field" for="setting-fontWeight">
+                <span>Độ đậm chữ tin nhắn</span>
+                <select id="setting-fontWeight" data-setting="fontWeight">
+                  <option value="400">Regular · 400 (Messenger gốc)</option>
+                  <option value="500">Medium · 500 (Đậm vừa)</option>
+                  <option value="600">Semibold · 600 (Nổi bật)</option>
+                </select>
+              </label>
+              <label class="field" for="setting-lineHeightRatio">
+                <span>Giãn dòng · ×</span>
+                <input id="setting-lineHeightRatio" data-setting="lineHeightRatio" type="number" min="1.1" max="1.6" step="0.02" value="1.28">
+              </label>
+              <label class="field" for="setting-messageGap">
+                <span>Khoảng cách các tin · px</span>
+                <input id="setting-messageGap" data-setting="messageGap" type="number" min="6" max="36" step="1" value="15">
+              </label>
+              <label class="field" for="setting-bubblePadScale">
+                <span>Đệm trong bong bóng · ×</span>
+                <input id="setting-bubblePadScale" data-setting="bubblePadScale" type="number" min="0.7" max="1.4" step="0.05" value="1">
+              </label>
+              <label class="field" for="setting-bubbleRadius">
+                <span>Bo góc bong bóng · px</span>
+                <input id="setting-bubbleRadius" data-setting="bubbleRadius" type="number" min="10" max="46" step="1" value="31">
+              </label>
+              <label class="field" for="setting-avatarSize">
+                <span>Cỡ avatar tin nhắn · px</span>
+                <input id="setting-avatarSize" data-setting="avatarSize" type="number" min="32" max="86" step="2" value="56">
+              </label>
+              <label class="field" for="setting-bubbleMaxWidthPercent">
+                <span>Rộng tối đa bong bóng · %</span>
+                <input id="setting-bubbleMaxWidthPercent" data-setting="bubbleMaxWidthPercent" type="number" min="55" max="90" step="1" value="78">
+              </label>
+              <label class="field" for="setting-strokeReduction">
+                <span>Làm mảnh nét chữ · 0–0.6</span>
+                <input id="setting-strokeReduction" data-setting="strokeReduction" type="number" min="0" max="0.6" step="0.02" value="0.1">
+              </label>
+            </div>
+          </details>
+
+          <!-- Group C: Colors & Export -->
+          <details id="advanced-details">
+            <summary><span>Màu sắc &amp; Chất lượng xuất ảnh</span><span aria-hidden="true">+</span></summary>
+            <div class="field-grid detail-fields">
+              <label class="field" for="setting-senderColor">
+                <span>Màu bubble Nữ (gửi)</span>
+                <input id="setting-senderColor" data-setting="senderColor" type="color" value="#f9025a">
+              </label>
+              <label class="field" for="setting-senderText">
+                <span>Màu chữ Nữ (gửi)</span>
+                <input id="setting-senderText" data-setting="senderText" type="color" value="#ffffff">
+              </label>
+              <label class="field" for="setting-receiverColor">
+                <span>Màu bubble Nam (nhận)</span>
+                <input id="setting-receiverColor" data-setting="receiverColor" type="color" value="#fff5f5">
+              </label>
+              <label class="field" for="setting-receiverText">
+                <span>Màu chữ Nam (nhận)</span>
+                <input id="setting-receiverText" data-setting="receiverText" type="color" value="#080809">
+              </label>
+              <label class="field" for="setting-accentColor">
+                <span>Màu icon Messenger</span>
+                <input id="setting-accentColor" data-setting="accentColor" type="color" value="#e71460">
               </label>
               <label class="field" for="setting-scale">
                 <span>Chất lượng xuất</span>
@@ -188,31 +408,11 @@
                   <option value="2">2× · 2160 × 3840 (Siêu nét)</option>
                 </select>
               </label>
-              <label class="field" for="setting-cardWidth">
-                <span>Rộng khung chat · px</span>
-                <input id="setting-cardWidth" data-setting="cardWidth" type="number" min="820" max="1056" step="4" value="1004">
-              </label>
-              <label class="field" for="setting-senderColor">
-                <span>Màu bubble Nữ (gửi)</span>
-                <input id="setting-senderColor" data-setting="senderColor" type="color" value="#f9025a">
-              </label>
-              <label class="field" for="setting-receiverColor">
-                <span>Màu bubble Nam (nhận)</span>
-                <input id="setting-receiverColor" data-setting="receiverColor" type="color" value="#fff5f5">
-              </label>
-              <label class="field" for="setting-photoFadeHeight">
-                <span>Vùng ảnh rõ phía trên · %</span>
-                <input id="setting-photoFadeHeight" data-setting="photoFadeHeight" type="number" min="36" max="85" step="1" value="58">
-              </label>
-              <label class="field" for="setting-strokeReduction">
-                <span>Làm mảnh nét chữ · 0–1</span>
-                <input id="setting-strokeReduction" data-setting="strokeReduction" type="number" min="0" max="0.6" step="0.02" value="0.1">
-              </label>
             </div>
           </details>
 
           <button id="reset" class="reset-button" type="button">
-            <span aria-hidden="true">↺</span> Reset về thông số chuẩn Messenger Love
+            <span aria-hidden="true">↺</span> Reset tất cả về thông số chuẩn Messenger Love
           </button>
         </div>
 
@@ -235,9 +435,20 @@
           </a>
         </div>
 
-        <div class="drag-hint-bar" aria-label="Hướng dẫn kéo thả trực tiếp">
-          <span>✋ <b>Kéo ảnh người</b> để dịch tự do (cuộn chuột để zoom)</span>
-          <span>↕ <b>Kéo khung chat</b> lên/xuống (luôn tự canh giữa)</span>
+        <div class="quick-zoom-bar" aria-label="Nút phóng to thu nhỏ nhanh">
+          <div class="zoom-group">
+            <span>Ảnh người</span>
+            <button id="photo-zoom-out" class="mini-btn" type="button" aria-label="Thu nhỏ ảnh">−</button>
+            <strong id="photo-zoom-label">100%</strong>
+            <button id="photo-zoom-in" class="mini-btn" type="button" aria-label="Phóng to ảnh">+</button>
+          </div>
+          <div class="zoom-group">
+            <span>Khung chat</span>
+            <button id="chat-zoom-out" class="mini-btn" type="button" aria-label="Thu nhỏ khung chat">−</button>
+            <strong id="chat-zoom-label">100%</strong>
+            <button id="chat-zoom-in" class="mini-btn" type="button" aria-label="Phóng to khung chat">+</button>
+          </div>
+          <span class="drag-tip">✋ Kéo ảnh · ↕ Kéo chat</span>
         </div>
 
         <div id="notice" class="notice" role="alert" hidden></div>
