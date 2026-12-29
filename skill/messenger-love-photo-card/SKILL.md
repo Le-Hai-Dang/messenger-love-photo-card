@@ -1,24 +1,26 @@
 ---
 name: messenger-love-photo-card
 description: >-
-  Generate a single organic 9:16 (1080×1920) Messenger Love TikTok photo card by automatically
-  driving the global public web app (https://le-hai-dang.github.io/messenger-love-photo-card/)
-  with 1 portrait/couple photo and 1 Nam/Nữ dialogue script. Uses the authentic Meta Messenger Love
-  floating-hearts theme and bunny-eared cat avatar with reversed speaker sides (Nữ sender on right
-  in pink #f9025a, Nam receiver on left in #fff5f5 with cat avatar), mobile-readable 38px text
-  balanced with authentic Messenger header proportions, "Hôm qua" default timestamp, and lower chat placement. Runs 100% via the global web URL with no
-  local repository or server required. Use automatically or via `/messenger-love-photo-card`
-  whenever the user supplies a photo + Nam/Nữ script to produce a single 9:16 chat photo card.
+  Generate a single organic 9:16 (1080×1920) TikTok chat photo card using **Mèo Con Studio**
+  (global public web app: https://le-hai-dang.github.io/messenger-love-photo-card/) with 1
+  portrait/couple photo and 1 Nam/Nữ dialogue script. Supports 7 organic Messenger themes (Tình yêu
+  Meta gốc, Xanh gốc, Đêm tối Dark Mode, Tím mộng, Matcha, Hoàng hôn, Biển xanh) and 5 layout
+  templates (Thẻ tan mờ, Kính mờ Full, Polaroid, Tờ đáy iOS, Thả nổi) with reversed speaker sides
+  (Nữ sender on right, Nam receiver on left with bunny-eared cat avatar), balanced 38px text,
+  and "Hôm qua" default timestamp. Runs 100% via the global web URL with no local repository
+  required. Use automatically or via `/messenger-love-photo-card` whenever the user supplies a
+  photo + Nam/Nữ script to produce a single 9:16 chat photo card.
 ---
 
-# Messenger Love Photo Card — Portable Antigravity Skill
+# Mèo Con Studio (`messenger-love-photo-card`) — Portable Antigravity Skill
 
-Turn **2 inputs** (**1 real couple/portrait photo** + **1 `Nữ:` / `Nam:` dialogue script**) into **1 organic `1080×1920` (`9:16`) PNG photo card** rendered deterministically via Canvas 2D on the global public web app — **no local repo, no local server, no AI-generated fake UI**.
+Turn **2 inputs** (**1 real couple/portrait photo** + **1 `Nữ:` / `Nam:` dialogue script**) into **1 organic `1080×1920` (`9:16`) PNG photo card** rendered deterministically via Canvas 2D on **Mèo Con Studio** — **no local repo, no local server, no AI-generated fake UI**.
 
 > **Global Web App (No Repo Required):**
 > `https://le-hai-dang.github.io/messenger-love-photo-card/`
 >
 > Everything runs 100% client-side in the browser (images and scripts are never uploaded to any backend server).
+> Supports **7 Messenger themes** (`love`, `classic`, `dark`, `berry`, `matcha`, `sunset`, `ocean`) and **5 layout templates** (`fade-card`, `full-glass`, `polaroid`, `split-sheet`, `minimal-bubbles`).
 
 > **Detailed selectors, drag/layout tuning, and browser subagent prompt template:**
 > [references/browser-workflow.md](./references/browser-workflow.md)

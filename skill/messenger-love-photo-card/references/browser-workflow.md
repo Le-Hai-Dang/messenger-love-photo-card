@@ -11,6 +11,10 @@
 
 | Control | Selector | Default / Notes |
 |---|---|---|
+| Layout template buttons (5) | `#template-picker [data-template="<id>"]` | `fade-card` (default), `full-glass`, `polaroid`, `split-sheet`, `minimal-bubbles` |
+| Messenger theme buttons (7) | `#theme-picker [data-theme="<id>"]` | `love` (default), `classic`, `dark`, `berry`, `matcha`, `sunset`, `ocean` |
+| Polaroid caption | `input#setting-polaroidCaption` | Visible when `template="polaroid"` (default `Kỷ niệm của tụi mình ♡`) |
+| Dark Mode header/composer toggle | `input#setting-darkChrome` | Auto-enabled by `dark` theme, manually toggleable anytime |
 | Photo file input | `input#photo-upload` | Use `setInputFiles` with bare `<filename>` staged in `browser_sandbox/uploads/` |
 | Photo upload status | `#photo-status` | Ready when `data-has-photo="true"` |
 | Photo zoom (×) | `input#setting-photoZoom` / `#photo-zoom-in` / `#photo-zoom-out` | Default `1` (`0.5`–`3.0`; slider + mousewheel on photo area) |

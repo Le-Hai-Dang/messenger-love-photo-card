@@ -3,17 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ghép ảnh cặp đôi với khung chat Messenger Love thật (Nữ gửi · Nam nhận · Avatar mèo), nắm kéo & tùy chỉnh toàn diện mọi thông số, xuất ảnh 9:16 organic.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ed165e'/%3E%3Cpath d='M32 47 15 31C3 16 24 8 32 23 40 8 61 16 49 31Z' fill='white'/%3E%3C/svg%3E">
-  <title>Messenger Love Photo Card — Nữ gửi · Nam nhận</title>
+  <meta name="description" content="Mèo Con Studio — Công cụ dựng ảnh chat 9:16 organic chuẩn Messenger nhiều chủ đề & nhiều template (Nữ gửi · Nam nhận · Avatar mèo), chạy 100% trên trình duyệt.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ed165e'/%3E%3Cpath d='M16 24 20 12 29 20h6l9-8 4 12c2 5 2 12-1 17-3 6-9 10-15 10s-12-4-15-10c-3-5-3-12-1-17Z' fill='white'/%3E%3Ccircle cx='25' cy='34' r='2.8' fill='%23ed165e'/%3E%3Ccircle cx='39' cy='34' r='2.8' fill='%23ed165e'/%3E%3Cpath d='M29 40q3 3 6 0' stroke='%23ed165e' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <title>Mèo Con Studio — Dựng ảnh chat 9:16 organic</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#">
-      <span class="brand-icon" aria-hidden="true">♡</span>
-      <span>LOVE<span class="brand-light"> / PHOTO CARD</span></span>
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+          <path d="M4.5 9.5 6 4l4 3.5h4L18 4l1.5 5.5c1 2.2 1 5.2-.4 7.4C17.7 19.3 15 21 12 21s-5.7-1.7-7.1-4.1C3.5 14.7 3.5 11.7 4.5 9.5Z"/>
+        </svg>
+      </span>
+      <span>MÈO CON<span class="brand-light"> / STUDIO</span></span>
     </a>
     <div class="topbar-right">
       <span class="local-badge"><i></i> Chạy hoàn toàn trên máy</span>
@@ -24,19 +28,100 @@
   <main>
     <div class="intro">
       <div>
-        <p class="eyebrow">ẢNH 9:16 · MESSENGER LOVE THẬT · NỮ GỬI → NAM NHẬN</p>
-        <h1>Messenger Love<br><span> Photo Card</span><span class="title-dot">.</span></h1>
-        <p class="intro-copy">1 ảnh cặp đôi + 1 kịch bản Nam/Nữ → nắm kéo, phóng to/thu nhỏ &amp; tùy chỉnh toàn diện phần mờ chuyển nền, khung chat, chữ, màu sắc.</p>
+        <p class="eyebrow">ẢNH 9:16 ORGANIC · 7 CHỦ ĐỀ · 5 TEMPLATE · NỮ GỬI → NAM NHẬN</p>
+        <h1>Mèo Con<br><span> Studio</span><span class="title-dot">.</span></h1>
+        <p class="intro-copy">1 ảnh + 1 kịch bản Nam/Nữ → đổi nhanh chủ đề Messenger, chọn template khung 9:16, nắm kéo &amp; tùy chỉnh mọi chi tiết.</p>
       </div>
       <div class="intro-stamp">
-        <span>♡</span>
-        WALLPAPER GỐC META
+        <span>🐾</span>
+        MÈO CON STUDIO
         <b>1080 × 1920 · PNG · ORGANIC</b>
       </div>
     </div>
 
     <div class="workspace">
-      <section class="editor-column" aria-label="Nhập ảnh, kịch bản và tùy chỉnh">
+      <section class="editor-column" aria-label="Chọn template, chủ đề, ảnh và kịch bản">
+        <!-- Step 00: Template & Theme Picker -->
+        <div class="panel style-panel">
+          <div class="section-title">
+            <span class="step">★</span>
+            <h2>Template &amp; Chủ đề màu</h2>
+            <span id="active-style-pill" class="count-pill">Thẻ tan mờ · Tình yêu</span>
+          </div>
+
+          <div class="picker-block">
+            <span class="picker-label">CHỌN TEMPLATE BỐ CỤC (5 KIỂU)</span>
+            <div id="template-picker" class="template-grid" role="radiogroup" aria-label="Template bố cục">
+              <button type="button" class="template-card active" data-template="fade-card" aria-pressed="true">
+                <span class="tpl-icon tpl-fade"></span>
+                <strong>Thẻ tan mờ</strong>
+                <small>Ảnh mờ dần + thẻ</small>
+              </button>
+              <button type="button" class="template-card" data-template="full-glass" aria-pressed="false">
+                <span class="tpl-icon tpl-glass"></span>
+                <strong>Kính mờ Full</strong>
+                <small>Ảnh tràn 9:16</small>
+              </button>
+              <button type="button" class="template-card" data-template="polaroid" aria-pressed="false">
+                <span class="tpl-icon tpl-polaroid"></span>
+                <strong>Polaroid</strong>
+                <small>Khung ảnh kỷ niệm</small>
+              </button>
+              <button type="button" class="template-card" data-template="split-sheet" aria-pressed="false">
+                <span class="tpl-icon tpl-sheet"></span>
+                <strong>Tờ đáy iOS</strong>
+                <small>Tràn viền đáy</small>
+              </button>
+              <button type="button" class="template-card" data-template="minimal-bubbles" aria-pressed="false">
+                <span class="tpl-icon tpl-bubbles"></span>
+                <strong>Thả nổi</strong>
+                <small>Chỉ bong bóng</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="picker-block">
+            <span class="picker-label">CHỌN CHỦ ĐỀ MESSENGER (7 CHỦ ĐỀ)</span>
+            <div id="theme-picker" class="theme-grid" role="radiogroup" aria-label="Chủ đề màu Messenger">
+              <button type="button" class="theme-chip active" data-theme="love" aria-pressed="true">
+                <span class="swatch" style="background:linear-gradient(135deg,#f9025a,#ffb6d3)"></span>
+                <span>Tình yêu</span>
+              </button>
+              <button type="button" class="theme-chip" data-theme="classic" aria-pressed="false">
+                <span class="swatch" style="background:linear-gradient(135deg,#0084ff,#dbeafe)"></span>
+                <span>Xanh gốc</span>
+              </button>
+              <button type="button" class="theme-chip" data-theme="dark" aria-pressed="false">
+                <span class="swatch" style="background:linear-gradient(135deg,#7c3aed,#18181b)"></span>
+                <span>Đêm tối</span>
+              </button>
+              <button type="button" class="theme-chip" data-theme="berry" aria-pressed="false">
+                <span class="swatch" style="background:linear-gradient(135deg,#8b3dff,#e9d5ff)"></span>
+                <span>Tím mộng</span>
+              </button>
+              <button type="button" class="theme-chip" data-theme="matcha" aria-pressed="false">
+                <span class="swatch" style="background:linear-gradient(135deg,#2f8f5b,#d1fae5)"></span>
+                <span>Matcha</span>
+              </button>
+              <button type="button" class="theme-chip" data-theme="sunset" aria-pressed="false">
+                <span class="swatch" style="background:linear-gradient(135deg,#ff5e3a,#fed7aa)"></span>
+                <span>Hoàng hôn</span>
+              </button>
+              <button type="button" class="theme-chip" data-theme="ocean" aria-pressed="false">
+                <span class="swatch" style="background:linear-gradient(135deg,#0ea5e9,#bae6fd)"></span>
+                <span>Biển xanh</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="polaroid-caption-row" class="polaroid-extra" hidden>
+            <label class="field" for="setting-polaroidCaption">
+              <span>Chữ ghi chú chân khung Polaroid (để trống nếu không cần)</span>
+              <input id="setting-polaroidCaption" data-setting="polaroidCaption" type="text" value="Kỷ niệm của tụi mình ♡" placeholder="Kỷ niệm của tụi mình ♡">
+            </label>
+          </div>
+        </div>
+
         <!-- Step 01: Photo & Fade Separator -->
         <div class="panel photo-panel">
           <div class="section-title">
@@ -44,7 +129,7 @@
             <h2>Ảnh cặp đôi &amp; Phần mờ ngăn cách</h2>
             <span id="photo-status" class="count-pill" data-has-photo="false">Chưa chọn ảnh</span>
           </div>
-          <p class="muted">Nắm kéo trực tiếp ảnh bên phải để di chuyển. Kéo thanh trượt dưới để phóng to/thu nhỏ và chỉnh dải mờ chuyển tiếp giữa ảnh rõ với khung chat.</p>
+          <p class="muted">Nắm kéo trực tiếp ảnh bên phải để di chuyển. Kéo thanh trượt dưới để phóng to/thu nhỏ và chỉnh dải mờ ngăn cách giữa ảnh rõ với khung chat.</p>
 
           <label id="photo-dropzone" class="photo-dropzone" for="photo-upload">
             <img id="photo-thumb" alt="Xem trước ảnh nền" hidden>
@@ -133,14 +218,14 @@
               <label class="field" for="setting-backdropStyle">
                 <span>Kiểu phủ hậu cảnh</span>
                 <select id="setting-backdropStyle" data-setting="backdropStyle">
-                  <option value="love-pink">Hồng tình yêu dịu (Mặc định)</option>
+                  <option value="love-pink">Hồng tình yêu dịu</option>
                   <option value="photo-blur">Tự động theo tông ảnh</option>
                   <option value="warm-peach">Hồng đào ấm</option>
-                  <option value="custom">Tự chọn màu phủ</option>
+                  <option value="custom">Màu phủ theo chủ đề / tự chọn</option>
                 </select>
               </label>
               <label class="field" for="setting-backdropColor">
-                <span>Màu phủ tùy chọn</span>
+                <span>Màu phủ hậu cảnh</span>
                 <input id="setting-backdropColor" data-setting="backdropColor" type="color" value="#e4a4bf">
               </label>
               <label class="field" for="setting-edgeFadeWidth">
@@ -259,11 +344,11 @@
             <img id="wallpaper-preview" alt="Hình nền khung chat" src="./assets/love-wallpaper-original.jpg">
             <div class="avatar-info">
               <strong>Hình nền bên trong khung chat</strong>
-              <span id="wallpaper-description">Wallpaper tim hồng gốc Meta Messenger Love</span>
-              <button id="wallpaper-default" class="text-button" type="button">Dùng lại nền tim gốc</button>
+              <span id="wallpaper-description">Đang dùng hình nền theo chủ đề đã chọn</span>
+              <button id="wallpaper-default" class="text-button" type="button">Dùng nền theo chủ đề</button>
             </div>
             <label class="upload-button">
-              Đổi nền chat
+              Tải nền riêng
               <input id="wallpaper-upload" aria-label="Upload nền khung chat" type="file" accept="image/png,image/jpeg,image/webp,image/avif">
             </label>
           </div>
@@ -284,6 +369,10 @@
             <label class="toggle-item">
               <input id="setting-showSeen" data-setting="showSeen" type="checkbox" checked>
               <span>Hiện dấu đã xem (avatar nhỏ góc phải cuối tin Nữ)</span>
+            </label>
+            <label class="toggle-item">
+              <input id="setting-darkChrome" data-setting="darkChrome" type="checkbox">
+              <span>Bật giao diện thanh tiêu đề / nhập tin nền tối (Dark Mode)</span>
             </label>
           </div>
 
@@ -317,11 +406,11 @@
               </label>
               <label class="field" for="setting-wallpaperOpacity">
                 <span>Độ rõ nền trong khung · %</span>
-                <input id="setting-wallpaperOpacity" data-setting="wallpaperOpacity" type="number" min="20" max="100" step="5" value="100">
+                <input id="setting-wallpaperOpacity" data-setting="wallpaperOpacity" type="number" min="0" max="100" step="5" value="100">
               </label>
               <label class="field" for="setting-chromeOpacity">
                 <span>Độ mờ thanh trên/dưới · %</span>
-                <input id="setting-chromeOpacity" data-setting="chromeOpacity" type="number" min="40" max="100" step="2" value="88">
+                <input id="setting-chromeOpacity" data-setting="chromeOpacity" type="number" min="30" max="100" step="2" value="88">
               </label>
               <label class="field" for="setting-cardBorderOpacity">
                 <span>Độ sáng viền khung · %</span>
@@ -412,7 +501,7 @@
           </details>
 
           <button id="reset" class="reset-button" type="button">
-            <span aria-hidden="true">↺</span> Reset tất cả về thông số chuẩn Messenger Love
+            <span aria-hidden="true">↺</span> Reset tất cả về mặc định Mèo Con Studio
           </button>
         </div>
 
@@ -430,7 +519,7 @@
             </div>
             <p id="preview-summary" class="muted">Nắm kéo trực tiếp ảnh phía trên hoặc khung chat lên/xuống (tự canh giữa).</p>
           </div>
-          <a id="download-png" class="dark-button disabled" aria-disabled="true" download="messenger-love-card.png" href="#">
+          <a id="download-png" class="dark-button disabled" aria-disabled="true" download="meo-con-studio-card.png" href="#">
             <span aria-hidden="true">↓</span> Tải PNG
           </a>
         </div>
@@ -456,7 +545,7 @@
         <div id="result-stage" class="result-stage" data-state="idle">
           <div id="phone-frame" class="phone-frame" aria-label="Khung xem trước có thể nắm kéo">
             <canvas id="live-canvas" width="1080" height="1920"></canvas>
-            <img id="result-image" alt="Ảnh thành phẩm Messenger Love 9:16" hidden>
+            <img id="result-image" alt="Ảnh thành phẩm Mèo Con Studio 9:16" hidden>
             <div id="drag-overlay" class="drag-overlay" aria-hidden="true">
               <div id="center-guide" class="center-guide"></div>
               <div id="chat-outline" class="chat-outline">
@@ -468,16 +557,16 @@
         </div>
 
         <div class="preview-footer">
-          <span class="mini-heart">♡</span>
-          <p>Wallpaper tình yêu gốc Meta · Avatar mèo · Nữ gửi / Nam nhận · Không watermark.</p>
+          <span class="mini-heart">🐾</span>
+          <p>Mèo Con Studio · Nhiều chủ đề &amp; template organic · Không watermark.</p>
           <span id="output-meta">PNG · 1080 × 1920</span>
         </div>
       </section>
     </div>
 
     <footer class="page-footer">
-      <span>LOVE / PHOTO CARD</span>
-      <p>Công cụ dựng ảnh chat tình yêu organic dành riêng cho TikTok 9:16.</p>
+      <span>MÈO CON / STUDIO</span>
+      <p>Công cụ dựng ảnh chat 9:16 organic nhiều chủ đề &amp; template cho TikTok.</p>
       <span>Chạy 100% trên trình duyệt.</span>
     </footer>
   </main>

@@ -1,13 +1,13 @@
-# Messenger Love Photo Card
+# Mèo Con Studio
 
 **Global Live Web App:** https://le-hai-dang.github.io/messenger-love-photo-card/
 
-Static 100% browser-only generator creating a single organic 9:16 (`1080 × 1920`, optional `2×`) TikTok photo card combining:
-- A couple/portrait background photo on the upper half smoothly feathered into a soft Messenger Love pink backdrop
-- An authentic Meta Messenger Love chat card (original floating-hearts wallpaper + bunny-eared cat avatar)
-- **Reversed speaker sides (Girlfriend POV):** `Nữ:` on the right (pink `#f9025a` sender bubble) and `Nam:` on the left (`#fff5f5` receiver bubble with cat avatar)
-- **Authentic Messenger proportions:** `38px` message typography balanced with `~40px` Semibold header name (`1004px` card width) and safe `"Hôm qua 22:15"` default timestamp
-- **Direct drag-and-drop on preview:** drag photo freely (+ mousewheel zoom) and drag chat card vertically (always auto-centered horizontally)
+Static 100% browser-only studio creating organic 9:16 (`1080 × 1920`, optional `2×`) TikTok chat photo cards:
+- **5 Layout Templates:** `Thẻ tan mờ` (`fade-card`), `Kính mờ Full` (`full-glass`), `Polaroid` (`polaroid`), `Tờ đáy iOS` (`split-sheet`), and `Thả nổi` (`minimal-bubbles`)
+- **7 Authentic Messenger Themes:** `Tình yêu` (Meta Love original floating hearts), `Xanh gốc` (Classic Blue), `Đêm tối` (Dark Mode), `Tím mộng` (Berry), `Matcha`, `Hoàng hôn` (Sunset), and `Biển xanh` (Ocean)
+- **Reversed speaker sides (Girlfriend POV):** `Nữ:` on the right (sender) and `Nam:` on the left (receiver with bunny-eared cat avatar)
+- **Balanced authentic Messenger proportions:** `38px` message typography balanced with `~40px` Semibold header name and safe `"Hôm qua 22:15"` default timestamp
+- **Full interactive control:** drag photo freely, drag chat vertically (auto-centered), zoom both photo & chat card, fine-tune the clear-to-blur transition divider, colors, spacing, custom avatar, and custom chat wallpaper
 
 Everything renders deterministically via Canvas 2D locally in your browser — no AI artifacts, no server upload, no watermark.
 
@@ -15,7 +15,7 @@ Everything renders deterministically via Canvas 2D locally in your browser — n
 
 ## Install as an Antigravity Skill (Any Machine — No Repo Clone Needed)
 
-Any Antigravity instance can install this skill globally so sending **1 photo + 1 `Nữ:`/`Nam:` script** automatically drives the global web app at `https://le-hai-dang.github.io/messenger-love-photo-card/` and returns the exported `1080×1920` PNG.
+Any Antigravity instance can install this skill globally so sending **1 photo + 1 `Nữ:`/`Nam:` script** (optionally specifying a theme/template) automatically drives **Mèo Con Studio** at `https://le-hai-dang.github.io/messenger-love-photo-card/` and returns the exported `1080×1920` PNG.
 
 ### Direct Download Links (Global)
 - **Packaged Skill ZIP:** https://le-hai-dang.github.io/messenger-love-photo-card/skill/messenger-love-photo-card.zip
@@ -36,5 +36,3 @@ Invoke-WebRequest "https://le-hai-dang.github.io/messenger-love-photo-card/skill
 Expand-Archive -Force "$env:TEMP\mlpc-skill.zip" -DestinationPath "$env:USERPROFILE\.gemini\config\skills"
 Remove-Item "$env:TEMP\mlpc-skill.zip"
 ```
-
-After installing, open any Antigravity conversation and send **1 photo + 1 `Nữ:` / `Nam:` script** (or type `/messenger-love-photo-card`).
