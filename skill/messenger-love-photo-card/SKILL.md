@@ -5,8 +5,8 @@ description: >-
   driving the global public web app (https://le-hai-dang.github.io/messenger-love-photo-card/)
   with 1 portrait/couple photo and 1 Nam/Nữ dialogue script. Uses the authentic Meta Messenger Love
   floating-hearts theme and bunny-eared cat avatar with reversed speaker sides (Nữ sender on right
-  in pink #f9025a, Nam receiver on left in #fff5f5 with cat avatar), mobile-readable 44px text,
-  "Hôm qua" default timestamp, and lower chat placement. Runs 100% via the global web URL with no
+  in pink #f9025a, Nam receiver on left in #fff5f5 with cat avatar), mobile-readable 38px text
+  balanced with authentic Messenger header proportions, "Hôm qua" default timestamp, and lower chat placement. Runs 100% via the global web URL with no
   local repository or server required. Use automatically or via `/messenger-love-photo-card`
   whenever the user supplies a photo + Nam/Nữ script to produce a single 9:16 chat photo card.
 ---
@@ -35,7 +35,7 @@ Turn **2 inputs** (**1 real couple/portrait photo** + **1 `Nữ:` / `Nam:` dialo
   - **`Nữ:` (Sender — RIGHT):** Messenger Love pink `#f9025a`, white text `#ffffff`, subtle mini cat-avatar read receipt below the last `Nữ` bubble.
   - **`Nam:` (Receiver — LEFT):** Blush-white `#fff5f5`, dark text `#080809`, bunny-eared cat avatar (`avatar-cat.jpg`) on the left.
 - **Authentic Messenger Love Look:** Real Meta floating-hearts wallpaper, frosted header (`Anh yêu ❤️` / `Đang hoạt động` / phone + video icons), clean `"Hôm qua 22:15"` timestamp, authentic composer bar (`Nhắn tin` + heart).
-- **Mobile-First Readability:** `44px` message font (`cardWidth: 1016px`), chat card placed in the lower region (`40%` default, auto-centered horizontally), top photo smoothly feathered into pastel rose.
+- **Mobile-First Readability & Real Messenger Ratio:** `38px` message font balanced with `~40px` Semibold header name (`Anh yêu ❤️`), `1004px` card width, chat card placed in the lower region (`42%` default, auto-centered horizontally), top photo smoothly feathered into pastel rose.
 - **Independent Channel:** Do **not** invoke video/CapCut/MP3 pipelines or modify any other installed skills.
 
 ---

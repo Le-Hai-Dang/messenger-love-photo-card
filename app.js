@@ -2,26 +2,26 @@ const CANVAS_WIDTH = 1080;
 const CANVAS_HEIGHT = 1920;
 const DEFAULT_AVATAR_URL = "./assets/avatar-cat.jpg";
 const DEFAULT_WALLPAPER_URL = "./assets/love-wallpaper-original.jpg";
-const STORAGE_KEY = "messenger-love-photo-card-v3";
-const LEGACY_STORAGE_KEYS = ["messenger-love-photo-card-v2", "messenger-love-photo-card-v1"];
+const STORAGE_KEY = "messenger-love-photo-card-v4";
+const LEGACY_STORAGE_KEYS = ["messenger-love-photo-card-v3", "messenger-love-photo-card-v2", "messenger-love-photo-card-v1"];
 
 const DEFAULT_SETTINGS = {
   scale: 1,
   receiverName: "Anh yêu ❤️",
   receiverStatus: "Đang hoạt động",
   chatTime: "Hôm qua 22:15",
-  chatTopPercent: 40,
+  chatTopPercent: 42,
   backdropStyle: "love-pink",
   photoX: 0,
   photoY: 0,
   photoZoom: 1,
-  photoFadeHeight: 56,
-  cardWidth: 1016,
-  fontSize: 44,
+  photoFadeHeight: 58,
+  cardWidth: 1004,
+  fontSize: 38,
   senderColor: "#f9025a",
   receiverColor: "#fff5f5",
   receiverText: "#080809",
-  strokeReduction: 0.08,
+  strokeReduction: 0.1,
   showHeader: true,
   showComposer: true,
   showSeen: true
@@ -423,31 +423,33 @@ function measureChatLayout(messages, cfg, density = 1) {
 
   const cardWidth = cfg.cardWidth;
   const fontSize = Math.round(cfg.fontSize * density * 10) / 10;
-  const lineHeight = Math.round(fontSize * 1.27);
-  const padX = Math.round(28 * density);
-  const padY = Math.round(16 * density);
-  const bubbleRadius = Math.round(34 * density);
-  const tightRadius = Math.round(10 * density);
-  const sidePad = Math.round(18 * density);
-  const avatarSize = Math.round(58 * density);
-  const avatarGap = Math.round(14 * density);
-  const sameGap = Math.round(7 * density);
-  const diffGap = Math.round(16 * density);
+  // Tie Chrome UI scale to fontSize so header ("Anh yêu") & composer always match real Messenger proportions
+  const uiScale = density * clamp(cfg.fontSize / 38, 0.82, 1.2);
+  const lineHeight = Math.round(fontSize * 1.28);
+  const padX = Math.round(25 * uiScale);
+  const padY = Math.round(14 * uiScale);
+  const bubbleRadius = Math.round(31 * uiScale);
+  const tightRadius = Math.round(9 * uiScale);
+  const sidePad = Math.round(20 * uiScale);
+  const avatarSize = Math.round(56 * uiScale);
+  const avatarGap = Math.round(14 * uiScale);
+  const sameGap = Math.round(6 * uiScale);
+  const diffGap = Math.round(15 * uiScale);
 
-  const headerH = cfg.showHeader ? Math.round(102 * density) : 0;
-  const composerH = cfg.showComposer ? Math.round(76 * density) : 0;
-  const topPad = Math.round(16 * density);
-  const bottomPad = Math.round(16 * density);
-  const timeH = cfg.chatTime.trim() ? Math.round(40 * density) : 0;
+  const headerH = cfg.showHeader ? Math.round(118 * uiScale) : 0;
+  const composerH = cfg.showComposer ? Math.round(90 * uiScale) : 0;
+  const topPad = Math.round(16 * uiScale);
+  const bottomPad = Math.round(16 * uiScale);
+  const timeH = cfg.chatTime.trim() ? Math.round(44 * uiScale) : 0;
 
   setFont(mctx, fontSize, 400);
   const measure = (txt) => mctx.measureText(txt).width;
 
-  const maxSenderW = Math.round((cardWidth - sidePad * 2) * 0.82);
-  const maxReceiverW = Math.round((cardWidth - sidePad * 2 - avatarSize - avatarGap) * 0.86);
+  const maxSenderW = Math.round((cardWidth - sidePad * 2) * 0.78);
+  const maxReceiverW = Math.round((cardWidth - sidePad * 2 - avatarSize - avatarGap) * 0.82);
 
   let y = headerH + topPad;
-  const timeY = timeH ? y + Math.round(20 * density) : null;
+  const timeY = timeH ? y + Math.round(24 * uiScale) : null;
   if (timeH) y += timeH;
 
   const items = [];
@@ -514,12 +516,13 @@ function measureChatLayout(messages, cfg, density = 1) {
   }
 
   const lastIsSender = messages.length > 0 && messages[messages.length - 1].speaker === "Nữ";
-  const seenH = cfg.showSeen && lastIsSender ? Math.round(30 * density) : 0;
-  const seenY = seenH ? y + Math.round(6 * density) : null;
+  const seenH = cfg.showSeen && lastIsSender ? Math.round(32 * uiScale) : 0;
+  const seenY = seenH ? y + Math.round(6 * uiScale) : null;
   y += seenH + bottomPad + composerH;
 
   return {
     density,
+    uiScale,
     cardWidth,
     cardHeight: y,
     headerH,
@@ -537,7 +540,7 @@ function measureChatLayout(messages, cfg, density = 1) {
 }
 
 function drawMessengerHeader(ctx, cardX, cardY, layout, cfg, avatarImg) {
-  const d = layout.density;
+  const d = layout.uiScale;
   const w = layout.cardWidth;
   const h = layout.headerH;
 
@@ -553,28 +556,28 @@ function drawMessengerHeader(ctx, cardX, cardY, layout, cfg, avatarImg) {
   // Back chevron (<)
   ctx.save();
   ctx.strokeStyle = pink;
-  ctx.lineWidth = 4.6 * d;
+  ctx.lineWidth = 5 * d;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
   const chevX = cardX + 34 * d;
   ctx.beginPath();
-  ctx.moveTo(chevX + 12 * d, cy - 14 * d);
+  ctx.moveTo(chevX + 14 * d, cy - 16 * d);
   ctx.lineTo(chevX, cy);
-  ctx.lineTo(chevX + 12 * d, cy + 14 * d);
+  ctx.lineTo(chevX + 14 * d, cy + 16 * d);
   ctx.stroke();
   ctx.restore();
 
-  // Receiver cat avatar + green active dot
-  const avSize = 62 * d;
-  const avCx = cardX + 98 * d;
+  // Receiver cat avatar + green active dot (real Messenger ~40pt avatar proportion)
+  const avSize = 74 * d;
+  const avCx = cardX + 108 * d;
   drawCircularImage(ctx, avatarImg, avCx, cy, avSize);
 
   if (cfg.receiverStatus.trim()) {
-    const dotR = 8 * d;
+    const dotR = 9.5 * d;
     const dotX = avCx + avSize * 0.35;
     const dotY = cy + avSize * 0.35;
     ctx.beginPath();
-    ctx.arc(dotX, dotY, dotR + 3.2 * d, 0, Math.PI * 2);
+    ctx.arc(dotX, dotY, dotR + 3.6 * d, 0, Math.PI * 2);
     ctx.fillStyle = "#fff5f9";
     ctx.fill();
     ctx.beginPath();
@@ -583,29 +586,31 @@ function drawMessengerHeader(ctx, cardX, cardY, layout, cfg, avatarImg) {
     ctx.fill();
   }
 
-  // Name & status
-  const textX = avCx + avSize / 2 + 16 * d;
+  // Name & status — authentic real Messenger proportion: Name (~17pt) slightly larger than Message (~16pt)
+  const textX = avCx + avSize / 2 + 18 * d;
   const hasStatus = Boolean(cfg.receiverStatus.trim());
+  const nameSize = Math.round(layout.fontSize * 1.04);
+  const statusSize = Math.round(layout.fontSize * 0.68);
   ctx.save();
   ctx.fillStyle = "#1c1e21";
-  setFont(ctx, 30 * d, 600);
-  ctx.fillText(cfg.receiverName || "Anh yêu ❤️", textX, hasStatus ? cy - 3 * d : cy + 10 * d);
+  setFont(ctx, nameSize, 600);
+  ctx.fillText(cfg.receiverName || "Anh yêu ❤️", textX, hasStatus ? cy - 4 * d : cy + nameSize * 0.34);
 
   if (hasStatus) {
     ctx.fillStyle = "#65676b";
-    setFont(ctx, 21.5 * d, 400);
-    ctx.fillText(cfg.receiverStatus, textX, cy + 25 * d);
+    setFont(ctx, statusSize, 400);
+    ctx.fillText(cfg.receiverStatus, textX, cy + 29 * d);
   }
   ctx.restore();
 
-  // Right icons: Phone + Video
+  // Right icons: Phone + Video (scaled to match real Messenger header)
   ctx.save();
   ctx.fillStyle = pink;
 
-  const phoneCx = cardX + w - 116 * d;
+  const phoneCx = cardX + w - 128 * d;
   ctx.save();
   ctx.translate(phoneCx, cy);
-  ctx.scale(d * 1.2, d * 1.2);
+  ctx.scale(d * 1.36, d * 1.36);
   ctx.beginPath();
   ctx.moveTo(-9, -11);
   ctx.quadraticCurveTo(-13, -11, -13, -6);
@@ -625,10 +630,10 @@ function drawMessengerHeader(ctx, cardX, cardY, layout, cfg, avatarImg) {
   ctx.fill();
   ctx.restore();
 
-  const camCx = cardX + w - 48 * d;
+  const camCx = cardX + w - 52 * d;
   ctx.save();
   ctx.translate(camCx, cy);
-  ctx.scale(d * 1.2, d * 1.2);
+  ctx.scale(d * 1.36, d * 1.36);
   drawRoundedRectPath(ctx, -15, -9.5, 20, 19, 4.5);
   ctx.fill();
   ctx.beginPath();
@@ -646,7 +651,7 @@ function drawMessengerHeader(ctx, cardX, cardY, layout, cfg, avatarImg) {
 }
 
 function drawMessengerComposer(ctx, cardX, cardY, layout) {
-  const d = layout.density;
+  const d = layout.uiScale;
   const w = layout.cardWidth;
   const h = layout.composerH;
   const y = cardY + layout.cardHeight - h;
@@ -661,87 +666,88 @@ function drawMessengerComposer(ctx, cardX, cardY, layout) {
 
   ctx.save();
   // Plus circle
-  const plusX = cardX + 38 * d;
+  const plusX = cardX + 42 * d;
   ctx.fillStyle = pink;
   ctx.beginPath();
-  ctx.arc(plusX, cy, 15 * d, 0, Math.PI * 2);
+  ctx.arc(plusX, cy, 17 * d, 0, Math.PI * 2);
   ctx.fill();
   ctx.strokeStyle = "#fff5f9";
-  ctx.lineWidth = 3.2 * d;
+  ctx.lineWidth = 3.6 * d;
   ctx.lineCap = "round";
   ctx.beginPath();
-  ctx.moveTo(plusX - 6.8 * d, cy);
-  ctx.lineTo(plusX + 6.8 * d, cy);
-  ctx.moveTo(plusX, cy - 6.8 * d);
-  ctx.lineTo(plusX, cy + 6.8 * d);
+  ctx.moveTo(plusX - 7.5 * d, cy);
+  ctx.lineTo(plusX + 7.5 * d, cy);
+  ctx.moveTo(plusX, cy - 7.5 * d);
+  ctx.lineTo(plusX, cy + 7.5 * d);
   ctx.stroke();
 
   // Camera
-  const camX = cardX + 88 * d;
+  const camX = cardX + 98 * d;
   ctx.fillStyle = pink;
-  drawRoundedRectPath(ctx, camX - 14.5 * d, cy - 9.5 * d, 29 * d, 21 * d, 5.2 * d);
+  drawRoundedRectPath(ctx, camX - 16 * d, cy - 10.5 * d, 32 * d, 23 * d, 5.8 * d);
   ctx.fill();
-  drawRoundedRectPath(ctx, camX - 7.5 * d, cy - 13.5 * d, 15 * d, 6 * d, 3 * d);
+  drawRoundedRectPath(ctx, camX - 8.5 * d, cy - 15 * d, 17 * d, 6.8 * d, 3.2 * d);
   ctx.fill();
   ctx.fillStyle = "#fff5f9";
   ctx.beginPath();
-  ctx.arc(camX, cy + 1 * d, 5.8 * d, 0, Math.PI * 2);
+  ctx.arc(camX, cy + 1 * d, 6.4 * d, 0, Math.PI * 2);
   ctx.fill();
 
   // Gallery
-  const galX = cardX + 138 * d;
+  const galX = cardX + 154 * d;
   ctx.fillStyle = pink;
-  drawRoundedRectPath(ctx, galX - 13.5 * d, cy - 11.5 * d, 27 * d, 23 * d, 5.2 * d);
+  drawRoundedRectPath(ctx, galX - 15 * d, cy - 12.5 * d, 30 * d, 25 * d, 5.8 * d);
   ctx.fill();
   ctx.fillStyle = "#fff5f9";
   ctx.beginPath();
-  ctx.arc(galX - 5 * d, cy - 4 * d, 3 * d, 0, Math.PI * 2);
+  ctx.arc(galX - 5.5 * d, cy - 4.4 * d, 3.3 * d, 0, Math.PI * 2);
   ctx.fill();
   ctx.beginPath();
-  ctx.moveTo(galX - 9.5 * d, cy + 7.5 * d);
+  ctx.moveTo(galX - 10.5 * d, cy + 8.5 * d);
   ctx.lineTo(galX - 1 * d, cy - 1 * d);
-  ctx.lineTo(galX + 3 * d, cy + 3 * d);
-  ctx.lineTo(galX + 6.5 * d, cy);
-  ctx.lineTo(galX + 10.5 * d, cy + 7.5 * d);
+  ctx.lineTo(galX + 3.4 * d, cy + 3.4 * d);
+  ctx.lineTo(galX + 7.2 * d, cy);
+  ctx.lineTo(galX + 11.5 * d, cy + 8.5 * d);
   ctx.closePath();
   ctx.fill();
 
   // Input pill
-  const pillX = cardX + 174 * d;
-  const pillW = w - 252 * d;
-  const pillH = 50 * d;
+  const pillX = cardX + 194 * d;
+  const pillW = w - 282 * d;
+  const pillH = 56 * d;
   drawRoundedRectPath(ctx, pillX, cy - pillH / 2, pillW, pillH, pillH / 2);
   ctx.fillStyle = "rgba(232, 212, 222, 0.45)";
   ctx.fill();
 
+  const placeholderSize = Math.round(layout.fontSize * 0.8);
   ctx.fillStyle = "#7a6d74";
-  setFont(ctx, 24 * d, 400);
-  ctx.fillText("Nhắn tin", pillX + 22 * d, cy + 8 * d);
+  setFont(ctx, placeholderSize, 400);
+  ctx.fillText("Nhắn tin", pillX + 24 * d, cy + placeholderSize * 0.34);
 
   // Smiley
-  const smileX = pillX + pillW - 28 * d;
+  const smileX = pillX + pillW - 30 * d;
   ctx.fillStyle = pink;
   ctx.beginPath();
-  ctx.arc(smileX, cy, 13 * d, 0, Math.PI * 2);
+  ctx.arc(smileX, cy, 14.5 * d, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = "#fff5f9";
   ctx.beginPath();
-  ctx.arc(smileX - 4.4 * d, cy - 2.8 * d, 1.9 * d, 0, Math.PI * 2);
-  ctx.arc(smileX + 4.4 * d, cy - 2.8 * d, 1.9 * d, 0, Math.PI * 2);
+  ctx.arc(smileX - 4.8 * d, cy - 3 * d, 2.1 * d, 0, Math.PI * 2);
+  ctx.arc(smileX + 4.8 * d, cy - 3 * d, 2.1 * d, 0, Math.PI * 2);
   ctx.fill();
   ctx.strokeStyle = "#fff5f9";
-  ctx.lineWidth = 2.1 * d;
+  ctx.lineWidth = 2.3 * d;
   ctx.lineCap = "round";
   ctx.beginPath();
-  ctx.arc(smileX, cy + 0.6 * d, 5.4 * d, 0.15 * Math.PI, 0.85 * Math.PI);
+  ctx.arc(smileX, cy + 0.7 * d, 6 * d, 0.15 * Math.PI, 0.85 * Math.PI);
   ctx.stroke();
 
   // Heart icon
-  const heartX = cardX + w - 40 * d;
+  const heartX = cardX + w - 44 * d;
   ctx.fillStyle = "#f9025a";
   ctx.save();
   ctx.translate(heartX, cy + 1 * d);
-  ctx.scale(d * 1.2, d * 1.2);
+  ctx.scale(d * 1.35, d * 1.35);
   ctx.beginPath();
   ctx.moveTo(0, 12.5);
   ctx.bezierCurveTo(-14, 3.5, -16, -6.5, -9, -11.5);
@@ -806,7 +812,7 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
   if (layout.timeY !== null) {
     ctx.save();
     ctx.fillStyle = "rgba(104, 88, 97, 0.84)";
-    setFont(ctx, 21.5 * layout.density, 500);
+    setFont(ctx, Math.round(layout.fontSize * 0.65), 500);
     ctx.textAlign = "center";
     ctx.fillText(cfg.chatTime.trim(), cardX + layout.cardWidth / 2, cardY + layout.timeY);
     ctx.restore();
@@ -883,7 +889,7 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
 
   // Authentic Messenger seen indicator (mini cat avatar)
   if (layout.seenY !== null) {
-    const miniSize = Math.round(24 * layout.density);
+    const miniSize = Math.round(26 * layout.uiScale);
     const miniCx = cardX + layout.cardWidth - layout.sidePad - miniSize / 2;
     const miniCy = cardY + layout.seenY + miniSize / 2;
     drawCircularImage(ctx, assets.avatar, miniCx, miniCy, miniSize);

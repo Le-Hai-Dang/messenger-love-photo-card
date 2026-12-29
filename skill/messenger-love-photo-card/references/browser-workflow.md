@@ -18,9 +18,9 @@
 | Dialogue script textarea | `textarea#script` | Exact `Nữ:` / `Nam:` lines |
 | Receiver name (Nam) | `input#setting-receiverName` | Default `Anh yêu ❤️` |
 | Timestamp | `input#setting-chatTime` | Default `Hôm qua 22:15` (clear to hide) |
-| Chat vertical position (%) | `input#setting-chatTopPercent` | Default `40` (`5`–`75`; always auto-centered horizontally; also vertically draggable on `#phone-frame`) |
-| Message font size (px) | `input#setting-fontSize` | Default `44` (`26`–`64`; mobile-first readable ~16pt on phone) |
-| Chat card width (px) | `input#setting-cardWidth` | Default `1016` (`820`–`1056`, inside `details#advanced-details`) |
+| Chat vertical position (%) | `input#setting-chatTopPercent` | Default `42` (`5`–`75`; always auto-centered horizontally; also vertically draggable on `#phone-frame`) |
+| Message font size (px) | `input#setting-fontSize` | Default `38` (`26`–`64`; balanced 1:1 with ~40px header name like real Messenger) |
+| Chat card width (px) | `input#setting-cardWidth` | Default `1004` (`820`–`1056`, inside `details#advanced-details`) |
 | Backdrop gradient style | `select#setting-backdropStyle` | `love-pink` (default), `photo-blur`, `warm-peach` (inside `details#advanced-details`) |
 | Export resolution scale | `select#setting-scale` | `1` (`1080×1920`, default) or `2` (`2160×3840`) |
 | Header / Composer / Seen toggles | `input#setting-showHeader`, `input#setting-showComposer`, `input#setting-showSeen` | All checked by default |
