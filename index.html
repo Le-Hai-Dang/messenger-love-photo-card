@@ -7,6 +7,115 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ed165e'/%3E%3Cpath d='M16 24 20 12 29 20h6l9-8 4 12c2 5 2 12-1 17-3 6-9 10-15 10s-12-4-15-10c-3-5-3-12-1-17Z' fill='white'/%3E%3Ccircle cx='25' cy='34' r='2.8' fill='%23ed165e'/%3E%3Ccircle cx='39' cy='34' r='2.8' fill='%23ed165e'/%3E%3Cpath d='M29 40q3 3 6 0' stroke='%23ed165e' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
   <title>Mèo Con Studio — Dựng ảnh chat 9:16 organic</title>
   <link rel="stylesheet" href="./styles.css">
+  <script type="application/json" id="ai-agent-manifest">
+  {
+    "protocol": "meo-con-studio-ai/1.0",
+    "app": "Mèo Con Studio",
+    "globalUrl": "https://le-hai-dang.github.io/messenger-love-photo-card/",
+    "purpose": "Generate a single deterministic organic 9:16 (1080x1920 or 2160x3840) Messenger chat photo card from 1 couple/portrait photo and 1 Nam/Nữ script. Reversed Girlfriend POV: Nữ = right sender bubble, Nam = left receiver bubble with bunny-eared cat avatar.",
+    "liveSync": "Editing textarea#script or any slider/setting updates the preview canvas immediately in real time and refreshes a#download-png without needing to click button#generate.",
+    "workflow": [
+      "1. Wait for #result-stage[data-state='ready'].",
+      "2. Upload user photo to input#photo-upload via setInputFiles and wait for #photo-status[data-has-photo='true'].",
+      "3. Optional crop: if user wants to crop original photo or remove unwanted edges/text, click #open-crop-modal, select ratio [data-ratio='free|4:3|1:1|4:5|9:16'], drag #crop-canvas, click #apply-crop.",
+      "4. Fill exact Nam:/Nữ: dialogue into textarea#script (or click sticker/emoji buttons in #sticker-bar). Standalone 1-3 emoji turns render as large bubble-free Messenger stickers.",
+      "5. Optional style: click #open-template-modal -> [data-template='<id>'] (5 layouts) and/or #open-theme-modal -> [data-theme='<id>'] (18 themes).",
+      "6. Optional fine-tuning: adjust photo brightness/contrast/zoom/position, clear-to-blur divider height & softness, chat vertical position/scale/font/colors based on user goal.",
+      "7. Inspect #result-stage data-* telemetry and visually verify rendered PNG, then click a#download-png."
+    ],
+    "intentPlaybook": {
+      "crop_original_photo": {
+        "when": "User photo has unwanted edges, old chat overlay, or needs tighter framing before composing",
+        "actions": ["click #open-crop-modal", "optional click #crop-ratios [data-ratio='4:3|1:1|4:5|9:16|free']", "drag #crop-canvas", "click #apply-crop"]
+      },
+      "brighten_or_darken_photo": {
+        "when": "User says photo is too dark, too bright, washed out, or needs more pop",
+        "controls": {
+          "brightness": { "selector": "#setting-photoBrightness", "range": [40, 160], "default": 100, "tip": "108-122 brightens dim indoor selfies; 75-90 tones down harsh light" },
+          "contrast": { "selector": "#setting-photoContrast", "range": [50, 160], "default": 100, "inside": "#photo-more-details" },
+          "saturation": { "selector": "#setting-photoSaturation", "range": [0, 180], "default": 100, "inside": "#photo-more-details" }
+        }
+      },
+      "adjust_fade_divider_between_photo_and_chat": {
+        "when": "User wants more clear photo, softer/sharper blur transition, or lighter/stronger lower color veil",
+        "controls": {
+          "clearBoundaryPct": { "selector": "#setting-photoFadeHeight", "range": [20, 95], "default": 58 },
+          "fadeThicknessPx": { "selector": "#setting-photoFadeSoftness", "range": [0, 650], "default": 220, "tip": "0 = sharp split, 220 = natural fade, 380-520 = ultra dreamy blend" },
+          "lowerBlurPx": { "selector": "#setting-backdropBlur", "range": [0, 120], "default": 68 },
+          "lowerTintPct": { "selector": "#setting-backdropTintOpacity", "range": [0, 100], "default": 85 }
+        }
+      },
+      "move_or_zoom_photo_and_chat": {
+        "when": "Chat covers faces, photo needs zooming in/out, or chat should sit lower/higher/smaller",
+        "controls": {
+          "photoZoom": { "selector": "#setting-photoZoom", "range": [0.5, 3], "default": 1, "quickButtons": ["#photo-zoom-out", "#photo-zoom-in"] },
+          "photoShift": { "selectors": ["#setting-photoX", "#setting-photoY"], "inside": "#photo-more-details", "tip": "Negative photoY lifts faces upward; positive moves downward" },
+          "chatVerticalPct": { "selector": "#setting-chatTopPercent", "range": [2, 78], "default": 42, "note": "Horizontally always auto-centered" },
+          "chatWholeScale": { "selector": "#setting-chatScale", "range": [0.6, 1.2], "default": 1, "quickButtons": ["#chat-zoom-out", "#chat-zoom-in"] }
+        }
+      },
+      "tune_text_and_bubbles": {
+        "when": "User asks for larger/smaller text, bolder text, tighter/looser bubbles, or different header ratio",
+        "controls": {
+          "fontSize": { "selector": "#setting-fontSize", "range": [22, 64], "default": 38, "tip": "38px matches real iOS Messenger proportion with ~40px header" },
+          "fontWeight": { "selector": "#setting-fontWeight", "options": ["400", "500", "600"], "inside": "#bubble-details" },
+          "headerScale": { "selector": "#setting-headerScale", "range": [0.7, 1.4], "default": 1, "inside": "#card-details" },
+          "cardWidth": { "selector": "#setting-cardWidth", "range": [680, 1060], "default": 1004, "inside": "#card-details" }
+        }
+      },
+      "insert_emoji_or_sticker": {
+        "when": "User wants emojis/reactions or standalone Messenger stickers added to dialogue",
+        "controls": {
+          "emojiInsert": "#sticker-bar [data-insert-emoji]",
+          "stickerTurnInsert": "#sticker-bar [data-insert-sticker]",
+          "speakerSwitch": "#sticker-speaker-select"
+        }
+      },
+      "switch_template": {
+        "open": "#open-template-modal",
+        "options": {
+          "fade-card": "Default organic feathered top photo + floating rounded Messenger card",
+          "full-glass": "Full-bleed 9:16 crisp photo with translucent glass Messenger card on lower half",
+          "polaroid": "Tilted white Polaroid memory frame on top with editable caption (#setting-polaroidCaption) + chat card below",
+          "split-sheet": "Full-width iOS bottom sheet rising from bottom edge for maximum text width",
+          "minimal-bubbles": "Borderless floating Messenger bubbles + cat avatar directly over feathered photo (no header/composer)"
+        }
+      },
+      "switch_theme": {
+        "open": "#open-theme-modal",
+        "categories": ["all", "sweet", "dark", "nature", "style"],
+        "options": {
+          "love": "Default authentic Meta Messenger Love floating 3D pink hearts (#f9025a)",
+          "sakura": "Blush cherry blossom petals + pink gradient bubbles",
+          "berry": "Berry magenta-to-purple gradient (sweet romantic)",
+          "candy": "Pastel cotton-candy pink-violet gradient",
+          "milk-tea": "Warm cozy cream & caramel boba tones",
+          "dark": "Authentic iOS Messenger Dark Mode (#7c3aed on obsidian)",
+          "astro": "Starry midnight navy cosmos with 4-point stars + indigo-violet gradient",
+          "lofi": "Rainy night Lo-Fi violet-rose chill dark mode",
+          "cyber-lavender": "Deep night violet + soft pastel lavender bubbles",
+          "midnight-ocean": "Vapor Blue dark navy + bright cyan gradient",
+          "cottagecore": "Cozy sage-cream botanical aesthetic",
+          "matcha": "Korean soft mint & matcha green",
+          "sunset": "Warm golden-peach sunset + coral-orange gradient",
+          "ocean": "Airy sky & ocean blue gradient",
+          "autumn": "Warm honey-amber maple leaves + terracotta",
+          "classic": "Classic Facebook Messenger blue #0084ff on clean white",
+          "tiedye": "Dreamy pastel Tie-Dye mesh + blue-to-pink gradient",
+          "monochrome": "Editorial black-and-white minimal chic"
+        }
+      }
+    },
+    "telemetryElement": "#result-stage",
+    "telemetryAttributes": [
+      "data-state", "data-theme", "data-template", "data-dimensions",
+      "data-message-count", "data-font-size", "data-chat-top-pct",
+      "data-chat-scale", "data-photo-loaded", "data-photo-cropped",
+      "data-photo-brightness", "data-photo-zoom", "data-fade-height",
+      "data-fade-softness", "data-filename"
+    ]
+  }
+  </script>
   <script type="module" src="./app.js"></script>
 </head>
 <body>
@@ -25,7 +134,7 @@
     </div>
   </header>
 
-  <main>
+  <main data-ai-app="meo-con-studio" data-ai-protocol="1.0" data-ai-manifest="#ai-agent-manifest">
     <div class="intro">
       <div>
         <p class="eyebrow">ẢNH 9:16 ORGANIC · 18 CHỦ ĐỀ · 5 TEMPLATE · NỮ GỬI → NAM NHẬN</p>
@@ -42,9 +151,9 @@
     <div class="workspace">
       <section class="editor-column" aria-label="Chọn template, chủ đề, ảnh và kịch bản">
         <!-- Compact Style Bar (opens clean Popups — zero clutter!) -->
-        <div class="panel compact-style-panel">
+        <div class="panel compact-style-panel" data-ai-section="style-pickers" data-ai-purpose="Choose 9:16 layout template (5 options) and Messenger color/wallpaper theme (18 options) via compact popups.">
           <div class="compact-triggers">
-            <button id="open-template-modal" class="selector-trigger" type="button" aria-haspopup="dialog">
+            <button id="open-template-modal" class="selector-trigger" type="button" aria-haspopup="dialog" data-ai-action="open-template-gallery" data-ai-intent="Change overall 9:16 layout between fade-card, full-glass, polaroid, split-sheet, or minimal-bubbles" aria-description="Mở popup chọn 5 template bố cục 9:16: Thẻ tan mờ, Kính mờ Full, Polaroid, Tờ đáy iOS, Thả nổi">
               <span id="current-template-thumb" class="tpl-icon tpl-fade"></span>
               <span class="trigger-text">
                 <small>Template khung</small>
@@ -53,7 +162,7 @@
               <span class="trigger-caret" aria-hidden="true">Đổi ▾</span>
             </button>
 
-            <button id="open-theme-modal" class="selector-trigger" type="button" aria-haspopup="dialog">
+            <button id="open-theme-modal" class="selector-trigger" type="button" aria-haspopup="dialog" data-ai-action="open-theme-gallery" data-ai-intent="Change Messenger chat theme, bubble colors, dark/light chrome, and lower backdrop color among 18 curated themes" aria-description="Mở popup chọn 18 chủ đề Messenger chia 4 nhóm Ngọt ngào, Đêm tối, Thiên nhiên, Phong cách">
               <span id="current-theme-swatch" class="theme-trigger-swatch"></span>
               <span class="trigger-text">
                 <small>Chủ đề (18 kiểu)</small>
@@ -72,7 +181,7 @@
         </div>
 
         <!-- Step 01: Photo & Fade Separator -->
-        <div class="panel photo-panel">
+        <div class="panel photo-panel" data-ai-section="photo-and-fade" data-ai-purpose="Upload couple/portrait photo, crop original photo non-destructively, adjust photo brightness/contrast/saturation/zoom/offset, and tune the clear-to-blur transition divider and lower backdrop.">
           <div class="section-title">
             <span class="step">01</span>
             <h2>Ảnh cặp đôi &amp; Phần mờ ngăn cách</h2>
@@ -91,9 +200,9 @@
           </label>
 
           <div class="photo-actions">
-            <button id="open-crop-modal" class="pill-action-btn" type="button" hidden>✂ Cắt ảnh gốc</button>
-            <button id="photo-clear" class="text-button" type="button" hidden>Xóa ảnh</button>
-            <button id="photo-recenter" class="text-button" type="button">Đặt lại vị trí</button>
+            <button id="open-crop-modal" class="pill-action-btn" type="button" hidden data-ai-action="open-photo-cropper" data-ai-intent="Open non-destructive cropper on original photo to trim unwanted edges or focus on faces" aria-description="Mở công cụ cắt ảnh gốc với 5 tỉ lệ Tự do, 4:3, 1:1, 4:5, 9:16">✂ Cắt ảnh gốc</button>
+            <button id="photo-clear" class="text-button" type="button" hidden data-ai-action="clear-photo">Xóa ảnh</button>
+            <button id="photo-recenter" class="text-button" type="button" data-ai-action="reset-photo-transform" aria-description="Đưa vị trí, phóng to và độ sáng ảnh về mặc định">Đặt lại vị trí</button>
             <span id="photo-meta" class="meta-text">Đang dùng nền mẫu dịu</span>
           </div>
 
@@ -104,8 +213,8 @@
                 <span class="slider-value"><span data-value-for="photoBrightness">100</span>%</span>
               </div>
               <div class="slider-row">
-                <input type="range" data-range-for="photoBrightness" min="40" max="160" step="1" value="100">
-                <input id="setting-photoBrightness" data-setting="photoBrightness" type="number" min="40" max="160" step="1" value="100">
+                <input type="range" data-range-for="photoBrightness" min="40" max="160" step="1" value="100" aria-label="Thanh kéo độ sáng ảnh người">
+                <input id="setting-photoBrightness" data-setting="photoBrightness" data-ai-intent="Brighten (>100) or darken (<100) the couple photo and atmospheric backdrop consistently" aria-description="Chỉnh sáng tối ảnh người từ 40% đến 160%, mặc định 100%" type="number" min="40" max="160" step="1" value="100">
               </div>
             </div>
 
@@ -115,8 +224,8 @@
                 <span class="slider-value"><span data-value-for="photoZoom">1.00</span>×</span>
               </div>
               <div class="slider-row">
-                <input type="range" data-range-for="photoZoom" min="0.5" max="3" step="0.02" value="1">
-                <input id="setting-photoZoom" data-setting="photoZoom" type="number" min="0.5" max="3" step="0.02" value="1">
+                <input type="range" data-range-for="photoZoom" min="0.5" max="3" step="0.02" value="1" aria-label="Thanh kéo phóng to thu nhỏ ảnh">
+                <input id="setting-photoZoom" data-setting="photoZoom" data-ai-intent="Scale photo zoom from 0.5x to 3.0x" aria-description="Phóng to hoặc thu nhỏ ảnh cặp đôi từ 0.5x đến 3x" type="number" min="0.5" max="3" step="0.02" value="1">
               </div>
             </div>
 
@@ -126,8 +235,8 @@
                 <span class="slider-value"><span data-value-for="photoFadeHeight">58</span>%</span>
               </div>
               <div class="slider-row">
-                <input type="range" data-range-for="photoFadeHeight" min="20" max="95" step="1" value="58">
-                <input id="setting-photoFadeHeight" data-setting="photoFadeHeight" type="number" min="20" max="95" step="1" value="58">
+                <input type="range" data-range-for="photoFadeHeight" min="20" max="95" step="1" value="58" aria-label="Thanh kéo vị trí ranh giới ảnh rõ">
+                <input id="setting-photoFadeHeight" data-setting="photoFadeHeight" data-ai-intent="Control vertical percentage where sharp photo ends and blends into lower backdrop" aria-description="Vị trí phần trăm chiều cao nơi ảnh rõ kết thúc và chuyển mờ (20-95%)" type="number" min="20" max="95" step="1" value="58">
               </div>
             </div>
 
@@ -137,8 +246,8 @@
                 <span class="slider-value"><span data-value-for="photoFadeSoftness">220</span>px</span>
               </div>
               <div class="slider-row">
-                <input type="range" data-range-for="photoFadeSoftness" min="0" max="650" step="10" value="220">
-                <input id="setting-photoFadeSoftness" data-setting="photoFadeSoftness" type="number" min="0" max="650" step="10" value="220">
+                <input type="range" data-range-for="photoFadeSoftness" min="0" max="650" step="10" value="220" aria-label="Thanh kéo độ dày dải mờ ngăn cách">
+                <input id="setting-photoFadeSoftness" data-setting="photoFadeSoftness" data-ai-intent="Adjust softness of blur separator between clear top photo and lower chat region (0px sharp, 220px natural, 450px+ dreamy)" aria-description="Độ rộng vùng chuyển mờ ngăn cách ảnh rõ và khung chat từ 0 đến 650px" type="number" min="0" max="650" step="10" value="220">
               </div>
             </div>
 
@@ -210,7 +319,7 @@
         </div>
 
         <!-- Step 02: Script & Main Chat Controls -->
-        <div class="panel script-panel">
+        <div class="panel script-panel" data-ai-section="script-and-chat" data-ai-purpose="Edit Nam/Nữ dialogue (auto-syncs live to preview on every keystroke), insert emojis/stickers for Windows keyboards, set receiver name/timestamp, and tune chat vertical position, scale, and font size.">
           <div class="section-title">
             <span class="step">02</span>
             <h2>Kịch bản Nam / Nữ &amp; Khung chat</h2>
@@ -229,10 +338,27 @@
           </div>
 
           <label class="sr-only" for="script">Kịch bản hội thoại Nam Nữ</label>
-          <textarea id="script" spellcheck="false" placeholder="Nữ: Anh ngủ chưa? Giải thích ngay cho em cái này!!&#10;Nam: Ủa khoan... em đọc lén điện thoại anh à? 😨"></textarea>
+          <textarea id="script" spellcheck="false" data-ai-action="edit-script" data-ai-intent="Enter Nam:/Nữ: lines; auto-updates live preview immediately without clicking Tạo ảnh. Lines containing only 1-3 emojis render as large bubble-free Messenger stickers." aria-description="Khung nhập kịch bản hội thoại Nữ:/Nam:. Thay đổi chữ sẽ tự cập nhật trực tiếp lên ảnh xem trước ngay lập tức." placeholder="Nữ: Anh ngủ chưa? Giải thích ngay cho em cái này!!&#10;Nam: Ủa khoan... em đọc lén điện thoại anh à? 😨"></textarea>
+
+          <!-- Windows-Friendly Emoji & Messenger Sticker Bar -->
+          <div id="sticker-bar" class="sticker-bar" data-ai-section="emoji-and-sticker-picker" data-ai-purpose="Insert emojis at cursor or append standalone large Messenger stickers into textarea#script (especially helpful on Windows keyboards without native sticker panels).">
+            <div class="sticker-bar-head">
+              <div id="sticker-tabs" class="sticker-tabs" role="tablist" aria-label="Nhóm emoji và sticker">
+                <button type="button" class="stk-tab active" data-stk-tab="love" aria-selected="true">Ngọt ngào</button>
+                <button type="button" class="stk-tab" data-stk-tab="funny" aria-selected="false">Hài / Dỗi</button>
+                <button type="button" class="stk-tab" data-stk-tab="cute" aria-selected="false">Mèo &amp; Cute</button>
+                <button type="button" class="stk-tab" data-stk-tab="big" aria-selected="false">Sticker lớn</button>
+              </div>
+              <select id="sticker-speaker-select" class="sticker-speaker-select" aria-label="Người gửi sticker lớn" title="Chọn người gửi khi bấm Sticker lớn" hidden>
+                <option value="Nữ">Nữ gửi</option>
+                <option value="Nam">Nam gửi</option>
+              </select>
+            </div>
+            <div id="sticker-grid" class="sticker-grid" role="group" aria-label="Danh sách emoji và sticker bấm để chèn"></div>
+          </div>
 
           <div class="editor-note">
-            <span>Tự động cập nhật chữ lên ảnh ngay khi gõ · Bắt đầu bằng <code>Nữ:</code> hoặc <code>Nam:</code>.</span>
+            <span>Tự động cập nhật chữ lên ảnh ngay khi gõ · Bấm emoji để chèn tại con trỏ.</span>
             <kbd>⌘ Enter</kbd>
           </div>
 
@@ -286,7 +412,7 @@
         </div>
 
         <!-- Step 03: Full Studio Customization -->
-        <div class="panel avatar-panel">
+        <div class="panel avatar-panel" data-ai-section="advanced-customization" data-ai-purpose="Change cat avatar or chat wallpaper, toggle Messenger header/active-dot/composer/seen/dark-chrome, and fine-tune card dimensions, shadows, bubble geometry, typography, and 5 color slots.">
           <div class="section-title">
             <span class="step">03</span>
             <h2>Tùy chỉnh toàn diện khung chat</h2>
@@ -474,7 +600,7 @@
       </section>
 
       <!-- Right Column: Interactive Single Final 9:16 Output -->
-      <section class="preview-column" aria-label="Ảnh thành phẩm 9:16">
+      <section class="preview-column" aria-label="Ảnh thành phẩm 9:16" data-ai-section="preview-and-export" data-ai-purpose="Interactive 9:16 live canvas (drag photo 2D, drag chat vertically auto-centered, scroll to zoom), quick +/- zoom buttons, live data-* telemetry on #result-stage, and direct PNG download link a#download-png.">
         <div class="preview-toolbar">
           <div>
             <div class="section-title">
@@ -484,7 +610,7 @@
             </div>
             <p id="preview-summary" class="muted">Nắm kéo trực tiếp ảnh phía trên hoặc khung chat lên/xuống (tự canh giữa).</p>
           </div>
-          <a id="download-png" class="dark-button disabled" aria-disabled="true" download="meo-con-studio-card.png" href="#">
+          <a id="download-png" class="dark-button disabled" aria-disabled="true" download="meo-con-studio-card.png" href="#" data-ai-action="download-final-png" data-ai-intent="Download the exact rendered 1080x1920 (or 2x 2160x3840) organic PNG file" aria-description="Tải file ảnh PNG thành phẩm 9:16 sắc nét không watermark">
             <span aria-hidden="true">↓</span> Tải PNG
           </a>
         </div>

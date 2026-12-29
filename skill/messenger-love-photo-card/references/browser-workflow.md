@@ -7,6 +7,30 @@
 
 ---
 
+## AI-Native Control Protocol (`meo-con-studio-ai/1.0`)
+
+The live page embeds a structured AI Control Protocol so any Antigravity / browser agent immediately understands **where to go, what each control changes, and how to satisfy user intent**:
+- **Manifest JSON:** `script#ai-agent-manifest` (contains `workflow`, `intentPlaybook`, all 18 themes & 5 templates with mood/use-case descriptions, and `telemetryAttributes`).
+- **Semantic DOM & A11y hints:** Every panel has `data-ai-section` + `data-ai-purpose`; key interactive elements carry `data-ai-action`, `data-ai-intent`, and `aria-description`.
+- **Live Render Telemetry on `#result-stage`:** `data-state`, `data-theme`, `data-template`, `data-dimensions`, `data-message-count`, `data-font-size`, `data-chat-top-pct`, `data-chat-scale`, `data-photo-loaded`, `data-photo-cropped`, `data-photo-brightness`, `data-photo-zoom`, `data-fade-height`, `data-fade-softness`, `data-filename`.
+- **Optional JS Bridge (when available):** `window.MeoConStudioAI.{getManifest, getState, setTheme, setTemplate, applySettings, setScript, insertEmoji, insertBigSticker}`.
+
+### User Goal → Exact Web Action Playbook
+
+| User Intent (Natural Language) | Exact Controls & Recommended Values |
+|---|---|
+| *"Ảnh tối quá / sáng quá / nhợt nhạt"* | `input#setting-photoBrightness` (`108–122` brighter, `75–90` darker); open `details#photo-more-details` for `input#setting-photoContrast` & `input#setting-photoSaturation` |
+| *"Cắt bớt viền / cắt bỏ khung cũ / tập trung vào mặt"* | Click `#open-crop-modal` → choose `#crop-ratios [data-ratio="4:3\|1:1\|4:5\|9:16\|free"]` → drag `#crop-canvas` → click `#apply-crop` |
+| *"Chỉnh phần mờ ngăn cách ảnh với khung chat mềm/sắc hơn"* | `input#setting-photoFadeHeight` (`20–95%`, default `58`), `input#setting-photoFadeSoftness` (`0px` sharp, `220px` natural, `380–520px` dreamy), `input#setting-backdropBlur` (`0–120px`), `input#setting-backdropTintOpacity` (`0–100%`) |
+| *"Khung chat che mặt / đẩy chat thấp xuống / phóng to thu nhỏ"* | `input#setting-chatTopPercent` (`44–56` pushes lower, horizontally always auto-centered), `input#setting-chatScale` (`0.6–1.2` or `#chat-zoom-out`/`#chat-zoom-in`), `input#setting-photoZoom` (`0.5–3.0` or `#photo-zoom-out`/`#photo-zoom-in`), `input#setting-photoY` (negative lifts faces up) |
+| *"Chữ to/nhỏ/đậm hơn / đổi tỉ lệ chữ Anh yêu"* | `input#setting-fontSize` (`22–64`, default `38`), `select#setting-fontWeight` (`400\|500\|600` in `#bubble-details`), `input#setting-headerScale` (`0.7–1.4` in `#card-details`), `input#setting-cardWidth` (`680–1060` in `#card-details`) |
+| *"Đổi vibe / chủ đề tối, lãng mạn, chill, tối giản"* | Click `#open-theme-modal` → click `#theme-modal [data-theme="<id>"]` (`love`, `sakura`, `berry`, `candy`, `milk-tea`, `dark`, `astro`, `lofi`, `cyber-lavender`, `midnight-ocean`, `cottagecore`, `matcha`, `sunset`, `ocean`, `autumn`, `classic`, `tiedye`, `monochrome`) |
+| *"Đổi kiểu bố cục Polaroid / ảnh full kính mờ / tờ đáy / thả nổi"* | Click `#open-template-modal` → click `#template-modal [data-template="<id>"]` (`fade-card`, `full-glass`, `polaroid`, `split-sheet`, `minimal-bubbles`); edit `input#setting-polaroidCaption` for Polaroid |
+| *"Thêm emoji / thả sticker to kiểu Messenger"* | Click `#sticker-tabs [data-stk-tab="love\|funny\|cute\|big"]` → click `#sticker-bar [data-insert-emoji]` (inserts at cursor) or `[data-insert-sticker]` (appends standalone large bubble-free Messenger sticker turn using `#sticker-speaker-select`) |
+| *"Xuất ảnh siêu nét 2×"* | Open `details#advanced-details` → set `select#setting-scale` to `"2"` (`2160×3840`) → click `a#download-png` |
+
+---
+
 ## Stable DOM Selectors
 
 | Control | Selector | Default / Notes |
@@ -26,7 +50,8 @@
 | Lower backdrop blur (px) | `input#setting-backdropBlur` | Default `68` (`0`–`120`) |
 | Lower color veil opacity (%) | `input#setting-backdropTintOpacity` | Default `85` (`0`–`100`) |
 | Backdrop gradient style & custom color | `select#setting-backdropStyle`, `input#setting-backdropColor` | `love-pink` (default), `photo-blur`, `warm-peach`, `custom` |
-| Dialogue script textarea | `textarea#script` | Exact `Nữ:` / `Nam:` lines |
+| Dialogue script textarea | `textarea#script` | Exact `Nữ:` / `Nam:` lines (auto-updates preview live on every keystroke; 1–3 emoji-only lines render as large bubble-free stickers) |
+| Windows Emoji & Sticker bar | `#sticker-bar`, `#sticker-tabs [data-stk-tab="love\|funny\|cute\|big"]`, `[data-insert-emoji]`, `[data-insert-sticker]`, `#sticker-speaker-select` | 1-click insert emoji at cursor or append standalone large Messenger sticker turn |
 | Receiver name / status | `input#setting-receiverName`, `input#setting-receiverStatus` | Default `Anh yêu ❤️` / `Đang hoạt động` |
 | Timestamp | `input#setting-chatTime` | Default `Hôm qua 22:15` (clear to hide) |
 | Chat vertical position (%) | `input#setting-chatTopPercent` | Default `42` (`2`–`78`; always auto-centered horizontally; also vertically draggable on `#phone-frame`) |
@@ -40,7 +65,7 @@
 | Header / Active Dot / Composer / Seen toggles | `input#setting-showHeader`, `input#setting-showActiveDot`, `input#setting-showComposer`, `input#setting-showSeen` | All checked by default |
 | Receiver cat avatar & Chat wallpaper | `input#avatar-upload`, `input#wallpaper-upload` | Keep default cat & Meta Love wallpaper unless user asks to change |
 | Interactive preview canvas | `#phone-frame` / `canvas#live-canvas` | Drag photo freely; drag chat card up/down (auto-centered); scroll wheel zooms hovered element |
-| Generate button | `button#generate` | Wait for `#result-stage[data-state="ready"]` |
+| Generate button (`Tạo ảnh`) | `button#generate` | Optional strict validate/regenerate; preview already auto-syncs live when editing |
 | Render state container | `#result-stage` | `data-state="ready"`, `data-dimensions`, `data-filename` |
 | PNG download link | `a#download-png` | Direct `blob:` PNG download to `browser_sandbox/downloads/` |
 | Output summary labels | `#output-dimensions`, `#output-meta` | Verify exact output size, font size, and chat `%` |

@@ -40,6 +40,7 @@ Turn **2 inputs** (**1 real couple/portrait photo** + **1 `Nữ:` / `Nam:` dialo
   - **`Nam:` (Receiver — LEFT):** Blush-white `#fff5f5`, dark text `#080809`, bunny-eared cat avatar (`avatar-cat.jpg`) on the left.
 - **Authentic Messenger Love Look:** Real Meta floating-hearts wallpaper, frosted header (`Anh yêu ❤️` / `Đang hoạt động` / phone + video icons), clean `"Hôm qua 22:15"` timestamp, authentic composer bar (`Nhắn tin` + heart).
 - **Mobile-First Readability & Real Messenger Ratio:** `38px` message font balanced with `~40px` Semibold header name (`Anh yêu ❤️`), `1004px` card width, chat card placed in the lower region (`42%` default, auto-centered horizontally), top photo smoothly feathered into pastel rose.
+- **AI-Native Control Protocol (`meo-con-studio-ai/1.0`):** The global web embeds a full machine-readable manifest (`script#ai-agent-manifest`), semantic `data-ai-section` / `data-ai-action` / `data-ai-intent` / `aria-description` hints on controls, live state telemetry on `#result-stage[data-*]`, and `window.MeoConStudioAI`. Always translate the user's goal (brighter photo, crop edges, softer/sharper fade divider, lower/smaller chat, dark/sweet/nature vibe, Polaroid/full-glass/sheet/floating-bubbles layout, stickers/emojis) into the matching web parameters instead of sticking rigidly to defaults.
 - **Independent Channel:** Do **not** invoke video/CapCut/MP3 pipelines or modify any other installed skills.
 
 ---
@@ -65,10 +66,10 @@ Turn **2 inputs** (**1 real couple/portrait photo** + **1 `Nữ:` / `Nam:` dialo
 3. Required browser actions:
    - Wait for `#result-stage[data-state="ready"]`.
    - Upload `input_photo.<ext>` into `input#photo-upload` via `setInputFiles`, then wait for `#photo-status[data-has-photo="true"]`.
-   - Replace `textarea#script` verbatim with the prepared `Nữ:` / `Nam:` script.
-   - Apply only the explicit overrides requested by the user (if any). Do **not** replace the default cat avatar or Messenger Love colors unless asked.
-   - Click `button#generate`, wait for `#result-stage[data-state="ready"]`.
-   - Click `a#download-png` to download the final `1080×1920` PNG into `browser_sandbox/downloads/`.
+   - If the user's photo has unwanted edges/overlays or needs reframing, open `#open-crop-modal`, pick a ratio (`free`, `4:3`, `1:1`, `4:5`, `9:16`), drag `#crop-canvas`, and click `#apply-crop`.
+   - Replace `textarea#script` verbatim with the prepared `Nữ:` / `Nam:` script (updates preview automatically on every change; standalone 1–3 emoji lines render as large bubble-free Messenger stickers, and `#sticker-bar` provides quick Windows-friendly emoji/sticker insertion).
+   - Map user styling goals to the web's semantic controls (see [references/browser-workflow.md](./references/browser-workflow.md) and `script#ai-agent-manifest` on the page): template popup (`#open-template-modal`), 18-theme popup (`#open-theme-modal`), brightness/contrast/saturation, fade divider height & softness, photo/chat zoom & vertical placement, typography, colors, or `2×` export. Do **not** replace the default cat avatar unless asked.
+   - Wait for `#result-stage[data-state="ready"]` (or click `button#generate` labeled `Tạo ảnh` to force strict validation), inspect `#result-stage` telemetry attributes (`data-theme`, `data-template`, `data-chat-top-pct`, `data-font-size`, `data-photo-brightness`, `data-photo-cropped`), then click `a#download-png` to download the final PNG into `browser_sandbox/downloads/`.
 4. **Prohibited:** Never use an AI image generator to draw fake Messenger UI or bake text. Always export directly from the global web app's deterministic Canvas 2D renderer.
 
 ### Step 3: Save Output & Mandatory Visual QC (`read_file`)

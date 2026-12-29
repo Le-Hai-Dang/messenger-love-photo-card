@@ -516,6 +516,35 @@ Nam: Dạ báo cáo nóc nhà, 9h30 anh có mặt trước cửa kèm ly trà s�
 Nữ: 9h31 là ra ghế sofa ngủ với muỗi nha anh
 Nam: 9h15 anh đứng đợi sẵn ở cổng luôn cho chắc kèo ❤️`;
 
+const STICKER_PACKS = {
+  love: [
+    "❤️", "🥰", "🥺", "😘", "😍", "💕", "💖", "🫶",
+    "🤭", "😳", "💋", "🌹", "💓", "🥹", "🤗", "💘"
+  ],
+  funny: [
+    "😂", "🤣", "😭", "😤", "🙄", "😏", "👀", "😨",
+    "😱", "🤨", "🤡", "💀", "😒", "😮‍💨", "🫠", "🤯"
+  ],
+  cute: [
+    "🐱", "🐾", "🎀", "🍓", "🧋", "🍰", "✨", "🌙",
+    "⭐", "🔥", "💯", "👌", "🎉", "🧸", "🦋", "🌸"
+  ],
+  big: [
+    { emoji: "❤️", label: "Tim to" },
+    { emoji: "🥺", label: "Nũng nịu" },
+    { emoji: "😭", label: "Khóc lóc" },
+    { emoji: "😤", label: "Giận dỗi" },
+    { emoji: "🥰", label: "Yêu lắm" },
+    { emoji: "🫶", label: "Thả tim" },
+    { emoji: "🤣", label: "Cười xỉu" },
+    { emoji: "😘", label: "Hôn cái" },
+    { emoji: "😨", label: "Hoảng hốt" },
+    { emoji: "🐱", label: "Mèo con" },
+    { emoji: "🧋", label: "Trà sữa" },
+    { emoji: "🌹", label: "Tặng hoa" }
+  ]
+};
+
 const graphemeSegmenter = new Intl.Segmenter("vi", { granularity: "grapheme" });
 
 const $ = (id) => document.getElementById(id);
@@ -523,6 +552,9 @@ const $ = (id) => document.getElementById(id);
 const els = {
   script: $("script"),
   scriptCount: $("script-count"),
+  stickerTabs: $("sticker-tabs"),
+  stickerGrid: $("sticker-grid"),
+  stickerSpeakerSelect: $("sticker-speaker-select"),
   openTemplateModal: $("open-template-modal"),
   openThemeModal: $("open-theme-modal"),
   currentTemplateThumb: $("current-template-thumb"),
@@ -597,6 +629,8 @@ let assets = {
 let customAvatarDataUrl = null;
 let customWallpaperDataUrl = null;
 let activeThemeCategory = "all";
+let activeStickerTab = "love";
+let lastFocusedTextTarget = null;
 let currentPhotoName = "";
 let currentPhotoObjectUrl = null;
 let currentCroppedBlobUrl = null;
@@ -1237,6 +1271,16 @@ function drawBackdropAndPhoto(ctx, photo, cfg) {
   }
 }
 
+function isEmojiOnlyMessage(text) {
+  const trimmed = text.trim();
+  if (!trimmed || trimmed.includes("\n")) return false;
+  const segments = [...graphemeSegmenter.segment(trimmed)]
+    .map((s) => s.segment)
+    .filter((s) => s.trim().length > 0);
+  if (segments.length < 1 || segments.length > 3) return false;
+  return segments.every((seg) => /\p{Extended_Pictographic}/u.test(seg));
+}
+
 function measureChatLayout(messages, cfg, density = 1) {
   const measureCanvas = document.createElement("canvas");
   const mctx = measureCanvas.getContext("2d");
@@ -1294,13 +1338,29 @@ function measureChatLayout(messages, cfg, density = 1) {
     }
 
     const maxBubbleW = isSender ? maxSenderW : maxReceiverW;
-    const lines = wrapText(msg.text, maxBubbleW - padX * 2, measure);
-    const widestLine = Math.max(...lines.map((l) => measure(l)), fontSize * 0.8);
-    const hasWrapped = msg.text.split("\n").some((p) => measure(p) > maxBubbleW - padX * 2);
-    const bubbleW = hasWrapped
-      ? maxBubbleW
-      : Math.min(maxBubbleW, Math.max(bubbleRadius * 2, Math.ceil(widestLine) + padX * 2));
-    const bubbleH = lines.length * lineHeight + padY * 2;
+    const emojiSticker = isEmojiOnlyMessage(msg.text);
+    let lines;
+    let bubbleW;
+    let bubbleH;
+    let stickerFontSize = null;
+
+    if (emojiSticker) {
+      lines = [msg.text.trim()];
+      stickerFontSize = Math.round(fontSize * 1.92);
+      setFont(mctx, stickerFontSize, 400);
+      const measured = Math.ceil(mctx.measureText(lines[0]).width);
+      setFont(mctx, fontSize, cfg.fontWeight);
+      bubbleW = Math.min(maxBubbleW, measured + Math.round(12 * uiScale));
+      bubbleH = Math.round(stickerFontSize * 1.12);
+    } else {
+      lines = wrapText(msg.text, maxBubbleW - padX * 2, measure);
+      const widestLine = Math.max(...lines.map((l) => measure(l)), fontSize * 0.8);
+      const hasWrapped = msg.text.split("\n").some((p) => measure(p) > maxBubbleW - padX * 2);
+      bubbleW = hasWrapped
+        ? maxBubbleW
+        : Math.min(maxBubbleW, Math.max(bubbleRadius * 2, Math.ceil(widestLine) + padX * 2));
+      bubbleH = lines.length * lineHeight + padY * 2;
+    }
     const rowH = Math.max(bubbleH, !isSender && !nextSame ? avatarSize : 0);
 
     const bubbleX = isSender
@@ -1337,6 +1397,8 @@ function measureChatLayout(messages, cfg, density = 1) {
     items.push({
       msg,
       isSender,
+      emojiSticker,
+      stickerFontSize,
       lines,
       bubble: { x: bubbleX, y: bubbleY, w: bubbleW, h: bubbleH, radii },
       avatar
@@ -1712,23 +1774,25 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
   for (const item of layout.items) {
     const bx = cardX + item.bubble.x;
     const by = cardY + item.bubble.y;
-    ctx.save();
-    if (isBubblesOnly) {
-      ctx.shadowColor = "rgba(30, 12, 24, 0.22)";
-      ctx.shadowBlur = 18;
-      ctx.shadowOffsetY = 6;
-    }
-    drawRoundedRectPath(ctx, bx, by, item.bubble.w, item.bubble.h, item.bubble.radii);
-    ctx.fillStyle = item.isSender
-      ? getSenderBubbleFill(ctx, bx, by, item.bubble.w, item.bubble.h, cfg)
-      : cfg.receiverColor;
-    ctx.fill();
-    ctx.restore();
+    if (!item.emojiSticker) {
+      ctx.save();
+      if (isBubblesOnly) {
+        ctx.shadowColor = "rgba(30, 12, 24, 0.22)";
+        ctx.shadowBlur = 18;
+        ctx.shadowOffsetY = 6;
+      }
+      drawRoundedRectPath(ctx, bx, by, item.bubble.w, item.bubble.h, item.bubble.radii);
+      ctx.fillStyle = item.isSender
+        ? getSenderBubbleFill(ctx, bx, by, item.bubble.w, item.bubble.h, cfg)
+        : cfg.receiverColor;
+      ctx.fill();
+      ctx.restore();
 
-    if (!item.isSender && !cfg.darkChrome) {
-      ctx.strokeStyle = "rgba(200, 175, 190, 0.26)";
-      ctx.lineWidth = 1;
-      ctx.stroke();
+      if (!item.isSender && !cfg.darkChrome) {
+        ctx.strokeStyle = "rgba(200, 175, 190, 0.26)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
     }
 
     if (item.avatar) {
@@ -1748,6 +1812,20 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
     }
   }
 
+  // Draw standalone large Messenger emoji stickers directly on main canvas for full crisp color emoji rendering
+  for (const item of layout.items) {
+    if (!item.emojiSticker) continue;
+    ctx.save();
+    setFont(ctx, item.stickerFontSize, 400);
+    ctx.textBaseline = "middle";
+    ctx.fillText(
+      item.lines[0],
+      cardX + item.bubble.x + Math.round(4 * layout.uiScale),
+      cardY + item.bubble.y + item.bubble.h * 0.54
+    );
+    ctx.restore();
+  }
+
   if (fastMode || cfg.strokeReduction <= 0) {
     ctx.save();
     setFont(ctx, layout.fontSize, cfg.fontWeight);
@@ -1756,6 +1834,7 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
     const descent = metrics.fontBoundingBoxDescent ?? layout.fontSize * 0.24;
     const baselineShift = (layout.lineHeight - ascent - descent) / 2 + ascent;
     for (const item of layout.items) {
+      if (item.emojiSticker) continue;
       ctx.fillStyle = item.isSender ? cfg.senderText : cfg.receiverText;
       item.lines.forEach((line, lineIdx) => {
         const tx = cardX + item.bubble.x + layout.padX;
@@ -1778,6 +1857,7 @@ function drawCardScene(targetCanvas, messages, cfg, renderScale = 1, fastMode = 
     const baselineShift = (layout.lineHeight - ascent - descent) / 2 + ascent;
 
     for (const item of layout.items) {
+      if (item.emojiSticker) continue;
       tctx.fillStyle = item.isSender ? cfg.senderText : cfg.receiverText;
       item.lines.forEach((line, lineIdx) => {
         const tx = item.bubble.x + layout.padX;
@@ -2158,6 +2238,16 @@ async function generate({ strict = false, silent = false } = {}) {
     els.resultStage.dataset.filename = filename;
     els.resultStage.dataset.theme = settings.theme;
     els.resultStage.dataset.template = settings.template;
+    els.resultStage.dataset.messageCount = String(messages.length);
+    els.resultStage.dataset.fontSize = String(Math.round(layout.fontSize));
+    els.resultStage.dataset.chatTopPct = String(actualPct);
+    els.resultStage.dataset.chatScale = String(settings.chatScale);
+    els.resultStage.dataset.photoLoaded = String(Boolean(assets.photo));
+    els.resultStage.dataset.photoCropped = String(Boolean(currentCroppedBlobUrl));
+    els.resultStage.dataset.photoBrightness = String(settings.photoBrightness);
+    els.resultStage.dataset.photoZoom = String(settings.photoZoom);
+    els.resultStage.dataset.fadeHeight = String(settings.photoFadeHeight);
+    els.resultStage.dataset.fadeSoftness = String(settings.photoFadeSoftness);
     saveDraft();
   } catch (err) {
     els.resultStage.dataset.state = "error";
@@ -2963,6 +3053,156 @@ function bindEvents() {
 
   bindPreviewDrag();
   bindCropEvents();
+  bindStickerBar();
+  exposeAIProtocol();
+}
+
+/* ======================== WINDOWS EMOJI & STICKER BAR ======================== */
+
+function insertEmojiAtCursor(emoji) {
+  const target = lastFocusedTextTarget || els.script;
+  const start = target.selectionStart ?? target.value.length;
+  const end = target.selectionEnd ?? target.value.length;
+  const before = target.value.slice(0, start);
+  const after = target.value.slice(end);
+  target.value = before + emoji + after;
+  const nextPos = start + emoji.length;
+  target.focus();
+  try {
+    target.setSelectionRange(nextPos, nextPos);
+  } catch {
+    // Some input types don't support setSelectionRange
+  }
+  scheduleGenerate();
+}
+
+function appendBigStickerTurn(emoji, speakerOverride) {
+  const speaker = speakerOverride || els.stickerSpeakerSelect.value || "Nữ";
+  const current = els.script.value.replace(/\s+$/g, "");
+  els.script.value = current ? `${current}\n${speaker}: ${emoji}` : `${speaker}: ${emoji}`;
+  els.script.scrollTop = els.script.scrollHeight;
+  scheduleGenerate();
+}
+
+function renderStickerBar() {
+  const isBig = activeStickerTab === "big";
+  els.stickerGrid.classList.toggle("big-mode", isBig);
+  els.stickerSpeakerSelect.hidden = !isBig;
+  els.stickerGrid.replaceChildren();
+
+  const frag = document.createDocumentFragment();
+  const items = STICKER_PACKS[activeStickerTab] ?? STICKER_PACKS.love;
+
+  if (isBig) {
+    for (const item of items) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sticker-btn big-sticker";
+      btn.dataset.insertSticker = item.emoji;
+      btn.dataset.aiAction = "insert-sticker-turn";
+      btn.setAttribute("aria-label", `Gửi sticker lớn ${item.label} (${item.emoji})`);
+      btn.title = `Thêm 1 lượt sticker lớn: ${item.label}`;
+      btn.innerHTML = `<span>${item.emoji}</span><small>${item.label}</small>`;
+      btn.addEventListener("click", () => appendBigStickerTurn(item.emoji));
+      frag.append(btn);
+    }
+  } else {
+    for (const emoji of items) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sticker-btn";
+      btn.dataset.insertEmoji = emoji;
+      btn.dataset.aiAction = "insert-emoji";
+      btn.setAttribute("aria-label", `Chèn emoji ${emoji}`);
+      btn.title = `Bấm để chèn ${emoji} vào vị trí con trỏ`;
+      btn.textContent = emoji;
+      btn.addEventListener("click", () => insertEmojiAtCursor(emoji));
+      frag.append(btn);
+    }
+  }
+
+  els.stickerGrid.append(frag);
+}
+
+function bindStickerBar() {
+  for (const field of [els.script, $("setting-receiverName"), $("setting-polaroidCaption")]) {
+    if (!field) continue;
+    field.addEventListener("focus", () => {
+      lastFocusedTextTarget = field;
+    });
+  }
+
+  for (const tab of els.stickerTabs.querySelectorAll("[data-stk-tab]")) {
+    tab.addEventListener("click", () => {
+      activeStickerTab = tab.dataset.stkTab;
+      for (const t of els.stickerTabs.querySelectorAll("[data-stk-tab]")) {
+        const active = t === tab;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
+      }
+      renderStickerBar();
+    });
+  }
+
+  renderStickerBar();
+}
+
+/* ======================== AI AGENT PROTOCOL BRIDGE ======================== */
+
+function exposeAIProtocol() {
+  window.MeoConStudioAI = {
+    protocol: "meo-con-studio-ai/1.0",
+    getManifest() {
+      const node = $("ai-agent-manifest");
+      return node ? JSON.parse(node.textContent) : null;
+    },
+    getState() {
+      return {
+        settings: { ...settings },
+        script: els.script.value,
+        hasPhoto: Boolean(assets.photo),
+        isPhotoCropped: Boolean(currentCroppedBlobUrl),
+        cardRect: { ...lastCardRect },
+        telemetry: { ...els.resultStage.dataset }
+      };
+    },
+    async setTheme(themeId) {
+      if (!(themeId in THEMES)) throw new Error(`Unknown theme: ${themeId}`);
+      applyTheme(themeId);
+      return this.getState();
+    },
+    async setTemplate(templateId) {
+      if (!(templateId in TEMPLATES)) throw new Error(`Unknown template: ${templateId}`);
+      applyTemplate(templateId);
+      return this.getState();
+    },
+    async applySettings(patch = {}) {
+      for (const [k, v] of Object.entries(patch)) {
+        if (k === "theme" && v in THEMES) {
+          applyTheme(v);
+        } else if (k === "template" && v in TEMPLATES) {
+          applyTemplate(v);
+        } else if (k in DEFAULT_SETTINGS) {
+          settings[k] = v;
+        }
+      }
+      syncSettingsToDOM();
+      await generate({ strict: false, silent: true });
+      return this.getState();
+    },
+    async setScript(text) {
+      els.script.value = String(text ?? "");
+      updateScriptCount();
+      await generate({ strict: false, silent: true });
+      return this.getState();
+    },
+    insertEmoji(emoji) {
+      insertEmojiAtCursor(emoji);
+    },
+    insertBigSticker(emoji, speaker = "Nữ") {
+      appendBigStickerTurn(emoji, speaker);
+    }
+  };
 }
 
 async function init() {

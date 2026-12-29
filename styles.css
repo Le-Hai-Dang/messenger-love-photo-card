@@ -987,6 +987,106 @@ textarea::placeholder {
   color: #b59ea9;
 }
 
+.sticker-bar {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #faf5f8;
+  border: 1px solid #ede2e8;
+}
+
+.sticker-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sticker-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.stk-tab {
+  border: 1px solid #e7d9e1;
+  background: #fff;
+  color: #745b6a;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.stk-tab:hover {
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+.stk-tab.active {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: #fff;
+}
+
+.sticker-speaker-select {
+  height: 25px;
+  border: 1px solid #e2cdd9;
+  border-radius: 7px;
+  background: #fff;
+  color: #5b3b4c;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 0 6px;
+}
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.sticker-grid.big-mode {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sticker-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 36px;
+  padding: 4px 2px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: #fff;
+  font-size: 20px;
+  line-height: 1.1;
+  transition: transform 0.12s, background 0.12s, border-color 0.12s;
+}
+
+.sticker-btn:hover {
+  transform: scale(1.08);
+  background: #fff0f6;
+  border-color: #efb8d0;
+}
+
+.sticker-btn.big-sticker {
+  min-height: 52px;
+  font-size: 26px;
+  border: 1px solid #efe3ea;
+}
+
+.sticker-btn.big-sticker small {
+  font-size: 9px;
+  font-weight: 600;
+  color: #8f7483;
+  line-height: 1;
+}
+
 .editor-note {
   display: flex;
   justify-content: space-between;
