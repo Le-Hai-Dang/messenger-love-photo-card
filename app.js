@@ -708,12 +708,50 @@ const ALL_IMAGE_STICKERS = new Map(
     )
 );
 
-const INLINE_EMOJIS = [
-  "❤️", "🥰", "🥺", "😘", "😍", "💕", "💖", "🫶",
-  "🤭", "😳", "💋", "🌹", "🥹", "🤗", "💘", "💓",
-  "😂", "🤣", "😭", "😤", "🙄", "😏", "👀", "😨",
-  "😱", "🤨", "🤡", "🫠", "🐱", "🐾", "🧋", "✨"
+const INLINE_EMOJI_CATALOG = [
+  { emoji: "❤️", label: "Tim đỏ", emotions: ["love"], keywords: ["yêu", "thương", "nhớ", "nhứt"], useWhen: "Chèn tim đỏ ngọt ngào cuối câu yêu thương" },
+  { emoji: "🥰", label: "Yêu quá", emotions: ["love", "hug_comfort"], keywords: ["yêu anh", "yêu em", "cưng", "ngọt", "thương"], useWhen: "Biểu cảm ngập tràn hạnh phúc, yêu thương" },
+  { emoji: "🥺", label: "Long lanh", emotions: ["plead_apology", "love"], keywords: ["xin lỗi", "nũng", "ủa vậy hả", "thôi nha", "báo cáo", "nóc nhà"], useWhen: "Mắt long lanh nũng nịu, xin tha lỗi hoặc làm hòa" },
+  { emoji: "🥹", label: "Cảm động", emotions: ["plead_apology", "hug_comfort", "gift_celebrate"], keywords: ["cảm động", "thương", "kỷ niệm", "bất ngờ", "coi như"], useWhen: "Rưng rưng cảm động trước sự quan tâm của người yêu" },
+  { emoji: "😘", label: "Hôn gió", emotions: ["kiss_flirt", "love"], keywords: ["hôn", "hun", "thơm", "ngủ ngon", "yêu"], useWhen: "Gửi nụ hôn gió thả thính hoặc kết thúc ngọt ngào" },
+  { emoji: "😍", label: "Mắt tim", emotions: ["love", "gift_celebrate"], keywords: ["mê", "nhẫn", "quà", "đẹp", "bánh kem"], useWhen: "Mê mẩn, thích thú trước quà tặng hoặc lời khen" },
+  { emoji: "🫶", label: "Bắn tim", emotions: ["love", "hug_comfort"], keywords: ["yêu anh", "yêu em", "cảm ơn", "chắc kèo", "hòa"], useWhen: "Thả tim hai tay ấm áp, làm hòa đáng yêu" },
+  { emoji: "💕", label: "Tim đôi", emotions: ["love"], keywords: ["yêu", "đôi", "kỷ niệm", "cặp"], useWhen: "Hai trái tim lãng mạn cho cặp đôi" },
+  { emoji: "💖", label: "Tim sáng", emotions: ["love", "gift_celebrate"], keywords: ["lấp lánh", "kỷ niệm", "nhẫn", "yêu"], useWhen: "Trái tim lấp lánh dịp đặc biệt" },
+  { emoji: "🤗", label: "Ôm cái", emotions: ["hug_comfort", "love"], keywords: ["ôm", "an ủi", "đừng buồn", "về"], useWhen: "Ôm vỗ về, làm lành ấm áp" },
+  { emoji: "😳", label: "Ngại quá", emotions: ["plead_apology", "shock_confused"], keywords: ["ngại", "ủa vậy hả", "lỡ", "coi như"], useWhen: "Đỏ mặt ngại ngùng khi lỡ hiểu lầm hoặc được khen" },
+  { emoji: "🤭", label: "Che miệng", emotions: ["laugh_tease", "kiss_flirt"], keywords: ["lộ", "bí mật", "trêu", "hihi"], useWhen: "Cười khúc khích tinh nghịch hoặc lỡ nói hớ" },
+  { emoji: "💋", label: "Nụ hôn", emotions: ["kiss_flirt"], keywords: ["hôn", "thơm", "chụt"], useWhen: "Dấu hôn thả thính ngọt lịm" },
+  { emoji: "🌹", label: "Hoa hồng", emotions: ["gift_celebrate", "love"], keywords: ["hoa", "kỷ niệm", "tặng", "lãng mạn"], useWhen: "Tặng hoa dỗ dành hoặc dịp kỷ niệm" },
+  { emoji: "💘", label: "Trúng tim", emotions: ["love", "kiss_flirt"], keywords: ["mê", "thính", "yêu"], useWhen: "Trúng tiếng sét ái tình" },
+  { emoji: "💓", label: "Đập tim", emotions: ["love", "shock_confused"], keywords: ["hồi hộp", "run", "nhớ"], useWhen: "Tim đập thình thịch vì hồi hộp hoặc rung động" },
+  { emoji: "😂", label: "Cười xỉu", emotions: ["laugh_tease"], keywords: ["haha", "cười", "hài", "xỉu"], useWhen: "Cười ra nước mắt trước câu nói tấu hài" },
+  { emoji: "🤣", label: "Cười lăn", emotions: ["laugh_tease"], keywords: ["kkk", "cười lăn", "bó tay", "hài"], useWhen: "Cười lăn lộn cực mạnh" },
+  { emoji: "😭", label: "Khóc hu hu", emotions: ["cry_drama"], keywords: ["khóc", "trời ơi", "lộ hết", "bất ngờ", "hu hu"], useWhen: "Khóc oà hài hước khi bị lộ bí mật hoặc mất bất ngờ" },
+  { emoji: "😢", label: "Tủi thân", emotions: ["cry_drama", "plead_apology"], keywords: ["buồn", "tủi", "sofa", "không thương"], useWhen: "Rơi lệ tủi thân nhẹ để được dỗ" },
+  { emoji: "💔", label: "Tan nát", emotions: ["cry_drama", "angry_jealous"], keywords: ["tan nát", "con nào", "quên"], useWhen: "Trái tim tan vỡ kịch tính kiểu hài" },
+  { emoji: "😤", label: "Phồng má", emotions: ["angry_jealous"], keywords: ["tới công chuyện", "dỗi", "giận", "khóa cổng", "sofa", "con nào"], useWhen: "Phồng má xì khói khi hỏi tội hoặc ghen nhẹ" },
+  { emoji: "😡", label: "Quạu rồi", emotions: ["angry_jealous"], keywords: ["giải thích ngay", "quạu", "cấm", "tới công chuyện"], useWhen: "Mặt đỏ quạu gắt dằn mặt" },
+  { emoji: "🙄", label: "Liếc mắt", emotions: ["sus_glare", "angry_jealous"], keywords: ["đánh trống lảng", "lườm", "tin được không", "giả bộ"], useWhen: "Liếc mắt không tin lời biện minh" },
+  { emoji: "🤨", label: "Nghi ngờ", emotions: ["sus_glare"], keywords: ["nghi", "con nào", "khai", "thật không", "khoan"], useWhen: "Nhướn mày tra hỏi nghi ngờ" },
+  { emoji: "👀", label: "Lén nhìn", emotions: ["sus_glare", "shock_confused"], keywords: ["đọc lén", "lén", "điện thoại", "hóng", "ngủ chưa"], useWhen: "Liếc ngang bắt quả tang hoặc hóng giải thích" },
+  { emoji: "😏", label: "Cười đểu", emotions: ["laugh_tease", "kiss_flirt"], keywords: ["chắc kèo", "ghẹo", "trêu", "biết ngay"], useWhen: "Cười nhếch mép tự tin hoặc cà khịa nhẹ" },
+  { emoji: "😨", label: "Hoảng nhẹ", emotions: ["shock_confused"], keywords: ["đọc lén", "ủa khoan", "hoảng", "điện thoại"], useWhen: "Tái mặt hoảng hốt khi bị bắt quả tang" },
+  { emoji: "😱", label: "Hết hồn", emotions: ["shock_confused", "cry_drama"], keywords: ["trời ơi", "lộ hết", "hết hồn", "toang"], useWhen: "Ôm mặt sốc nặng kiểu toang rồi" },
+  { emoji: "😰", label: "Đổ mồ hôi", emotions: ["shock_confused", "plead_apology"], keywords: ["đổ mồ hôi", "nhậu", "về trễ", "sofa", "khoan"], useWhen: "Toát mồ hôi hột lo bị phạt" },
+  { emoji: "🫠", label: "Tan chảy", emotions: ["shock_confused", "love", "plead_apology"], keywords: ["tan chảy", "quê", "ủa vậy hả", "ngại"], useWhen: "Chảy nước vì quê nhẹ hoặc câu nói quá ngọt" },
+  { emoji: "🙏", label: "Xin lỗi", emotions: ["plead_apology"], keywords: ["xin lỗi", "tha", "dạ", "báo cáo", "nóc nhà"], useWhen: "Chắp tay xin tha tội cực ngoan" },
+  { emoji: "🎂", label: "Bánh kem", emotions: ["gift_celebrate", "food_drink"], keywords: ["bánh kem", "tiệm bánh", "đặt bánh", "sinh nhật"], useWhen: "Nhắc tới bánh kem, tiệm bánh hoặc sinh nhật" },
+  { emoji: "💍", label: "Nhẫn", emotions: ["gift_celebrate", "love"], keywords: ["nhẫn", "kỷ niệm", "cầu hôn"], useWhen: "Nhắc tới nhẫn kỷ niệm hoặc quà tặng đôi" },
+  { emoji: "🧋", label: "Trà sữa", emotions: ["food_drink", "plead_apology"], keywords: ["trà sữa", "topping", "mua cho", "chuộc lỗi"], useWhen: "Nhắc tới trà sữa full topping để hối lộ làm hòa" },
+  { emoji: "✨", label: "Lấp lánh", emotions: ["gift_celebrate", "love"], keywords: ["bất ngờ", "kỷ niệm", "lấp lánh", "xinh"], useWhen: "Thêm nét lung linh, bất ngờ ngọt ngào" },
+  { emoji: "😴", label: "Buồn ngủ", emotions: ["sleepy_greeting"], keywords: ["ngủ chưa", "đi ngủ", "khuya", "mệt"], useWhen: "Hỏi ngủ chưa hoặc chúc ngủ ngon" },
+  { emoji: "🌙", label: "Ngủ ngon", emotions: ["sleepy_greeting", "love"], keywords: ["ngủ ngon", "tối", "đêm", "khuya"], useWhen: "Chúc ngủ ngon dịu dàng buổi tối" },
+  { emoji: "🐱", label: "Mèo con", emotions: ["love", "plead_apology"], keywords: ["mèo", "bé mèo", "cưng"], useWhen: "Nhắc tới Bé Mèo hoặc làm nũng như mèo" },
+  { emoji: "🐾", label: "Chân mèo", emotions: ["love"], keywords: ["mèo", "bé mèo", "dễ thương"], useWhen: "Dấu chân mèo dễ thương" }
 ];
+
+const INLINE_EMOJIS = INLINE_EMOJI_CATALOG.map((item) => item.emoji);
 
 const stickerImageCache = new Map();
 
@@ -729,10 +767,12 @@ const els = {
   stickerSpeakerSelect: $("sticker-speaker-select"),
   stickerSuggestions: $("sticker-suggestions"),
   stickerSuggestTitle: $("sticker-suggest-title"),
+  stickerSuggestMode: $("sticker-suggest-mode"),
   stickerSuggestMoods: $("sticker-suggest-moods"),
   stickerSuggestQuote: $("sticker-suggest-quote"),
   stickerSuggestList: $("sticker-suggest-list"),
   aiStickerSuggestionsJson: $("ai-sticker-suggestions"),
+  aiAxStatus: $("ai-ax-status"),
   openTemplateModal: $("open-template-modal"),
   openThemeModal: $("open-theme-modal"),
   currentTemplateThumb: $("current-template-thumb"),
@@ -808,6 +848,7 @@ let customAvatarDataUrl = null;
 let customWallpaperDataUrl = null;
 let activeThemeCategory = "all";
 let activeStickerTab = "blob";
+let activeSuggestionMode = "small";
 let lastFocusedTextTarget = null;
 let currentPhotoName = "";
 let currentPhotoObjectUrl = null;
@@ -2484,6 +2525,7 @@ async function generate({ strict = false, silent = false } = {}) {
     els.resultStage.dataset.photoZoom = String(settings.photoZoom);
     els.resultStage.dataset.fadeHeight = String(settings.photoFadeHeight);
     els.resultStage.dataset.fadeSoftness = String(settings.photoFadeSoftness);
+    updateAxStatusSummary();
     saveDraft();
   } catch (err) {
     els.resultStage.dataset.state = "error";
@@ -3464,40 +3506,195 @@ function computeStickerSuggestionsForSpeaker(speaker = "Nữ", limit = 5, parsed
   };
 }
 
+function computeSmallStickerSuggestionsForSpeaker(speaker = "Nữ", limit = 6, parsedMessages = null) {
+  const normalizedSpeaker = speaker === "Nam" ? "Nam" : "Nữ";
+  const messages = parsedMessages ?? parseScript(els.script.value, { strict: false });
+  const latest = findLatestTextMessageForSpeaker(messages, normalizedSpeaker);
+  const analysis = analyzeMessageEmotions(latest.text);
+
+  const scored = [];
+  for (const item of INLINE_EMOJI_CATALOG) {
+    let score = 0;
+    const matchedMoods = [];
+    const matchedTerms = [];
+
+    item.emotions.forEach((moodId, idx) => {
+      const mScore = analysis.moodScores[moodId] ?? 0;
+      if (mScore > 0) {
+        const weight = idx === 0 ? 1.0 : idx === 1 ? 0.65 : 0.45;
+        score += mScore * weight;
+        matchedMoods.push(moodId);
+        matchedTerms.push(...(analysis.moodEvidence[moodId] ?? []).slice(0, 2));
+      }
+    });
+
+    for (const kw of item.keywords ?? []) {
+      if (containsTerm(analysis.norm, kw)) {
+        score += kw.includes(" ") ? 6.5 : 4;
+        matchedTerms.push(kw);
+      }
+    }
+
+    if (score === 0 && analysis.detectedMoods.length === 0) {
+      if (["🥰", "🥺", "❤️", "🫶", "🤭", "✨"].includes(item.emoji)) {
+        score = 1;
+      }
+    }
+
+    // Lightly de-prioritize an emoji that is already present in the speaker's latest line so suggestions offer fresh complementary small stickers first
+    const alreadyInLine = Boolean(latest.text && latest.text.includes(item.emoji));
+    if (alreadyInLine && score > 0) {
+      score = Math.max(0.5, score * 0.55);
+    }
+
+    if (score > 0) {
+      const uniqueTerms = [...new Set(matchedTerms)].slice(0, 4);
+      const moodLabels = matchedMoods.map((m) => EMOTION_TAXONOMY[m]?.label).filter(Boolean);
+      const reason = uniqueTerms.length
+        ? `Khớp "${uniqueTerms.join(", ")}" (${moodLabels.join(" · ") || item.label})`
+        : item.useWhen;
+      scored.push({
+        emoji: item.emoji,
+        label: item.label,
+        emotions: item.emotions,
+        useWhen: item.useWhen,
+        alreadyInLine,
+        score: Math.round(score * 10) / 10,
+        matchedMoods,
+        matchedTerms: uniqueTerms,
+        reason
+      });
+    }
+  }
+
+  scored.sort((a, b) => b.score - a.score);
+
+  return {
+    mode: "small",
+    speaker: normalizedSpeaker,
+    lastMessage: latest.text,
+    lastMessageTurnIndex: latest.turnIndex,
+    exactSpeakerMatch: latest.exactSpeaker,
+    detectedMoods: analysis.detectedMoods.slice(0, 3),
+    recommendations: scored.slice(0, limit)
+  };
+}
+
+function appendSmallEmojiToSpeakerLatestLine(emoji, speakerOverride) {
+  const speaker = speakerOverride || els.stickerSpeakerSelect?.value || "Nữ";
+  const lines = els.script.value.split(/\r?\n/);
+  const speakerPrefixRe = speaker === "Nam"
+    ? /^\s*(?:nam|anh|trai|boy|bf|bạn\s*trai)\s*[:：\-]/i
+    : /^\s*(?:nữ|nu|em|gái|gai|girl|gf|bạn\s*gái)\s*[:：\-]/i;
+
+  let targetIdx = -1;
+  for (let i = lines.length - 1; i >= 0; i--) {
+    const line = lines[i].trim();
+    if (!line || !speakerPrefixRe.test(line)) continue;
+    const content = line.replace(/^[^:：\-]+[:：\-]\s*/, "").trim();
+    if (!content || parseImageStickerId(content)) continue;
+    targetIdx = i;
+    break;
+  }
+
+  if (targetIdx >= 0) {
+    lines[targetIdx] = `${lines[targetIdx].replace(/\s+$/g, "")} ${emoji}`;
+    els.script.value = lines.join("\n");
+    updateScriptCount();
+    scheduleGenerate();
+  } else {
+    insertEmojiAtCursor(emoji);
+  }
+}
+
+let latestSuggestionsSnapshot = null;
+
+function updateAxStatusSummary() {
+  if (!els.aiAxStatus) return;
+  const ds = els.resultStage?.dataset ?? {};
+  const stateLabel = ds.state === "ready" ? "Sẵn sàng" : ds.state === "generating" ? "Đang vẽ" : "Chờ";
+  const photoLabel = assets.photo ? (currentCroppedBlobUrl ? "Đã tải (đã cắt)" : "Đã tải") : "Nền mẫu";
+  const themeLabel = THEMES[settings.theme]?.label ?? settings.theme;
+  const tplLabel = TEMPLATES[settings.template]?.label ?? settings.template;
+  const nuSmall = latestSuggestionsSnapshot?.bySpeaker?.["Nữ"]?.smallRecommendations?.slice(0, 4).map((r) => r.emoji).join(" ") ?? "";
+  const namSmall = latestSuggestionsSnapshot?.bySpeaker?.["Nam"]?.smallRecommendations?.slice(0, 4).map((r) => r.emoji).join(" ") ?? "";
+  const msgCount = ds.messageCount || els.scriptCount?.textContent || "0";
+
+  els.aiAxStatus.textContent =
+    `Trạng thái Mèo Con Studio: ${stateLabel} | Ảnh: ${photoLabel} | ${msgCount} tin | Chủ đề: ${themeLabel} (${settings.theme}) | Template: ${tplLabel} (${settings.template}) | Khung chat: ${ds.chatTopPct ?? settings.chatTopPercent}% (${settings.chatScale}×) | Cỡ chữ: ${ds.fontSize ?? settings.fontSize}px | Sáng ảnh: ${settings.photoBrightness}% | Chế độ gợi ý: ${activeSuggestionMode === "small" ? "Nhỏ (trong câu)" : "To (tin riêng)"} | Gợi ý nhỏ Nữ: ${nuSmall} | Gợi ý nhỏ Nam: ${namSmall}`;
+}
+
 function updateStickerSuggestions(parsedMessages = null) {
   if (!els.stickerSuggestions || !els.stickerSuggestList) return;
   const msgs = parsedMessages ?? parseScript(els.script.value, { strict: false });
   const activeSpeaker = els.stickerSpeakerSelect?.value === "Nam" ? "Nam" : "Nữ";
 
-  const forNu = computeStickerSuggestionsForSpeaker("Nữ", 5, msgs);
-  const forNam = computeStickerSuggestionsForSpeaker("Nam", 5, msgs);
-  const activeResult = activeSpeaker === "Nam" ? forNam : forNu;
+  const smallNu = computeSmallStickerSuggestionsForSpeaker("Nữ", 6, msgs);
+  const smallNam = computeSmallStickerSuggestionsForSpeaker("Nam", 6, msgs);
+  const bigNu = computeStickerSuggestionsForSpeaker("Nữ", 5, msgs);
+  const bigNam = computeStickerSuggestionsForSpeaker("Nam", 5, msgs);
 
-  // 1. Live JSON-LD payload for BOTH speakers (readable by sandboxed AI browser agents)
-  if (els.aiStickerSuggestionsJson) {
-    els.aiStickerSuggestionsJson.textContent = JSON.stringify({
-      protocol: "meo-con-studio-sticker-suggest/1.0",
-      activeSpeaker,
-      rule: "Each speaker's recommendations are computed strictly from that speaker's most recent non-sticker text message.",
-      bySpeaker: {
-        "Nữ": forNu,
-        "Nam": forNam
+  latestSuggestionsSnapshot = {
+    protocol: "meo-con-studio-sticker-suggest/1.1",
+    defaultSuggestionMode: "small",
+    activeMode: activeSuggestionMode,
+    activeSpeaker,
+    rule: "By default only SMALL inline stickers are suggested based on each speaker's own most recent non-sticker text message. Big standalone stickers are opt-in.",
+    bySpeaker: {
+      "Nữ": {
+        speaker: "Nữ",
+        lastMessage: smallNu.lastMessage,
+        lastMessageTurnIndex: smallNu.lastMessageTurnIndex,
+        detectedMoods: smallNu.detectedMoods,
+        smallRecommendations: smallNu.recommendations,
+        bigRecommendations: bigNu.recommendations
+      },
+      "Nam": {
+        speaker: "Nam",
+        lastMessage: smallNam.lastMessage,
+        lastMessageTurnIndex: smallNam.lastMessageTurnIndex,
+        detectedMoods: smallNam.detectedMoods,
+        smallRecommendations: smallNam.recommendations,
+        bigRecommendations: bigNam.recommendations
       }
-    });
+    }
+  };
+
+  // 1. Live JSON-LD payload for BOTH speakers (small default + big opt-in)
+  if (els.aiStickerSuggestionsJson) {
+    els.aiStickerSuggestionsJson.textContent = JSON.stringify(latestSuggestionsSnapshot);
   }
+
+  const activeSmall = activeSpeaker === "Nam" ? smallNam : smallNu;
+  const activeBig = activeSpeaker === "Nam" ? bigNam : bigNu;
+  const isSmall = activeSuggestionMode !== "big";
 
   // 2. Live DOM telemetry on #sticker-suggestions
   const ds = els.stickerSuggestions.dataset;
-  ds.aiSpeaker = activeResult.speaker;
-  ds.aiSourceMessage = activeResult.lastMessage;
-  ds.aiDetectedMoods = activeResult.detectedMoods.map((m) => m.id).join(",");
-  ds.aiRecommendedIds = activeResult.recommendations.map((r) => r.id).join(",");
+  ds.aiMode = isSmall ? "small" : "big";
+  ds.aiSpeaker = activeSpeaker;
+  ds.aiSourceMessage = activeSmall.lastMessage;
+  ds.aiDetectedMoods = activeSmall.detectedMoods.map((m) => m.id).join(",");
+  ds.aiRecommendedSmall = activeSmall.recommendations.map((r) => r.emoji).join(",");
+  ds.aiRecommendedIds = activeBig.recommendations.map((r) => r.id).join(",");
 
-  // 3. Render visual strip for human + AI clicking
-  els.stickerSuggestTitle.textContent = `✨ Gợi ý theo tin gần nhất của ${activeResult.speaker}`;
+  // Sync mode toggle buttons
+  if (els.stickerSuggestMode) {
+    for (const b of els.stickerSuggestMode.querySelectorAll("[data-suggest-mode]")) {
+      const on = b.dataset.suggestMode === (isSmall ? "small" : "big");
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    }
+  }
+
+  // 3. Render visual strip for human + Antigravity + CUA Driver
+  els.stickerSuggestTitle.textContent = isSmall
+    ? `✨ Gợi ý sticker nhỏ cho ${activeSpeaker}`
+    : `✨ Gợi ý sticker to (tin riêng) cho ${activeSpeaker}`;
+
   els.stickerSuggestMoods.replaceChildren();
-  const moodList = activeResult.detectedMoods.length
-    ? activeResult.detectedMoods.slice(0, 2)
+  const moodList = activeSmall.detectedMoods.length
+    ? activeSmall.detectedMoods.slice(0, 2)
     : [{ id: "love", label: "Ngọt ngào" }];
   for (const m of moodList) {
     const chip = document.createElement("span");
@@ -3507,43 +3704,80 @@ function updateStickerSuggestions(parsedMessages = null) {
     els.stickerSuggestMoods.append(chip);
   }
 
-  els.stickerSuggestQuote.textContent = activeResult.lastMessage
-    ? `“${activeResult.lastMessage}”`
-    : `Chưa có tin chữ của ${activeResult.speaker} — gợi ý sticker dễ thương mặc định`;
+  els.stickerSuggestQuote.textContent = activeSmall.lastMessage
+    ? `“${activeSmall.lastMessage}”`
+    : `Chưa có tin chữ của ${activeSpeaker}`;
 
+  els.stickerSuggestList.classList.toggle("small-mode", isSmall);
   els.stickerSuggestList.replaceChildren();
   const frag = document.createDocumentFragment();
-  activeResult.recommendations.forEach((rec, idx) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "sticker-btn suggested-sticker";
-    btn.dataset.insertImageSticker = rec.id;
-    btn.dataset.aiAction = "insert-recommended-sticker";
-    btn.dataset.aiRecommendedRank = String(idx + 1);
-    btn.dataset.aiMatchScore = String(rec.score);
-    btn.dataset.aiEmotions = rec.emotions.join(",");
-    btn.dataset.aiMatchReason = rec.reason;
-    btn.dataset.aiUseWhen = rec.useWhen;
-    btn.setAttribute("aria-label", `Gợi ý #${idx + 1} cho ${activeResult.speaker}: ${rec.label} (${rec.id})`);
-    btn.setAttribute("aria-description", `${rec.reason}. ${rec.useWhen}`);
-    btn.title = `#${idx + 1} · ${rec.label} — ${rec.reason}`;
 
-    const badge = document.createElement("span");
-    badge.className = "suggest-rank-badge";
-    badge.textContent = `#${idx + 1}`;
+  if (isSmall) {
+    activeSmall.recommendations.forEach((rec, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sticker-btn suggested-small-sticker";
+      btn.dataset.insertEmoji = rec.emoji;
+      btn.dataset.aiAction = "insert-recommended-small-sticker";
+      btn.dataset.aiRecommendedRank = String(idx + 1);
+      btn.dataset.aiMatchScore = String(rec.score);
+      btn.dataset.aiEmotions = rec.emotions.join(",");
+      btn.dataset.aiMatchReason = rec.reason;
+      btn.dataset.aiUseWhen = rec.useWhen;
+      btn.setAttribute("aria-label", `Gợi ý nhỏ #${idx + 1} cho ${activeSpeaker}: ${rec.emoji} ${rec.label}`);
+      btn.setAttribute("aria-description", `Chèn sticker nhỏ ${rec.emoji} vào cuối tin gần nhất của ${activeSpeaker}. ${rec.reason}`);
+      btn.title = `#${idx + 1} · ${rec.emoji} ${rec.label} — Bấm để chèn cuối câu gần nhất của ${activeSpeaker} (${rec.reason})`;
 
-    const img = document.createElement("img");
-    img.src = `./assets/stickers/${rec.id}.webp?v=2`;
-    img.alt = rec.label;
+      const badge = document.createElement("span");
+      badge.className = "suggest-rank-badge";
+      badge.textContent = `#${idx + 1}`;
 
-    const lbl = document.createElement("small");
-    lbl.textContent = rec.label;
+      const emo = document.createElement("span");
+      emo.className = "small-emo";
+      emo.textContent = rec.emoji;
 
-    btn.append(badge, img, lbl);
-    btn.addEventListener("click", () => appendImageStickerTurn(rec.id, activeResult.speaker));
-    frag.append(btn);
-  });
+      const lbl = document.createElement("small");
+      lbl.textContent = rec.label;
+
+      btn.append(badge, emo, lbl);
+      btn.addEventListener("click", () => appendSmallEmojiToSpeakerLatestLine(rec.emoji, activeSpeaker));
+      frag.append(btn);
+    });
+  } else {
+    activeBig.recommendations.forEach((rec, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sticker-btn suggested-sticker";
+      btn.dataset.insertImageSticker = rec.id;
+      btn.dataset.aiAction = "insert-recommended-sticker";
+      btn.dataset.aiRecommendedRank = String(idx + 1);
+      btn.dataset.aiMatchScore = String(rec.score);
+      btn.dataset.aiEmotions = rec.emotions.join(",");
+      btn.dataset.aiMatchReason = rec.reason;
+      btn.dataset.aiUseWhen = rec.useWhen;
+      btn.setAttribute("aria-label", `Gợi ý to #${idx + 1} cho ${activeSpeaker}: ${rec.label} (${rec.id})`);
+      btn.setAttribute("aria-description", `Gửi riêng 1 tin nhắn sticker to ${rec.label} cho ${activeSpeaker}. ${rec.reason}`);
+      btn.title = `#${idx + 1} · ${rec.label} — ${rec.reason}`;
+
+      const badge = document.createElement("span");
+      badge.className = "suggest-rank-badge";
+      badge.textContent = `#${idx + 1}`;
+
+      const img = document.createElement("img");
+      img.src = `./assets/stickers/${rec.id}.webp?v=2`;
+      img.alt = rec.label;
+
+      const lbl = document.createElement("small");
+      lbl.textContent = rec.label;
+
+      btn.append(badge, img, lbl);
+      btn.addEventListener("click", () => appendImageStickerTurn(rec.id, activeSpeaker));
+      frag.append(btn);
+    });
+  }
+
   els.stickerSuggestList.append(frag);
+  updateAxStatusSummary();
 }
 
 /* ======================== WINDOWS EMOJI & STICKER BAR ======================== */
@@ -3580,23 +3814,25 @@ async function appendImageStickerTurn(stickerId, speakerOverride) {
 function renderStickerBar() {
   const isEmoji = activeStickerTab === "emoji";
   els.stickerGrid.classList.toggle("image-mode", !isEmoji);
-  els.stickerSpeakerSelect.hidden = isEmoji;
-  if (els.stickerSuggestions) els.stickerSuggestions.hidden = isEmoji;
   els.stickerGrid.replaceChildren();
 
   const frag = document.createDocumentFragment();
 
   if (isEmoji) {
-    for (const emoji of INLINE_EMOJIS) {
+    for (const item of INLINE_EMOJI_CATALOG) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "sticker-btn";
-      btn.dataset.insertEmoji = emoji;
+      btn.dataset.insertEmoji = item.emoji;
       btn.dataset.aiAction = "insert-emoji";
-      btn.setAttribute("aria-label", `Chèn emoji ${emoji}`);
-      btn.title = `Bấm để chèn ${emoji} vào vị trí con trỏ`;
-      btn.textContent = emoji;
-      btn.addEventListener("click", () => insertEmojiAtCursor(emoji));
+      btn.dataset.aiEmotions = item.emotions.join(",");
+      btn.dataset.aiKeywords = item.keywords.join(",");
+      btn.dataset.aiUseWhen = item.useWhen;
+      btn.setAttribute("aria-label", `Chèn sticker nhỏ ${item.emoji} ${item.label}`);
+      btn.setAttribute("aria-description", item.useWhen);
+      btn.title = `${item.emoji} ${item.label} — ${item.useWhen}`;
+      btn.textContent = item.emoji;
+      btn.addEventListener("click", () => insertEmojiAtCursor(item.emoji));
       frag.append(btn);
     }
   } else {
@@ -3610,7 +3846,7 @@ function renderStickerBar() {
       btn.dataset.aiEmotions = (item.emotions ?? []).join(",");
       btn.dataset.aiKeywords = (item.keywords ?? []).join(",");
       btn.dataset.aiUseWhen = item.useWhen ?? "";
-      btn.setAttribute("aria-label", `Gửi sticker ${item.label} (${item.id}) như 1 tin nhắn riêng`);
+      btn.setAttribute("aria-label", `Gửi riêng sticker to: ${item.label} (${item.id})`);
       btn.setAttribute("aria-description", `${item.useWhen || item.label} · Cảm xúc: ${(item.emotions ?? []).join(", ")}`);
       btn.title = `${item.label} — ${item.useWhen || "Gửi riêng 1 tin nhắn sticker"}`;
       const img = document.createElement("img");
@@ -3640,6 +3876,15 @@ function bindStickerBar() {
     updateStickerSuggestions();
   });
 
+  if (els.stickerSuggestMode) {
+    for (const modeBtn of els.stickerSuggestMode.querySelectorAll("[data-suggest-mode]")) {
+      modeBtn.addEventListener("click", () => {
+        activeSuggestionMode = modeBtn.dataset.suggestMode === "big" ? "big" : "small";
+        updateStickerSuggestions();
+      });
+    }
+  }
+
   for (const tab of els.stickerTabs.querySelectorAll("[data-stk-tab]")) {
     tab.addEventListener("click", () => {
       activeStickerTab = tab.dataset.stkTab;
@@ -3656,14 +3901,22 @@ function bindStickerBar() {
   updateStickerSuggestions();
 }
 
-/* ======================== AI AGENT PROTOCOL BRIDGE ======================== */
+/* ======================== AI AGENT PROTOCOL BRIDGE (ANTIGRAVITY + CUA DRIVER) ======================== */
 
 function exposeAIProtocol() {
   window.MeoConStudioAI = {
-    protocol: "meo-con-studio-ai/1.1",
+    protocol: "meo-con-studio-ai/1.2",
+    supportedDrivers: ["antigravity-browser-subagent", "cua-driver-axtree", "cua-driver-cdp"],
     getManifest() {
       const node = $("ai-agent-manifest");
       return node ? JSON.parse(node.textContent) : null;
+    },
+    getCuaDriverMap() {
+      const manifest = this.getManifest();
+      return {
+        axStatusText: els.aiAxStatus?.textContent ?? "",
+        guide: manifest?.cuaDriverGuide ?? null
+      };
     },
     getState() {
       return {
@@ -3673,7 +3926,9 @@ function exposeAIProtocol() {
         isPhotoCropped: Boolean(currentCroppedBlobUrl),
         cardRect: { ...lastCardRect },
         telemetry: { ...els.resultStage.dataset },
-        stickerSuggestions: this.suggestStickersForAllSpeakers(5)
+        axStatus: els.aiAxStatus?.textContent ?? "",
+        suggestionMode: activeSuggestionMode,
+        stickerSuggestions: latestSuggestionsSnapshot ?? this.suggestStickersForAllSpeakers()
       };
     },
     async setTheme(themeId) {
@@ -3706,6 +3961,11 @@ function exposeAIProtocol() {
       await generate({ strict: false, silent: true });
       return this.getState();
     },
+    setSuggestionMode(mode = "small") {
+      activeSuggestionMode = mode === "big" ? "big" : "small";
+      updateStickerSuggestions();
+      return this.getState();
+    },
     insertEmoji(emoji) {
       insertEmojiAtCursor(emoji);
     },
@@ -3713,26 +3973,46 @@ function exposeAIProtocol() {
       await appendImageStickerTurn(stickerId, speaker);
       return this.getState();
     },
-    suggestStickersForSpeaker(speaker = "Nữ", limit = 5) {
-      return computeStickerSuggestionsForSpeaker(speaker, limit);
+    suggestStickersForSpeaker(speaker = "Nữ", options = {}) {
+      const mode = typeof options === "number" ? "small" : (options.mode ?? "small");
+      const limit = typeof options === "number" ? options : (options.limit ?? (mode === "big" ? 5 : 6));
+      return mode === "big"
+        ? computeStickerSuggestionsForSpeaker(speaker, limit)
+        : computeSmallStickerSuggestionsForSpeaker(speaker, limit);
     },
-    suggestStickersForAllSpeakers(limit = 5) {
+    suggestStickersForAllSpeakers(options = {}) {
       return {
-        "Nữ": computeStickerSuggestionsForSpeaker("Nữ", limit),
-        "Nam": computeStickerSuggestionsForSpeaker("Nam", limit)
+        "Nữ": this.suggestStickersForSpeaker("Nữ", options),
+        "Nam": this.suggestStickersForSpeaker("Nam", options)
       };
     },
-    async insertBestStickerForSpeaker(speaker = "Nữ", rank = 0) {
+    async insertBestSmallStickerForSpeaker(speaker = "Nữ", rank = 0) {
+      const result = computeSmallStickerSuggestionsForSpeaker(speaker, Math.max(6, rank + 1));
+      const chosen = result.recommendations[rank] ?? result.recommendations[0];
+      if (!chosen) return null;
+      appendSmallEmojiToSpeakerLatestLine(chosen.emoji, result.speaker);
+      await generate({ strict: false, silent: true });
+      return { mode: "small", chosen, suggestionContext: result, state: this.getState() };
+    },
+    async insertBestBigStickerForSpeaker(speaker = "Nữ", rank = 0) {
       const result = computeStickerSuggestionsForSpeaker(speaker, Math.max(5, rank + 1));
       const chosen = result.recommendations[rank] ?? result.recommendations[0];
       if (!chosen) return null;
       await appendImageStickerTurn(chosen.id, result.speaker);
-      return { chosen, suggestionContext: result, state: this.getState() };
+      return { mode: "big", chosen, suggestionContext: result, state: this.getState() };
+    },
+    async insertBestStickerForSpeaker(speaker = "Nữ", rank = 0, mode = "small") {
+      return mode === "big"
+        ? this.insertBestBigStickerForSpeaker(speaker, rank)
+        : this.insertBestSmallStickerForSpeaker(speaker, rank);
     },
     listEmotionTaxonomy() {
       return EMOTION_TAXONOMY;
     },
     listStickers(filter = {}) {
+      if (filter.mode === "small") {
+        return INLINE_EMOJI_CATALOG.filter((item) => !filter.emotion || item.emotions.includes(filter.emotion));
+      }
       const all = [...ALL_IMAGE_STICKERS.values()];
       return all.filter((item) => {
         if (filter.pack && item.pack !== filter.pack) return false;

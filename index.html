@@ -6,34 +6,65 @@
   <meta name="description" content="Mèo Con Studio — Công cụ dựng ảnh chat 9:16 organic chuẩn Messenger với 18 chủ đề & 5 template (Nữ gửi · Nam nhận · Avatar mèo), chạy 100% trên trình duyệt.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23ed165e'/%3E%3Cpath d='M16 24 20 12 29 20h6l9-8 4 12c2 5 2 12-1 17-3 6-9 10-15 10s-12-4-15-10c-3-5-3-12-1-17Z' fill='white'/%3E%3Ccircle cx='25' cy='34' r='2.8' fill='%23ed165e'/%3E%3Ccircle cx='39' cy='34' r='2.8' fill='%23ed165e'/%3E%3Cpath d='M29 40q3 3 6 0' stroke='%23ed165e' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
   <title>Mèo Con Studio — Dựng ảnh chat 9:16 organic</title>
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="stylesheet" href="./styles.css?v=4">
   <script type="application/ld+json" id="ai-agent-manifest">
   {
-    "protocol": "meo-con-studio-ai/1.1",
+    "protocol": "meo-con-studio-ai/1.2",
     "app": "Mèo Con Studio",
     "globalUrl": "https://le-hai-dang.github.io/messenger-love-photo-card/",
+    "supportedDrivers": ["antigravity-browser-subagent", "cua-driver-axtree", "cua-driver-cdp"],
     "purpose": "Generate a single deterministic organic 9:16 (1080x1920 or 2160x3840) Messenger chat photo card from 1 couple/portrait photo and 1 Nam/Nữ script. Reversed Girlfriend POV: Nữ = right sender bubble, Nam = left receiver bubble with bunny-eared cat avatar.",
-    "liveSync": "Editing textarea#script or any slider/setting updates the preview canvas immediately in real time, refreshes #sticker-suggestions & #ai-sticker-suggestions for each speaker's latest text turn, and updates a#download-png without needing to click button#generate.",
+    "liveSync": "Editing textarea#script or any slider/setting updates the preview canvas immediately in real time, refreshes #sticker-suggestions, #ai-sticker-suggestions, and #ai-ax-status for each speaker's latest text turn, and updates a#download-png without needing to click button#generate.",
     "workflow": [
-      "1. Wait for #result-stage[data-state='ready'].",
-      "2. Upload user photo to input#photo-upload via setInputFiles and wait for #photo-status[data-has-photo='true'].",
-      "3. Optional crop: if user wants to crop original photo or remove unwanted edges/text, click #open-crop-modal, select ratio [data-ratio='free|4:3|1:1|4:5|9:16'], drag #crop-canvas, click #apply-crop.",
-      "4. Fill exact Nam:/Nữ: dialogue into textarea#script. For cute standalone Messenger stickers, inspect #sticker-suggestions (or JSON-LD #ai-sticker-suggestions) which automatically analyzes EACH speaker's most recent text message and ranks matching emotion-tagged stickers, then click a recommended button or append 'Nữ: [sticker:<id>]' / 'Nam: [sticker:<id>]'.",
-      "5. Optional style: click #open-template-modal -> [data-template='<id>'] (5 layouts) and/or #open-theme-modal -> [data-theme='<id>'] (18 themes).",
+      "1. Wait for #result-stage[data-state='ready'] (or query 'Trạng thái Mèo Con Studio' in cua-driver).",
+      "2. Upload user photo via input#photo-upload (Antigravity setInputFiles) or click 'Chọn ảnh cặp đôi từ máy' (cua-driver) and wait for #photo-status[data-has-photo='true'].",
+      "3. Optional crop: if user wants to crop original photo or remove unwanted edges/text, click #open-crop-modal ('Cắt ảnh gốc'), select ratio [data-ratio='free|4:3|1:1|4:5|9:16'], drag #crop-canvas, click #apply-crop.",
+      "4. Fill exact Nam:/Nữ: dialogue into textarea#script ('Kịch bản Nam Nữ'). For emotion-matched stickers, inspect #sticker-suggestions / #ai-sticker-suggestions / #ai-ax-status: DEFAULT mode is 'small' (small inline emoji stickers inserted at the end of THAT speaker's most recent text line). Switch to 'To (tin riêng)' or append 'Nữ: [sticker:<id>]' / 'Nam: [sticker:<id>]' ONLY when the user wants a large standalone image sticker turn.",
+      "5. Optional style: click #open-template-modal ('Đổi template khung 9:16') -> [data-template='<id>'] (5 layouts) and/or #open-theme-modal ('Đổi chủ đề Messenger') -> [data-theme='<id>'] (18 themes).",
       "6. Optional fine-tuning: adjust photo brightness/contrast/zoom/position, clear-to-blur divider height & softness, chat vertical position/scale/font/colors based on user goal.",
-      "7. Inspect #result-stage data-* telemetry and visually verify rendered PNG, then click a#download-png."
+      "7. Inspect #result-stage data-* telemetry (or #ai-ax-status in cua-driver) and visually verify rendered PNG, then click a#download-png ('Tải PNG thành phẩm 9:16')."
     ],
+    "cuaDriverGuide": {
+      "description": "Native macOS/Windows Accessibility Tree (AXTree) and CDP automation contract for cua-driver MCP/CLI.",
+      "preferNativeControls": "Always prefer clicking buttons and typing/setting values in numeric inputs or textarea#script over pixel-dragging sliders or canvas.",
+      "axStatusQuery": "Trạng thái Mèo Con Studio",
+      "axStatusElement": "#ai-ax-status",
+      "axQueries": {
+        "statusSummary": "Trạng thái Mèo Con Studio",
+        "uploadPhoto": "Chọn ảnh cặp đôi từ máy",
+        "cropPhoto": "Cắt ảnh gốc",
+        "scriptTextarea": "Kịch bản Nam Nữ",
+        "speakerSelector": "Người gửi sticker",
+        "suggestSmallMode": "Chế độ gợi ý sticker nhỏ chèn trong câu",
+        "suggestBigMode": "Chế độ gợi ý sticker to gửi riêng tin nhắn",
+        "topSmallSuggestion": "Gợi ý nhỏ #1",
+        "topBigSuggestion": "Gợi ý to #1",
+        "openThemeModal": "Đổi chủ đề Messenger",
+        "openTemplateModal": "Đổi template khung 9:16",
+        "photoBrightnessInput": "Độ sáng / tối ảnh người",
+        "chatTopInput": "Vị trí khung chat dọc",
+        "chatScaleInput": "Phóng to / Thu nhỏ toàn bộ khung chat",
+        "fontSizeInput": "Cỡ chữ tin nhắn",
+        "downloadPng": "Tải PNG thành phẩm 9:16"
+      },
+      "batchingTip": "In cua-driver, combine known edits into run_steps({steps:[...], observe:{}}) and verify state via get_window_state({query:'Trạng thái Mèo Con Studio'}) instead of full-tree dumps."
+    },
     "autoStickerSuggestionProtocol": {
-      "rule": "When choosing a sticker for speaker S ('Nữ' or 'Nam'), ALWAYS base the choice on speaker S's MOST RECENT non-sticker text message in textarea#script (not the other speaker's line). Switching #sticker-speaker-select automatically updates #sticker-suggestions for that speaker; JSON-LD #ai-sticker-suggestions always exposes live ranked suggestions for BOTH 'Nữ' and 'Nam' simultaneously.",
+      "defaultSuggestionMode": "small",
+      "rule": "By DEFAULT, ONLY suggest SMALL inline stickers/emojis ('mode=small') matching speaker S's MOST RECENT non-sticker text message, and clicking a small suggestion appends it cleanly to the end of THAT speaker's most recent text line. Big standalone image stickers ('mode=big', 'Nữ: [sticker:<id>]' / 'Nam: [sticker:<id>]') are available via the 'To (tin riêng)' toggle or explicit user request.",
       "liveJsonLdElement": "#ai-sticker-suggestions",
       "liveDomStrip": "#sticker-suggestions",
+      "liveAxStatusElement": "#ai-ax-status",
       "domAttributes": [
+        "data-ai-mode",
         "data-ai-speaker",
         "data-ai-source-message",
         "data-ai-detected-moods",
+        "data-ai-recommended-small",
         "data-ai-recommended-ids"
       ],
       "stickerButtonAttributes": [
+        "data-insert-emoji",
         "data-insert-image-sticker",
         "data-ai-emotions",
         "data-ai-keywords",
@@ -43,9 +74,13 @@
         "data-ai-match-reason"
       ],
       "jsBridgeMethods": [
-        "window.MeoConStudioAI.suggestStickersForSpeaker(speaker, limit)",
-        "window.MeoConStudioAI.suggestStickersForAllSpeakers(limit)",
-        "window.MeoConStudioAI.insertBestStickerForSpeaker(speaker, rank)",
+        "window.MeoConStudioAI.suggestStickersForSpeaker(speaker, { mode: 'small'|'big', limit })",
+        "window.MeoConStudioAI.suggestStickersForAllSpeakers({ mode: 'small'|'big', limit })",
+        "window.MeoConStudioAI.setSuggestionMode('small'|'big')",
+        "window.MeoConStudioAI.insertBestSmallStickerForSpeaker(speaker, rank)",
+        "window.MeoConStudioAI.insertBestBigStickerForSpeaker(speaker, rank)",
+        "window.MeoConStudioAI.insertBestStickerForSpeaker(speaker, rank, mode)",
+        "window.MeoConStudioAI.getCuaDriverMap()",
         "window.MeoConStudioAI.listEmotionTaxonomy()",
         "window.MeoConStudioAI.listStickers(filter)"
       ],
@@ -105,11 +140,13 @@
         }
       },
       "insert_emoji_or_sticker": {
-        "when": "User wants emojis inside text or cute standalone Messenger image stickers matching a speaker's latest message",
-        "syntax": "Standalone image sticker turn: 'Nữ: [sticker:<id>]' or 'Nam: [sticker:<id>]' (renders bubble-free at ~200px like real Messenger). Inline emoji: click Emoji tab or type directly.",
+        "when": "User wants emotion-matched small stickers inside text (DEFAULT) or cute standalone big image stickers as separate chat messages",
+        "defaultMode": "small",
+        "syntax": "Default small inline sticker: click #sticker-suggestions [data-ai-recommended-rank='1'] (appends emoji to end of that speaker's latest text turn). Optional big standalone image sticker turn: 'Nữ: [sticker:<id>]' or 'Nam: [sticker:<id>]' (renders bubble-free at ~200px like real Messenger).",
         "controls": {
           "autoSuggestionsStrip": "#sticker-suggestions",
           "autoSuggestionsJsonLd": "#ai-sticker-suggestions",
+          "suggestionModeToggle": "#sticker-suggest-mode [data-suggest-mode='small|big']",
           "tabs": "#sticker-tabs [data-stk-tab='blob|cuppy|f3d|emoji']",
           "speakerSwitch": "#sticker-speaker-select",
           "imageStickerButton": "#sticker-bar [data-insert-image-sticker='<id>']",
@@ -167,8 +204,8 @@
     ]
   }
   </script>
-  <script type="application/ld+json" id="ai-sticker-suggestions">{"protocol":"meo-con-studio-sticker-suggest/1.0","activeSpeaker":"Nữ","bySpeaker":{}}</script>
-  <script type="module" src="./app.js?v=3"></script>
+  <script type="application/ld+json" id="ai-sticker-suggestions">{"protocol":"meo-con-studio-sticker-suggest/1.1","defaultSuggestionMode":"small","activeMode":"small","activeSpeaker":"Nữ","bySpeaker":{}}</script>
+  <script type="module" src="./app.js?v=4"></script>
 </head>
 <body>
   <header class="topbar">
@@ -186,7 +223,7 @@
     </div>
   </header>
 
-  <main data-ai-app="meo-con-studio" data-ai-protocol="1.1" data-ai-manifest="#ai-agent-manifest" data-ai-sticker-suggestions="#ai-sticker-suggestions">
+  <main data-ai-app="meo-con-studio" data-ai-protocol="1.2" data-ai-drivers="antigravity,cua-driver" data-ai-manifest="#ai-agent-manifest" data-ai-sticker-suggestions="#ai-sticker-suggestions" data-ai-ax-status="#ai-ax-status">
     <div class="intro">
       <div>
         <p class="eyebrow">ẢNH 9:16 ORGANIC · 18 CHỦ ĐỀ · 5 TEMPLATE · NỮ GỬI → NAM NHẬN</p>
@@ -205,7 +242,7 @@
         <!-- Compact Style Bar (opens clean Popups — zero clutter!) -->
         <div class="panel compact-style-panel" data-ai-section="style-pickers" data-ai-purpose="Choose 9:16 layout template (5 options) and Messenger color/wallpaper theme (18 options) via compact popups.">
           <div class="compact-triggers">
-            <button id="open-template-modal" class="selector-trigger" type="button" aria-haspopup="dialog" data-ai-action="open-template-gallery" data-ai-intent="Change overall 9:16 layout between fade-card, full-glass, polaroid, split-sheet, or minimal-bubbles" aria-description="Mở popup chọn 5 template bố cục 9:16: Thẻ tan mờ, Kính mờ Full, Polaroid, Tờ đáy iOS, Thả nổi">
+            <button id="open-template-modal" class="selector-trigger" type="button" aria-haspopup="dialog" aria-label="Đổi template khung 9:16" data-ai-action="open-template-gallery" data-ai-intent="Change overall 9:16 layout between fade-card, full-glass, polaroid, split-sheet, or minimal-bubbles" aria-description="Mở popup chọn 5 template bố cục 9:16: Thẻ tan mờ, Kính mờ Full, Polaroid, Tờ đáy iOS, Thả nổi">
               <span id="current-template-thumb" class="tpl-icon tpl-fade"></span>
               <span class="trigger-text">
                 <small>Template khung</small>
@@ -214,7 +251,7 @@
               <span class="trigger-caret" aria-hidden="true">Đổi ▾</span>
             </button>
 
-            <button id="open-theme-modal" class="selector-trigger" type="button" aria-haspopup="dialog" data-ai-action="open-theme-gallery" data-ai-intent="Change Messenger chat theme, bubble colors, dark/light chrome, and lower backdrop color among 18 curated themes" aria-description="Mở popup chọn 18 chủ đề Messenger chia 4 nhóm Ngọt ngào, Đêm tối, Thiên nhiên, Phong cách">
+            <button id="open-theme-modal" class="selector-trigger" type="button" aria-haspopup="dialog" aria-label="Đổi chủ đề Messenger" data-ai-action="open-theme-gallery" data-ai-intent="Change Messenger chat theme, bubble colors, dark/light chrome, and lower backdrop color among 18 curated themes" aria-description="Mở popup chọn 18 chủ đề Messenger chia 4 nhóm Ngọt ngào, Đêm tối, Thiên nhiên, Phong cách">
               <span id="current-theme-swatch" class="theme-trigger-swatch"></span>
               <span class="trigger-text">
                 <small>Chủ đề (18 kiểu)</small>
@@ -248,7 +285,7 @@
               <strong>Chọn hoặc kéo thả ảnh cặp đôi</strong>
               <span>PNG, JPG, WebP, AVIF · ưu tiên ảnh chân dung / selfie</span>
             </div>
-            <input id="photo-upload" type="file" accept="image/png,image/jpeg,image/webp,image/avif">
+            <input id="photo-upload" type="file" aria-label="Chọn ảnh cặp đôi từ máy" accept="image/png,image/jpeg,image/webp,image/avif">
           </label>
 
           <div class="photo-actions">
@@ -309,7 +346,7 @@
                 <span class="slider-value"><span data-value-for="backdropBlur">68</span>px</span>
               </div>
               <div class="slider-row">
-                <input type="range" data-range-for="backdropBlur" min="0" max="120" step="2" value="68">
+                <input type="range" data-range-for="backdropBlur" min="0" max="120" step="2" value="68" aria-label="Thanh kéo độ mờ hậu cảnh phía dưới">
                 <input id="setting-backdropBlur" data-setting="backdropBlur" type="number" min="0" max="120" step="2" value="68">
               </div>
             </div>
@@ -320,7 +357,7 @@
                 <span class="slider-value"><span data-value-for="backdropTintOpacity">85</span>%</span>
               </div>
               <div class="slider-row">
-                <input type="range" data-range-for="backdropTintOpacity" min="0" max="100" step="1" value="85">
+                <input type="range" data-range-for="backdropTintOpacity" min="0" max="100" step="1" value="85" aria-label="Thanh kéo độ đậm lớp phủ màu dưới">
                 <input id="setting-backdropTintOpacity" data-setting="backdropTintOpacity" type="number" min="0" max="100" step="1" value="85">
               </div>
             </div>
@@ -389,11 +426,11 @@
             <button id="sample-short" class="text-button" type="button">4 tin (ngắn)</button>
           </div>
 
-          <label class="sr-only" for="script">Kịch bản hội thoại Nam Nữ</label>
-          <textarea id="script" spellcheck="false" data-ai-action="edit-script" data-ai-intent="Enter Nam:/Nữ: lines; auto-updates live preview immediately without clicking Tạo ảnh. Lines containing only 1-3 emojis render as large bubble-free Messenger stickers." aria-description="Khung nhập kịch bản hội thoại Nữ:/Nam:. Thay đổi chữ sẽ tự cập nhật trực tiếp lên ảnh xem trước ngay lập tức." placeholder="Nữ: Anh ngủ chưa? Giải thích ngay cho em cái này!!&#10;Nam: Ủa khoan... em đọc lén điện thoại anh à? 😨"></textarea>
+          <label class="sr-only" for="script">Kịch bản Nam Nữ</label>
+          <textarea id="script" aria-label="Kịch bản Nam Nữ" spellcheck="false" data-ai-action="edit-script" data-ai-intent="Enter Nam:/Nữ: lines; auto-updates live preview immediately without clicking Tạo ảnh. Default suggestions suggest small inline stickers matching each speaker's latest text message." aria-description="Khung nhập kịch bản hội thoại Nữ:/Nam:. Thay đổi chữ sẽ tự cập nhật trực tiếp lên ảnh xem trước ngay lập tức." placeholder="Nữ: Anh ngủ chưa? Giải thích ngay cho em cái này!!&#10;Nam: Ủa khoan... em đọc lén điện thoại anh à? 😨"></textarea>
 
-          <!-- Windows-Friendly Cute Sticker & Emoji Picker (58 Open-Source Image Stickers + Inline Emojis) -->
-          <div id="sticker-bar" class="sticker-bar" data-ai-section="emoji-and-sticker-picker" data-ai-purpose="Send cute standalone Messenger image stickers (58 stickers from BlobCats, Meta Cuppy, Microsoft Fluent 3D) as separate chat turns ('Nữ: [sticker:id]' / 'Nam: [sticker:id]') or insert inline emojis at cursor on Windows keyboards.">
+          <!-- Windows-Friendly Cute Sticker & Emoji Picker (Small Auto-Suggestions Default + 58 Open-Source Big Stickers) -->
+          <div id="sticker-bar" class="sticker-bar" data-ai-section="emoji-and-sticker-picker" data-ai-purpose="Default auto-suggestions recommend SMALL inline stickers matching the selected speaker's most recent text turn. Users or AI can also toggle to big standalone image stickers (58 stickers from BlobCats, Meta Cuppy, Microsoft Fluent 3D).">
             <div class="sticker-bar-head">
               <div id="sticker-tabs" class="sticker-tabs" role="tablist" aria-label="Bộ sticker và emoji">
                 <button type="button" class="stk-tab active" data-stk-tab="blob" aria-selected="true">Mèo Blob (24)</button>
@@ -401,24 +438,30 @@
                 <button type="button" class="stk-tab" data-stk-tab="f3d" aria-selected="false">3D Mịn (16)</button>
                 <button type="button" class="stk-tab" data-stk-tab="emoji" aria-selected="false">Emoji chữ</button>
               </div>
-              <select id="sticker-speaker-select" class="sticker-speaker-select" aria-label="Người gửi sticker" title="Chọn người gửi khi thả sticker riêng" data-ai-action="select-sticker-speaker" data-ai-intent="Select speaker ('Nữ' or 'Nam') to send standalone sticker and auto-refresh emotion suggestions based on that speaker's most recent text message">
+              <select id="sticker-speaker-select" class="sticker-speaker-select" aria-label="Người gửi sticker" title="Chọn người gửi để gợi ý đúng tin gần nhất và gửi sticker" data-ai-action="select-sticker-speaker" data-ai-intent="Select speaker ('Nữ' or 'Nam') to auto-refresh emotion-matched sticker suggestions from that speaker's most recent text message">
                 <option value="Nữ">Nữ gửi →</option>
                 <option value="Nam">← Nam gửi</option>
               </select>
             </div>
-            <div id="sticker-suggestions" class="sticker-suggestions" data-ai-section="auto-sticker-suggestions" data-ai-purpose="Automatically ranks top 5 cute stickers matching the selected speaker's MOST RECENT non-sticker text message in textarea#script." aria-live="polite">
+            <div id="sticker-suggestions" class="sticker-suggestions" data-ai-section="auto-sticker-suggestions" data-ai-mode="small" data-ai-purpose="By DEFAULT suggests SMALL inline stickers matching the selected speaker's MOST RECENT non-sticker text message; optional toggle switches to big standalone image stickers." aria-live="polite">
               <div class="sticker-suggest-head">
-                <span id="sticker-suggest-title" class="sticker-suggest-title">✨ Gợi ý theo tin gần nhất</span>
-                <span id="sticker-suggest-moods" class="sticker-suggest-moods"></span>
+                <span id="sticker-suggest-title" class="sticker-suggest-title">✨ Gợi ý sticker nhỏ theo tin gần nhất</span>
+                <div id="sticker-suggest-mode" class="suggest-mode-toggle" role="group" aria-label="Kiểu gợi ý sticker">
+                  <button type="button" class="suggest-mode-btn active" data-suggest-mode="small" aria-pressed="true" aria-label="Chế độ gợi ý sticker nhỏ chèn trong câu">Nhỏ (trong câu)</button>
+                  <button type="button" class="suggest-mode-btn" data-suggest-mode="big" aria-pressed="false" aria-label="Chế độ gợi ý sticker to gửi riêng tin nhắn">To (tin riêng)</button>
+                </div>
               </div>
-              <div id="sticker-suggest-quote" class="sticker-suggest-quote"></div>
-              <div id="sticker-suggest-list" class="sticker-suggest-list" role="group" aria-label="Sticker gợi ý tự động theo cảm xúc tin gần nhất"></div>
+              <div class="sticker-suggest-meta-row">
+                <span id="sticker-suggest-moods" class="sticker-suggest-moods"></span>
+                <span id="sticker-suggest-quote" class="sticker-suggest-quote"></span>
+              </div>
+              <div id="sticker-suggest-list" class="sticker-suggest-list small-mode" role="group" aria-label="Danh sách sticker gợi ý tự động theo cảm xúc tin gần nhất"></div>
             </div>
             <div id="sticker-grid" class="sticker-grid image-mode" role="group" aria-label="Danh sách sticker dễ thương và emoji"></div>
           </div>
 
           <div class="editor-note">
-            <span>Gõ đâu cập nhật đó · Bấm sticker để gửi riêng 1 tin nhắn mới (hoặc chuyển sang <b>Emoji chữ</b> để chèn trong câu).</span>
+            <span>Gõ đâu cập nhật đó · Gợi ý mặc định là <b>sticker nhỏ</b> chèn cuối câu của đúng người đó; bấm lưới dưới để gửi riêng <b>sticker to</b>.</span>
             <kbd>⌘ Enter</kbd>
           </div>
 
@@ -440,7 +483,7 @@
                 <span class="slider-value"><span data-value-for="chatTopPercent">42</span>%</span>
               </div>
               <div class="slider-row">
-                <input type="range" data-range-for="chatTopPercent" min="2" max="78" step="1" value="42">
+                <input type="range" data-range-for="chatTopPercent" min="2" max="78" step="1" value="42" aria-label="Thanh kéo vị trí khung chat dọc">
                 <input id="setting-chatTopPercent" data-setting="chatTopPercent" type="number" min="2" max="78" step="1" value="42">
               </div>
             </div>
@@ -451,7 +494,7 @@
                 <span class="slider-value"><span data-value-for="chatScale">1.00</span>×</span>
               </div>
               <div class="slider-row">
-                <input type="range" data-range-for="chatScale" min="0.6" max="1.2" step="0.02" value="1">
+                <input type="range" data-range-for="chatScale" min="0.6" max="1.2" step="0.02" value="1" aria-label="Thanh kéo phóng to thu nhỏ toàn bộ khung chat">
                 <input id="setting-chatScale" data-setting="chatScale" type="number" min="0.6" max="1.2" step="0.02" value="1">
               </div>
             </div>
@@ -462,7 +505,7 @@
                 <span class="slider-value"><span data-value-for="fontSize">38</span>px</span>
               </div>
               <div class="slider-row">
-                <input type="range" data-range-for="fontSize" min="22" max="64" step="1" value="38">
+                <input type="range" data-range-for="fontSize" min="22" max="64" step="1" value="38" aria-label="Thanh kéo cỡ chữ tin nhắn">
                 <input id="setting-fontSize" data-setting="fontSize" type="number" min="22" max="64" step="1" value="38">
               </div>
             </div>
@@ -674,17 +717,19 @@
             </div>
             <p id="preview-summary" class="muted">Nắm kéo trực tiếp ảnh phía trên hoặc khung chat lên/xuống (tự canh giữa).</p>
           </div>
-          <a id="download-png" class="dark-button disabled" aria-disabled="true" download="meo-con-studio-card.png" href="#" data-ai-action="download-final-png" data-ai-intent="Download the exact rendered 1080x1920 (or 2x 2160x3840) organic PNG file" aria-description="Tải file ảnh PNG thành phẩm 9:16 sắc nét không watermark">
+          <a id="download-png" class="dark-button disabled" aria-disabled="true" aria-label="Tải PNG thành phẩm 9:16" download="meo-con-studio-card.png" href="#" data-ai-action="download-final-png" data-ai-intent="Download the exact rendered 1080x1920 (or 2x 2160x3840) organic PNG file" aria-description="Tải file ảnh PNG thành phẩm 9:16 sắc nét không watermark">
             <span aria-hidden="true">↓</span> Tải PNG
           </a>
         </div>
 
+        <div id="ai-ax-status" class="sr-only" role="status" aria-live="polite" aria-label="Trạng thái Mèo Con Studio">Trạng thái Mèo Con Studio: Đang khởi tạo</div>
+
         <div class="quick-zoom-bar" aria-label="Nút phóng to thu nhỏ nhanh">
           <div class="zoom-group">
             <span>Ảnh người</span>
-            <button id="photo-zoom-out" class="mini-btn" type="button" aria-label="Thu nhỏ ảnh">−</button>
+            <button id="photo-zoom-out" class="mini-btn" type="button" aria-label="Thu nhỏ ảnh người">−</button>
             <strong id="photo-zoom-label">100%</strong>
-            <button id="photo-zoom-in" class="mini-btn" type="button" aria-label="Phóng to ảnh">+</button>
+            <button id="photo-zoom-in" class="mini-btn" type="button" aria-label="Phóng to ảnh người">+</button>
           </div>
           <div class="zoom-group">
             <span>Khung chat</span>
