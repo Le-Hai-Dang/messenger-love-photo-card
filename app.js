@@ -625,7 +625,7 @@ function hexToRgb(hex) {
   };
 }
 
-function parseScript(raw) {
+function parseScript(raw, { strict = false } = {}) {
   const lines = raw.replace(/\r\n?/g, "\n").split("\n");
   const messages = [];
   for (let i = 0; i < lines.length; i++) {
@@ -642,19 +642,38 @@ function parseScript(raw) {
     } else if (messages.length > 0) {
       messages[messages.length - 1].text += "\n" + line;
     } else if (line.trim()) {
-      throw new Error(`Dòng ${i + 1}: Tin nhắn phải bắt đầu bằng Nữ: hoặc Nam:.`);
+      if (strict) {
+        throw new Error(`Dòng ${i + 1}: Tin nhắn phải bắt đầu bằng Nữ: hoặc Nam:.`);
+      }
+      // In live-typing mode, allow unprefixed first line temporarily as Nữ so text appears immediately while typing
+      messages.push({
+        speaker: "Nữ",
+        text: line,
+        sourceLine: i + 1
+      });
     }
   }
-  if (!messages.length) {
-    throw new Error("Dán ít nhất một tin nhắn bắt đầu bằng Nữ: hoặc Nam:.");
-  }
+
+  const cleaned = [];
   for (const msg of messages) {
     msg.text = msg.text.replace(/\s+$/g, "");
     if (!msg.text.trim()) {
-      throw new Error(`Dòng ${msg.sourceLine}: ${msg.speaker} chưa có nội dung.`);
+      if (strict) {
+        throw new Error(`Dòng ${msg.sourceLine}: ${msg.speaker} chưa có nội dung.`);
+      }
+      // Skip incomplete speaker line (e.g. user just typed "Nam: ") while typing live
+      continue;
     }
+    cleaned.push(msg);
   }
-  return messages;
+
+  if (!cleaned.length) {
+    if (strict) {
+      throw new Error("Dán ít nhất một tin nhắn bắt đầu bằng Nữ: hoặc Nam:.");
+    }
+    return [];
+  }
+  return cleaned;
 }
 
 function loadImage(src) {
@@ -2020,12 +2039,8 @@ function applyTemplate(templateId) {
 }
 
 function updateScriptCount() {
-  try {
-    const msgs = parseScript(els.script.value);
-    els.scriptCount.textContent = `${msgs.length} tin`;
-  } catch {
-    els.scriptCount.textContent = "Kiểm tra kịch bản";
-  }
+  const msgs = parseScript(els.script.value, { strict: false });
+  els.scriptCount.textContent = msgs.length ? `${msgs.length} tin` : "0 tin";
 }
 
 function saveDraft() {
@@ -2067,7 +2082,8 @@ function restoreDraft() {
 function renderLivePreviewFast() {
   if (!assets.loveWallpaper || !assets.avatar) return;
   try {
-    const messages = parseScript(els.script.value);
+    const messages = parseScript(els.script.value, { strict: false });
+    if (!messages.length) return;
     const { layout, cardX, cardY, cardHeight } = drawCardScene(els.liveCanvas, messages, settings, 1, true);
     lastCardRect = { x: cardX, y: cardY, w: layout.cardWidth, h: cardHeight };
     updateChatOutlineOverlay();
@@ -2076,17 +2092,21 @@ function renderLivePreviewFast() {
   }
 }
 
-async function generate() {
+async function generate({ strict = false, silent = false } = {}) {
   if (!assets.loveWallpaper || !assets.avatar) return;
   showNotice(null);
   els.resultStage.dataset.state = "generating";
-  els.generateBtn.disabled = true;
+  if (!silent) els.generateBtn.disabled = true;
 
   try {
     settings = readSettingsFromDOM();
     syncCompactStyleTriggers();
     syncValueReadouts();
-    const messages = parseScript(els.script.value);
+    const messages = parseScript(els.script.value, { strict });
+    if (!messages.length) {
+      els.resultStage.dataset.state = "idle";
+      return;
+    }
     await document.fonts.ready;
 
     const { layout, cardX, cardY, cardHeight } = drawCardScene(els.liveCanvas, messages, settings, 1, false);
@@ -2154,14 +2174,14 @@ function scheduleGenerate() {
   renderLivePreviewFast();
   clearTimeout(renderTimer);
   renderTimer = setTimeout(() => {
-    generate();
-  }, 110);
+    generate({ strict: false, silent: true });
+  }, 150);
 }
 
 function scheduleExportAfterDrag() {
   clearTimeout(exportTimer);
   exportTimer = setTimeout(() => {
-    generate();
+    generate({ strict: false, silent: true });
   }, 120);
 }
 
@@ -2872,10 +2892,11 @@ function bindEvents() {
   });
 
   els.script.addEventListener("input", scheduleGenerate);
+  els.script.addEventListener("compositionend", scheduleGenerate);
   els.script.addEventListener("keydown", (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
       e.preventDefault();
-      generate();
+      generate({ strict: true });
     }
   });
 
@@ -2917,7 +2938,7 @@ function bindEvents() {
     scheduleGenerate();
   });
 
-  els.generateBtn.addEventListener("click", generate);
+  els.generateBtn.addEventListener("click", () => generate({ strict: true }));
 
   els.sampleSweet.addEventListener("click", () => {
     els.script.value = SAMPLE_SWEET;
