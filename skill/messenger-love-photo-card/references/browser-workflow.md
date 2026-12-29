@@ -16,6 +16,8 @@
 | Polaroid caption | `input#setting-polaroidCaption` | Visible when `template="polaroid"` (default `Kỷ niệm của tụi mình ♡`) |
 | Dark Mode header/composer toggle | `input#setting-darkChrome` | Auto-enabled by `dark` theme, manually toggleable anytime |
 | Photo file input | `input#photo-upload` | Use `setInputFiles` with bare `<filename>` staged in `browser_sandbox/uploads/` |
+| Original photo cropper modal | Click `#open-crop-modal` → `#crop-modal` (`#crop-ratios [data-ratio="free|4:3|1:1|4:5|9:16"]`, `#apply-crop`, `#reset-crop`) | Non-destructive interactive crop on original uploaded photo |
+| Photo brightness / contrast / saturation (%) | `input#setting-photoBrightness`, `input#setting-photoContrast`, `input#setting-photoSaturation` | Defaults `100`, `100`, `100` (brightness `40–160%`, contrast `50–160%`, saturation `0–180%`) |
 | Photo upload status | `#photo-status` | Ready when `data-has-photo="true"` |
 | Photo zoom (×) | `input#setting-photoZoom` / `#photo-zoom-in` / `#photo-zoom-out` | Default `1` (`0.5`–`3.0`; slider + mousewheel on photo area) |
 | Photo horizontal / vertical shift (px) | `input#setting-photoX`, `input#setting-photoY` | Default `0`, `0` (also directly draggable on `#phone-frame`) |

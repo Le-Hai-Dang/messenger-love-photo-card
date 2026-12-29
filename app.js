@@ -470,6 +470,9 @@ const DEFAULT_SETTINGS = {
   photoX: 0,
   photoY: 0,
   photoZoom: 1,
+  photoBrightness: 100,
+  photoContrast: 100,
+  photoSaturation: 100,
   photoFadeHeight: 58,
   photoFadeSoftness: 220,
   edgeFadeWidth: 100,
@@ -533,6 +536,15 @@ const els = {
   templateModal: $("template-modal"),
   closeTemplateModal: $("close-template-modal"),
   templateModalGrid: $("template-modal-grid"),
+  openCropModal: $("open-crop-modal"),
+  cropModal: $("crop-modal"),
+  closeCropModal: $("close-crop-modal"),
+  cropRatios: $("crop-ratios"),
+  cropCanvas: $("crop-canvas"),
+  cropDimensions: $("crop-dimensions"),
+  resetCrop: $("reset-crop"),
+  cancelCrop: $("cancel-crop"),
+  applyCrop: $("apply-crop"),
   polaroidCaptionRow: $("polaroid-caption-row"),
   photoUpload: $("photo-upload"),
   photoDropzone: $("photo-dropzone"),
@@ -579,17 +591,25 @@ let assets = {
   loveWallpaper: null,
   customWallpaper: null,
   avatar: null,
+  originalPhoto: null,
   photo: null
 };
 let customAvatarDataUrl = null;
 let customWallpaperDataUrl = null;
 let activeThemeCategory = "all";
 let currentPhotoName = "";
+let currentPhotoObjectUrl = null;
+let currentCroppedBlobUrl = null;
 let currentBlobUrl = null;
 let renderTimer = null;
 let exportTimer = null;
 let lastCardRect = { x: 38, y: 806, w: 1004, h: 980 };
 let dragState = null;
+
+// Interactive original-photo cropper state (in original photo pixel coordinates)
+let cropRect = null;
+let cropRatioMode = "free";
+let cropDrag = null;
 
 function clamp(val, min, max) {
   return Math.max(min, Math.min(max, val));
@@ -930,6 +950,18 @@ function drawThemeWallpaper(ctx, cardX, cardY, w, h, cfg) {
   ctx.restore();
 }
 
+function buildPhotoFilter(cfg, blurPx = 0, extraSaturate = 1) {
+  const parts = [];
+  if (blurPx > 0) parts.push(`blur(${blurPx}px)`);
+  const brightness = clamp(cfg.photoBrightness ?? 100, 40, 160);
+  const contrast = clamp(cfg.photoContrast ?? 100, 50, 160);
+  const sat = clamp((cfg.photoSaturation ?? 100) * extraSaturate, 0, 220);
+  if (brightness !== 100) parts.push(`brightness(${brightness}%)`);
+  if (contrast !== 100) parts.push(`contrast(${contrast}%)`);
+  if (Math.round(sat) !== 100) parts.push(`saturate(${Math.round(sat)}%)`);
+  return parts.length ? parts.join(" ") : "none";
+}
+
 function drawBackdropAndPhoto(ctx, photo, cfg) {
   const isFullGlass = cfg.template === "full-glass";
   const isPolaroid = cfg.template === "polaroid";
@@ -938,9 +970,8 @@ function drawBackdropAndPhoto(ctx, photo, cfg) {
   if (photo) {
     ctx.save();
     const blurPx = clamp(isFullGlass ? 0 : cfg.backdropBlur, 0, 120);
-    if (blurPx > 0) {
-      ctx.filter = `blur(${blurPx}px) saturate(1.12)`;
-    }
+    const filterStr = buildPhotoFilter(cfg, blurPx, isFullGlass ? 1 : 1.12);
+    if (filterStr !== "none") ctx.filter = filterStr;
     const pad = Math.round(blurPx * 1.3 + 20);
     if (isFullGlass) {
       const baseScale = Math.max(CANVAS_WIDTH / photo.naturalWidth, CANVAS_HEIGHT / photo.naturalHeight) * cfg.photoZoom;
@@ -1055,12 +1086,15 @@ function drawBackdropAndPhoto(ctx, photo, cfg) {
     drawRoundedRectPath(ctx, ix, iy, innerW, innerH, 6);
     ctx.clip();
     if (photo) {
+      const photoFilter = buildPhotoFilter(cfg, 0, 1);
+      if (photoFilter !== "none") ctx.filter = photoFilter;
       const baseScale = Math.max(innerW / photo.naturalWidth, innerH / photo.naturalHeight) * cfg.photoZoom;
       const dw = photo.naturalWidth * baseScale;
       const dh = photo.naturalHeight * baseScale;
       const dx = ix + (innerW - dw) / 2 + cfg.photoX * 0.7;
       const dy = iy + (innerH - dh) * 0.22 + cfg.photoY * 0.7;
       ctx.drawImage(photo, dx, dy, dw, dh);
+      ctx.filter = "none";
     } else {
       ctx.fillStyle = "#eadbe3";
       ctx.fillRect(ix, iy, innerW, innerH);
@@ -1104,7 +1138,10 @@ function drawBackdropAndPhoto(ctx, photo, cfg) {
     photoLayer.height = CANVAS_HEIGHT;
     const pctx = photoLayer.getContext("2d");
 
+    const photoFilter = buildPhotoFilter(cfg, 0, 1);
+    if (photoFilter !== "none") pctx.filter = photoFilter;
     pctx.drawImage(photo, drawX, drawY, drawW, drawH);
+    pctx.filter = "none";
 
     pctx.globalCompositeOperation = "destination-in";
     const topY = Math.max(0, Math.round(drawY));
@@ -2251,7 +2288,16 @@ async function handlePhotoFile(file) {
     const url = URL.createObjectURL(file);
     try {
       const img = await loadImage(url);
+      if (currentPhotoObjectUrl) URL.revokeObjectURL(currentPhotoObjectUrl);
+      if (currentCroppedBlobUrl) {
+        URL.revokeObjectURL(currentCroppedBlobUrl);
+        currentCroppedBlobUrl = null;
+      }
+      currentPhotoObjectUrl = url;
+      assets.originalPhoto = img;
       assets.photo = img;
+      cropRect = { x: 0, y: 0, w: img.naturalWidth, h: img.naturalHeight };
+      cropRatioMode = "free";
       currentPhotoName = file.name;
       settings.photoX = 0;
       settings.photoY = 0;
@@ -2261,6 +2307,7 @@ async function handlePhotoFile(file) {
       els.photoThumb.hidden = false;
       els.photoPlaceholder.hidden = true;
       els.photoClear.hidden = false;
+      els.openCropModal.hidden = false;
       els.photoStatus.textContent = "Đã tải ảnh";
       els.photoStatus.dataset.hasPhoto = "true";
       els.photoMeta.textContent = `${file.name} (${img.naturalWidth} × ${img.naturalHeight})`;
@@ -2273,6 +2320,382 @@ async function handlePhotoFile(file) {
   } catch (err) {
     showNotice(err instanceof Error ? err.message : "Không đọc được ảnh nền.");
   }
+}
+
+/* ======================== INTERACTIVE ORIGINAL PHOTO CROPPER ======================== */
+
+function getCropAspectRatio(mode) {
+  switch (mode) {
+    case "4:3":
+      return 4 / 3;
+    case "1:1":
+      return 1;
+    case "4:5":
+      return 4 / 5;
+    case "9:16":
+      return 9 / 16;
+    default:
+      return null;
+  }
+}
+
+function fitCropRectToRatio(mode) {
+  const orig = assets.originalPhoto;
+  if (!orig) return;
+  const W = orig.naturalWidth;
+  const H = orig.naturalHeight;
+  const ratio = getCropAspectRatio(mode);
+  if (!ratio) {
+    if (!cropRect) cropRect = { x: 0, y: 0, w: W, h: H };
+    return;
+  }
+  const cx = cropRect ? cropRect.x + cropRect.w / 2 : W / 2;
+  const cy = cropRect ? cropRect.y + cropRect.h / 2 : H / 2;
+  let w = cropRect ? cropRect.w : W * 0.85;
+  let h = w / ratio;
+  if (h > H) {
+    h = H;
+    w = h * ratio;
+  }
+  if (w > W) {
+    w = W;
+    h = w / ratio;
+  }
+  const x = clamp(Math.round(cx - w / 2), 0, Math.max(0, Math.round(W - w)));
+  const y = clamp(Math.round(cy - h / 2), 0, Math.max(0, Math.round(H - h)));
+  cropRect = { x, y, w: Math.round(w), h: Math.round(h) };
+}
+
+function drawCropCanvas() {
+  const orig = assets.originalPhoto;
+  if (!orig || !cropRect) return;
+
+  const canvas = els.cropCanvas;
+  const W = orig.naturalWidth;
+  const H = orig.naturalHeight;
+  // Cap backing resolution cleanly so large 12MP photos drag at 60fps
+  const maxDim = 1200;
+  const s = Math.min(1, maxDim / Math.max(W, H));
+  canvas.width = Math.round(W * s);
+  canvas.height = Math.round(H * s);
+
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(orig, 0, 0, canvas.width, canvas.height);
+
+  const rx = cropRect.x * s;
+  const ry = cropRect.y * s;
+  const rw = cropRect.w * s;
+  const rh = cropRect.h * s;
+
+  // Dark scrim outside crop box (4 non-overlapping strips)
+  ctx.fillStyle = "rgba(16, 10, 15, 0.58)";
+  ctx.fillRect(0, 0, canvas.width, ry);
+  ctx.fillRect(0, ry + rh, canvas.width, canvas.height - (ry + rh));
+  ctx.fillRect(0, ry, rx, rh);
+  ctx.fillRect(rx + rw, ry, canvas.width - (rx + rw), rh);
+
+  // Rule-of-thirds grid lines inside crop region
+  ctx.save();
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.42)";
+  ctx.lineWidth = Math.max(1, canvas.width / 700);
+  ctx.beginPath();
+  ctx.moveTo(rx + rw / 3, ry);
+  ctx.lineTo(rx + rw / 3, ry + rh);
+  ctx.moveTo(rx + (rw * 2) / 3, ry);
+  ctx.lineTo(rx + (rw * 2) / 3, ry + rh);
+  ctx.moveTo(rx, ry + rh / 3);
+  ctx.lineTo(rx + rw, ry + rh / 3);
+  ctx.moveTo(rx, ry + (rh * 2) / 3);
+  ctx.lineTo(rx + rw, ry + (rh * 2) / 3);
+  ctx.stroke();
+
+  // Crisp outer crop frame border
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = Math.max(2, canvas.width / 360);
+  ctx.strokeRect(rx, ry, rw, rh);
+
+  // Corner & edge resize handles (clamped cleanly inside canvas bounds so edge handles never clip)
+  const handleR = Math.max(8, canvas.width / 82);
+  const padH = handleR + 3;
+  const cxLeft = Math.max(padH, rx);
+  const cxRight = Math.min(canvas.width - padH, rx + rw);
+  const cyTop = Math.max(padH, ry);
+  const cyBottom = Math.min(canvas.height - padH, ry + rh);
+  const corners = [
+    [cxLeft, cyTop],
+    [cxRight, cyTop],
+    [cxLeft, cyBottom],
+    [cxRight, cyBottom],
+    [rx + rw / 2, cyTop],
+    [rx + rw / 2, cyBottom],
+    [cxLeft, ry + rh / 2],
+    [cxRight, ry + rh / 2]
+  ];
+  for (const [hx, hy] of corners) {
+    ctx.beginPath();
+    ctx.arc(hx, hy, handleR, 0, Math.PI * 2);
+    ctx.fillStyle = "#e71761";
+    ctx.fill();
+    ctx.lineWidth = Math.max(2, handleR * 0.28);
+    ctx.strokeStyle = "#ffffff";
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  els.cropDimensions.textContent = `Vùng cắt: ${Math.round(cropRect.w)} × ${Math.round(cropRect.h)} px (ảnh gốc ${W} × ${H})`;
+}
+
+function getCropPoint(clientX, clientY) {
+  const orig = assets.originalPhoto;
+  const rect = els.cropCanvas.getBoundingClientRect();
+  return {
+    x: ((clientX - rect.left) / rect.width) * orig.naturalWidth,
+    y: ((clientY - rect.top) / rect.height) * orig.naturalHeight
+  };
+}
+
+function hitTestCropHandle(pt) {
+  const orig = assets.originalPhoto;
+  if (!orig || !cropRect) return null;
+  const rect = els.cropCanvas.getBoundingClientRect();
+  const tol = (22 / Math.max(1, rect.width)) * orig.naturalWidth;
+
+  const { x, y, w, h } = cropRect;
+  const r = x + w;
+  const b = y + h;
+  const mx = x + w / 2;
+  const my = y + h / 2;
+
+  const near = (ax, ay) => Math.hypot(pt.x - ax, pt.y - ay) <= tol;
+  if (near(x, y)) return "nw";
+  if (near(r, y)) return "ne";
+  if (near(x, b)) return "sw";
+  if (near(r, b)) return "se";
+  if (near(mx, y)) return "n";
+  if (near(mx, b)) return "s";
+  if (near(x, my)) return "w";
+  if (near(r, my)) return "e";
+  if (pt.x >= x && pt.x <= r && pt.y >= y && pt.y <= b) return "move";
+  return null;
+}
+
+function updateCropCursor(handle) {
+  const map = {
+    nw: "nwse-resize",
+    se: "nwse-resize",
+    ne: "nesw-resize",
+    sw: "nesw-resize",
+    n: "ns-resize",
+    s: "ns-resize",
+    e: "ew-resize",
+    w: "ew-resize",
+    move: "move"
+  };
+  els.cropCanvas.style.cursor = map[handle] ?? "crosshair";
+}
+
+function bindCropEvents() {
+  const canvas = els.cropCanvas;
+
+  canvas.addEventListener("pointermove", (e) => {
+    const orig = assets.originalPhoto;
+    if (!orig || !cropRect) return;
+    const pt = getCropPoint(e.clientX, e.clientY);
+
+    if (!cropDrag) {
+      updateCropCursor(hitTestCropHandle(pt));
+      return;
+    }
+
+    const W = orig.naturalWidth;
+    const H = orig.naturalHeight;
+    const minSize = Math.max(40, Math.round(Math.min(W, H) * 0.08));
+    const dx = pt.x - cropDrag.startPt.x;
+    const dy = pt.y - cropDrag.startPt.y;
+    const s = cropDrag.startRect;
+    const ratio = getCropAspectRatio(cropRatioMode);
+
+    if (cropDrag.mode === "move") {
+      cropRect = {
+        x: clamp(Math.round(s.x + dx), 0, W - s.w),
+        y: clamp(Math.round(s.y + dy), 0, H - s.h),
+        w: s.w,
+        h: s.h
+      };
+      drawCropCanvas();
+      return;
+    }
+
+    let nx = s.x;
+    let ny = s.y;
+    let nr = s.x + s.w;
+    let nb = s.y + s.h;
+
+    if (cropDrag.mode.includes("w")) nx = clamp(s.x + dx, 0, nr - minSize);
+    if (cropDrag.mode.includes("e")) nr = clamp(s.x + s.w + dx, nx + minSize, W);
+    if (cropDrag.mode.includes("n")) ny = clamp(s.y + dy, 0, nb - minSize);
+    if (cropDrag.mode.includes("s")) nb = clamp(s.y + s.h + dy, ny + minSize, H);
+
+    let nw = nr - nx;
+    let nh = nb - ny;
+
+    if (ratio) {
+      if (cropDrag.mode === "n" || cropDrag.mode === "s") {
+        nw = nh * ratio;
+        const cx = s.x + s.w / 2;
+        nx = clamp(cx - nw / 2, 0, W - nw);
+        if (nw > W) {
+          nw = W;
+          nh = nw / ratio;
+          nx = 0;
+          if (cropDrag.mode === "n") ny = nb - nh;
+          else nb = ny + nh;
+        }
+      } else {
+        nh = nw / ratio;
+        if (cropDrag.mode.includes("n")) {
+          ny = nb - nh;
+          if (ny < 0) {
+            ny = 0;
+            nh = nb;
+            nw = nh * ratio;
+            if (cropDrag.mode.includes("w")) nx = nr - nw;
+          }
+        } else {
+          if (ny + nh > H) {
+            nh = H - ny;
+            nw = nh * ratio;
+            if (cropDrag.mode.includes("w")) nx = nr - nw;
+          }
+        }
+      }
+    }
+
+    cropRect = {
+      x: clamp(Math.round(nx), 0, W - minSize),
+      y: clamp(Math.round(ny), 0, H - minSize),
+      w: clamp(Math.round(nw), minSize, W - Math.round(nx)),
+      h: clamp(Math.round(nh), minSize, H - Math.round(ny))
+    };
+    drawCropCanvas();
+  });
+
+  canvas.addEventListener("pointerdown", (e) => {
+    if (!assets.originalPhoto || !cropRect) return;
+    const pt = getCropPoint(e.clientX, e.clientY);
+    const mode = hitTestCropHandle(pt);
+    if (!mode) return;
+    cropDrag = {
+      pointerId: e.pointerId,
+      mode,
+      startPt: pt,
+      startRect: { ...cropRect }
+    };
+    canvas.setPointerCapture(e.pointerId);
+  });
+
+  const endCropDrag = () => {
+    cropDrag = null;
+  };
+  canvas.addEventListener("pointerup", endCropDrag);
+  canvas.addEventListener("pointercancel", endCropDrag);
+
+  for (const tab of els.cropRatios.querySelectorAll("[data-ratio]")) {
+    tab.addEventListener("click", () => {
+      cropRatioMode = tab.dataset.ratio;
+      for (const t of els.cropRatios.querySelectorAll("[data-ratio]")) {
+        const active = t === tab;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
+      }
+      fitCropRectToRatio(cropRatioMode);
+      drawCropCanvas();
+    });
+  }
+
+  els.openCropModal.addEventListener("click", () => {
+    if (!assets.originalPhoto) return;
+    if (!cropRect) {
+      cropRect = {
+        x: 0,
+        y: 0,
+        w: assets.originalPhoto.naturalWidth,
+        h: assets.originalPhoto.naturalHeight
+      };
+    }
+    els.cropModal.showModal();
+    drawCropCanvas();
+  });
+
+  const closeCrop = () => els.cropModal.close();
+  els.closeCropModal.addEventListener("click", closeCrop);
+  els.cancelCrop.addEventListener("click", closeCrop);
+  els.cropModal.addEventListener("click", (e) => {
+    if (e.target === els.cropModal) closeCrop();
+  });
+
+  els.resetCrop.addEventListener("click", async () => {
+    const orig = assets.originalPhoto;
+    if (!orig) return;
+    cropRect = { x: 0, y: 0, w: orig.naturalWidth, h: orig.naturalHeight };
+    cropRatioMode = "free";
+    for (const t of els.cropRatios.querySelectorAll("[data-ratio]")) {
+      const active = t.dataset.ratio === "free";
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", String(active));
+    }
+    assets.photo = orig;
+    if (currentCroppedBlobUrl) {
+      URL.revokeObjectURL(currentCroppedBlobUrl);
+      currentCroppedBlobUrl = null;
+    }
+    els.photoThumb.src = currentPhotoObjectUrl;
+    els.photoMeta.textContent = `${currentPhotoName} (${orig.naturalWidth} × ${orig.naturalHeight})`;
+    settings.photoX = 0;
+    settings.photoY = 0;
+    settings.photoZoom = 1;
+    syncSettingsToDOM();
+    drawCropCanvas();
+    await generate();
+  });
+
+  els.applyCrop.addEventListener("click", async () => {
+    const orig = assets.originalPhoto;
+    if (!orig || !cropRect) return;
+    const cw = Math.max(1, Math.round(cropRect.w));
+    const ch = Math.max(1, Math.round(cropRect.h));
+    const off = document.createElement("canvas");
+    off.width = cw;
+    off.height = ch;
+    off.getContext("2d").drawImage(
+      orig,
+      Math.round(cropRect.x),
+      Math.round(cropRect.y),
+      cw,
+      ch,
+      0,
+      0,
+      cw,
+      ch
+    );
+    const blob = await new Promise((resolve, reject) =>
+      off.toBlob((b) => (b ? resolve(b) : reject(new Error("Không cắt được ảnh."))), "image/png")
+    );
+    off.width = 1;
+    off.height = 1;
+
+    if (currentCroppedBlobUrl) URL.revokeObjectURL(currentCroppedBlobUrl);
+    currentCroppedBlobUrl = URL.createObjectURL(blob);
+    assets.photo = await loadImage(currentCroppedBlobUrl);
+    els.photoThumb.src = currentCroppedBlobUrl;
+    els.photoMeta.textContent = `${currentPhotoName} · đã cắt (${cw} × ${ch})`;
+    settings.photoX = 0;
+    settings.photoY = 0;
+    settings.photoZoom = 1;
+    syncSettingsToDOM();
+    els.cropModal.close();
+    await generate();
+  });
 }
 
 async function handleAvatarFile(file) {
@@ -2389,11 +2812,22 @@ function bindEvents() {
 
   els.photoClear.addEventListener("click", () => {
     assets.photo = null;
+    assets.originalPhoto = null;
+    cropRect = null;
     currentPhotoName = "";
+    if (currentPhotoObjectUrl) {
+      URL.revokeObjectURL(currentPhotoObjectUrl);
+      currentPhotoObjectUrl = null;
+    }
+    if (currentCroppedBlobUrl) {
+      URL.revokeObjectURL(currentCroppedBlobUrl);
+      currentCroppedBlobUrl = null;
+    }
     els.photoThumb.hidden = true;
     els.photoThumb.removeAttribute("src");
     els.photoPlaceholder.hidden = false;
     els.photoClear.hidden = true;
+    els.openCropModal.hidden = true;
     els.photoStatus.textContent = "Chưa chọn ảnh";
     els.photoStatus.dataset.hasPhoto = "false";
     els.photoMeta.textContent = "Đang dùng nền mẫu dịu";
@@ -2404,6 +2838,9 @@ function bindEvents() {
     settings.photoX = 0;
     settings.photoY = 0;
     settings.photoZoom = 1;
+    settings.photoBrightness = 100;
+    settings.photoContrast = 100;
+    settings.photoSaturation = 100;
     syncSettingsToDOM();
     generate();
   });
@@ -2504,6 +2941,7 @@ function bindEvents() {
   });
 
   bindPreviewDrag();
+  bindCropEvents();
 }
 
 async function init() {

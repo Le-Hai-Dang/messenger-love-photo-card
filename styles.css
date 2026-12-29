@@ -687,6 +687,59 @@ dialog.studio-modal[open] {
   color: #84707c;
 }
 
+/* Original Photo Cropper Modal */
+.crop-workspace {
+  padding: 18px 24px;
+  background: #1d161b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  max-height: 58vh;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#crop-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 54vh;
+  border-radius: 8px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  touch-action: none;
+  cursor: move;
+}
+
+.crop-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--border);
+  background: #fffdfc;
+}
+
+.crop-meta {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #6d5563;
+  font-variant-numeric: tabular-nums;
+}
+
+.crop-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.crop-footer-actions .primary {
+  padding: 9px 16px;
+  font-size: 12px;
+}
+
 .section-title {
   display: flex;
   align-items: center;
@@ -813,11 +866,30 @@ code {
 
 .photo-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px 10px;
   justify-content: space-between;
   margin: 10px 0 14px;
-  min-height: 18px;
+  min-height: 24px;
+}
+
+.pill-action-btn {
+  border: 1px solid #ecc6d6;
+  background: #fff2f7;
+  color: #a42357;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pill-action-btn:hover {
+  border-color: var(--pink);
+  background: #ffe4ef;
 }
 
 .triple-grid {

@@ -91,12 +91,24 @@
           </label>
 
           <div class="photo-actions">
+            <button id="open-crop-modal" class="pill-action-btn" type="button" hidden>✂ Cắt ảnh gốc</button>
             <button id="photo-clear" class="text-button" type="button" hidden>Xóa ảnh</button>
-            <button id="photo-recenter" class="text-button" type="button">Đặt lại vị trí &amp; zoom</button>
+            <button id="photo-recenter" class="text-button" type="button">Đặt lại vị trí</button>
             <span id="photo-meta" class="meta-text">Đang dùng nền mẫu dịu</span>
           </div>
 
           <div class="slider-stack">
+            <div class="slider-field">
+              <div class="slider-head">
+                <label for="setting-photoBrightness">Độ sáng / tối ảnh người · %</label>
+                <span class="slider-value"><span data-value-for="photoBrightness">100</span>%</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" data-range-for="photoBrightness" min="40" max="160" step="1" value="100">
+                <input id="setting-photoBrightness" data-setting="photoBrightness" type="number" min="40" max="160" step="1" value="100">
+              </div>
+            </div>
+
             <div class="slider-field">
               <div class="slider-head">
                 <label for="setting-photoZoom">Phóng to / Thu nhỏ ảnh</label>
@@ -154,8 +166,16 @@
           </div>
 
           <details id="photo-more-details">
-            <summary><span>Tọa độ ảnh &amp; Tông màu hậu cảnh</span><span aria-hidden="true">+</span></summary>
+            <summary><span>Chỉnh tương phản, màu ảnh, tọa độ &amp; hậu cảnh</span><span aria-hidden="true">+</span></summary>
             <div class="field-grid detail-fields">
+              <label class="field" for="setting-photoContrast">
+                <span>Độ tương phản ảnh · %</span>
+                <input id="setting-photoContrast" data-setting="photoContrast" type="number" min="50" max="160" step="2" value="100">
+              </label>
+              <label class="field" for="setting-photoSaturation">
+                <span>Độ tươi màu ảnh · %</span>
+                <input id="setting-photoSaturation" data-setting="photoSaturation" type="number" min="0" max="180" step="2" value="100">
+              </label>
               <label class="field" for="setting-photoX">
                 <span>Dịch ảnh ngang · px</span>
                 <input id="setting-photoX" data-setting="photoX" type="number" min="-800" max="800" step="4" value="0">
@@ -549,6 +569,35 @@
       <button id="close-template-modal" class="modal-close" type="button" aria-label="Đóng bảng template">×</button>
     </div>
     <div id="template-modal-grid" class="modal-template-grid"></div>
+  </dialog>
+
+  <!-- Original Photo Cropper Modal -->
+  <dialog id="crop-modal" class="studio-modal" aria-labelledby="crop-modal-title">
+    <div class="modal-head">
+      <div>
+        <h3 id="crop-modal-title">Cắt ảnh gốc</h3>
+        <p>Kéo góc hoặc kéo vùng sáng để chọn phần ảnh muốn giữ. Ảnh gốc luôn được bảo toàn để cắt lại bất cứ lúc nào.</p>
+      </div>
+      <button id="close-crop-modal" class="modal-close" type="button" aria-label="Đóng công cụ cắt ảnh">×</button>
+    </div>
+    <div id="crop-ratios" class="modal-tabs" role="tablist" aria-label="Tỉ lệ khung cắt">
+      <button type="button" class="cat-tab active" data-ratio="free" aria-selected="true">Tự do</button>
+      <button type="button" class="cat-tab" data-ratio="4:3" aria-selected="false">4:3 (Ngang cặp đôi)</button>
+      <button type="button" class="cat-tab" data-ratio="1:1" aria-selected="false">1:1 (Vuông)</button>
+      <button type="button" class="cat-tab" data-ratio="4:5" aria-selected="false">4:5 (Chân dung)</button>
+      <button type="button" class="cat-tab" data-ratio="9:16" aria-selected="false">9:16 (Toàn màn hình)</button>
+    </div>
+    <div class="crop-workspace">
+      <canvas id="crop-canvas"></canvas>
+    </div>
+    <div class="crop-footer">
+      <span id="crop-dimensions" class="crop-meta">Vùng cắt: 0 × 0 px</span>
+      <div class="crop-footer-actions">
+        <button id="reset-crop" class="text-button" type="button">↺ Khôi phục ảnh gốc</button>
+        <button id="cancel-crop" class="upload-button" type="button">Hủy</button>
+        <button id="apply-crop" class="primary" type="button">✓ Áp dụng vùng cắt</button>
+      </div>
+    </div>
   </dialog>
 </body>
 </html>

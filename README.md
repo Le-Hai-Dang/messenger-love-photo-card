@@ -7,7 +7,7 @@ Static 100% browser-only studio creating organic 9:16 (`1080 × 1920`, optional 
 - **18 Authentic Messenger Themes (via mini-card popup with category tabs):** `Tình yêu` (Meta Love), `Hoa anh đào`, `Dâu rừng` (Berry), `Kẹo ngọt`, `Trà sữa`, `Đêm tối` (Dark Mode), `Vũ trụ sao` (Astrology), `Lo-Fi Đêm mưa`, `Tím khói` (Cyber Lavender), `Biển đêm` (Vapor Blue), `Đồng quê` (Cottagecore), `Matcha`, `Hoàng hôn`, `Biển xanh`, `Mùa thu`, `Xanh gốc`, `Sắc màu` (Tie-Dye), and `Tối giản` (Monochrome)
 - **Reversed speaker sides (Girlfriend POV):** `Nữ:` on the right (sender) and `Nam:` on the left (receiver with bunny-eared cat avatar)
 - **Balanced authentic Messenger proportions:** `38px` message typography balanced with `~40px` Semibold header name and safe `"Hôm qua 22:15"` default timestamp
-- **Full interactive control:** drag photo freely, drag chat vertically (auto-centered), zoom both photo & chat card, fine-tune the clear-to-blur transition divider, colors, spacing, custom avatar, and custom chat wallpaper
+- **Full interactive control:** built-in non-destructive **original photo cropper** (`free`, `4:3`, `1:1`, `4:5`, `9:16`), **photo brightness / contrast / saturation**, drag photo freely, drag chat vertically (auto-centered), zoom both photo & chat card, fine-tune the clear-to-blur transition divider, colors, spacing, custom avatar, and custom chat wallpaper
 
 Everything renders deterministically via Canvas 2D locally in your browser — no AI artifacts, no server upload, no watermark.
 
